@@ -1,0 +1,148 @@
+  [1m[35m (291.8ms)[0m  [1m[35mCREATE DATABASE "pro_coach_development" ENCODING = 'unicode'[0m
+  [1m[35m (87.7ms)[0m  [1m[35mCREATE DATABASE "pro_coach_test" ENCODING = 'unicode'[0m
+  [1m[35m (7.6ms)[0m  [1m[35mCREATE TABLE "schema_migrations" ("version" character varying NOT NULL PRIMARY KEY)[0m
+  [1m[35m (4.7ms)[0m  [1m[35mCREATE TABLE "ar_internal_metadata" ("key" character varying NOT NULL PRIMARY KEY, "value" character varying, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL)[0m
+  [1m[35m (0.2ms)[0m  [1m[34mSELECT pg_try_advisory_lock(392502958156658790)[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.7ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[36mActiveRecord::InternalMetadata Load (1.0ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = $1 ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1[0m  [[nil, "environment"]]
+  [1m[36mActiveRecord::InternalMetadata Create (1.1ms)[0m  [1m[32mINSERT INTO "ar_internal_metadata" ("key", "value", "created_at", "updated_at") VALUES ('environment', 'development', '2026-11-29 14:09:19.840004', '2026-11-29 14:09:19.840008') RETURNING "key"[0m
+Migrating to CreateUsers (20261129140913)
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN[0m
+  [1m[35m (6.2ms)[0m  [1m[35mCREATE TABLE "users" ("id" bigserial primary key, "full_name" character varying NOT NULL, "email" character varying NOT NULL, "password_digest" character varying NOT NULL, "role" integer NOT NULL, "time_zone" character varying DEFAULT 'Europe/London' NOT NULL, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL)[0m
+  [1m[35m (1.6ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_users_on_email" ON "users" ("email")[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.4ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20261129140913') RETURNING "version"[0m
+  [1m[36mTRANSACTION (1.1ms)[0m  [1m[35mCOMMIT[0m
+  [1m[35m (0.3ms)[0m  [1m[34mSELECT pg_advisory_unlock(392502958156658790)[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.3ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+Started POST "/api/v1/auth/signup" for 127.0.0.1 at 2026-11-29 14:11:37 +0000
+  [1m[36mActiveRecord::SchemaMigration Load (0.7ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+Processing by Api::V1::AuthController#signup as */*
+  Parameters: {"full_name"=>"A B", "email"=>"[FILTERED]", "password"=>"[FILTERED]", "role"=>"client", "auth"=>{"full_name"=>"A B", "email"=>"[FILTERED]", "password"=>"[FILTERED]", "role"=>"client"}}
+[31mUnpermitted parameter: :auth. Context: { controller: Api::V1::AuthController, action: signup, request: #<ActionDispatch::Request:0x00007f9611966870>, params: {"full_name"=>"A B", "email"=>"[FILTERED]", "password"=>"[FILTERED]", "role"=>"client", "controller"=>"api/v1/auth", "action"=>"signup", "auth"=>{"full_name"=>"A B", "email"=>"[FILTERED]", "password"=>"[FILTERED]", "role"=>"client"}} }[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  ↳ app/domains/identity/services/register_user.rb:8:in `call'
+  [1m[36mUser Exists? (2.0ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  ↳ app/domains/identity/services/register_user.rb:8:in `call'
+  [1m[36mUser Create (0.6ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "A B"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 1], ["time_zone", "Europe/London"], ["created_at", "2026-11-29 14:11:38.457592"], ["updated_at", "2026-11-29 14:11:38.457592"]]
+  ↳ app/domains/identity/services/register_user.rb:8:in `call'
+  [1m[36mTRANSACTION (4.5ms)[0m  [1m[35mCOMMIT[0m
+  ↳ app/domains/identity/services/register_user.rb:8:in `call'
+Completed 201 Created in 350ms (Views: 0.2ms | ActiveRecord: 20.8ms (2 queries, 0 cached) | GC: 0.0ms)
+
+
+  [1m[36mUser Delete All (5.3ms)[0m  [1m[31mDELETE FROM "users" WHERE "users"."email" = $1[0m  [["email", "[FILTERED]"]]
+  [1m[35m (12.8ms)[0m  [1m[35mCREATE DATABASE "pro_coach_development" ENCODING = 'unicode'[0m
+  [1m[35m (22.2ms)[0m  [1m[35mCREATE DATABASE "pro_coach_test" ENCODING = 'unicode'[0m
+  [1m[35m (0.6ms)[0m  [1m[34mSELECT pg_try_advisory_lock(392502958156658790)[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.7ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.8ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = $1 ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1[0m  [[nil, "environment"]]
+  [1m[35m (0.7ms)[0m  [1m[34mSELECT pg_advisory_unlock(392502958156658790)[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.3ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+Started GET "/" for 127.0.0.1 at 2026-11-29 14:23:03 +0000
+  [1m[36mActiveRecord::SchemaMigration Load (0.8ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+Processing by Rails::WelcomeController#index as HTML
+  Rendering /home/arslan/.rbenv/versions/3.3.8/lib/ruby/gems/3.3.0/gems/railties-7.2.4/lib/rails/templates/rails/welcome/index.html.erb
+  Rendered /home/arslan/.rbenv/versions/3.3.8/lib/ruby/gems/3.3.0/gems/railties-7.2.4/lib/rails/templates/rails/welcome/index.html.erb (Duration: 1.4ms | GC: 0.0ms)
+Completed 200 OK in 34ms (Views: 14.4ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/icon.png" for 127.0.0.1 at 2026-11-29 14:23:03 +0000
+  
+ActionController::RoutingError (No route matches [GET] "/icon.png"):
+  
+Started POST "/api/v1/auth/login" for ::1 at 2026-11-29 14:24:59 +0000
+Processing by Api::V1::AuthController#login as */*
+  Parameters: {"email"=>"[FILTERED]", "password"=>"[FILTERED]", "auth"=>{"email"=>"[FILTERED]", "password"=>"[FILTERED]"}}
+  [1m[36mUser Load (0.5ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  ↳ app/domains/identity/services/authenticate_user.rb:7:in `call'
+Completed 401 Unauthorized in 38ms (Views: 0.2ms | ActiveRecord: 9.1ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Started POST "/api/v1/auth/signup" for ::1 at 2026-11-29 14:27:38 +0000
+Processing by Api::V1::AuthController#signup as */*
+  Parameters: {"full_name"=>"rao hamza", "email"=>"[FILTERED]", "password"=>"[FILTERED]", "time_zone"=>"Europe/London", "role"=>"trainer", "auth"=>{"full_name"=>"rao hamza", "email"=>"[FILTERED]", "password"=>"[FILTERED]", "time_zone"=>"Europe/London", "role"=>"trainer"}}
+[31mUnpermitted parameter: :auth. Context: { controller: Api::V1::AuthController, action: signup, request: #<ActionDispatch::Request:0x00007f7846855640>, params: {"full_name"=>"rao hamza", "email"=>"[FILTERED]", "password"=>"[FILTERED]", "time_zone"=>"Europe/London", "role"=>"trainer", "controller"=>"api/v1/auth", "action"=>"signup", "auth"=>{"full_name"=>"rao hamza", "email"=>"[FILTERED]", "password"=>"[FILTERED]", "time_zone"=>"Europe/London", "role"=>"trainer"}} }[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN[0m
+  ↳ app/domains/identity/services/register_user.rb:8:in `call'
+  [1m[36mUser Exists? (1.9ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  ↳ app/domains/identity/services/register_user.rb:8:in `call'
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[31mROLLBACK[0m
+  ↳ app/domains/identity/services/register_user.rb:8:in `call'
+Completed 422 Unprocessable Content in 328ms (Views: 0.1ms | ActiveRecord: 6.5ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Started POST "/api/v1/auth/signup" for ::1 at 2026-11-29 14:27:49 +0000
+Processing by Api::V1::AuthController#signup as */*
+  Parameters: {"full_name"=>"rao hamza", "email"=>"[FILTERED]", "password"=>"[FILTERED]", "time_zone"=>"Europe/London", "role"=>"trainer", "auth"=>{"full_name"=>"rao hamza", "email"=>"[FILTERED]", "password"=>"[FILTERED]", "time_zone"=>"Europe/London", "role"=>"trainer"}}
+[31mUnpermitted parameter: :auth. Context: { controller: Api::V1::AuthController, action: signup, request: #<ActionDispatch::Request:0x00007f784674d860>, params: {"full_name"=>"rao hamza", "email"=>"[FILTERED]", "password"=>"[FILTERED]", "time_zone"=>"Europe/London", "role"=>"trainer", "controller"=>"api/v1/auth", "action"=>"signup", "auth"=>{"full_name"=>"rao hamza", "email"=>"[FILTERED]", "password"=>"[FILTERED]", "time_zone"=>"Europe/London", "role"=>"trainer"}} }[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN[0m
+  ↳ app/domains/identity/services/register_user.rb:8:in `call'
+  [1m[36mUser Exists? (1.9ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  ↳ app/domains/identity/services/register_user.rb:8:in `call'
+  [1m[36mUser Create (0.5ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "rao hamza"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 0], ["time_zone", "Europe/London"], ["created_at", "2026-11-29 14:27:49.965138"], ["updated_at", "2026-11-29 14:27:49.965138"]]
+  ↳ app/domains/identity/services/register_user.rb:8:in `call'
+  [1m[36mTRANSACTION (5.3ms)[0m  [1m[35mCOMMIT[0m
+  ↳ app/domains/identity/services/register_user.rb:8:in `call'
+Completed 201 Created in 283ms (Views: 0.2ms | ActiveRecord: 7.8ms (2 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/auth/me" for ::1 at 2026-11-29 14:27:50 +0000
+Processing by Api::V1::AuthController#me as */*
+  Parameters: {"auth"=>{}}
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/api/v1/auth_controller.rb:38:in `current_user'
+Completed 200 OK in 7ms (Views: 0.2ms | ActiveRecord: 0.4ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/auth/me" for ::1 at 2026-11-29 14:27:50 +0000
+Processing by Api::V1::AuthController#me as */*
+  Parameters: {"auth"=>{}}
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/api/v1/auth_controller.rb:38:in `current_user'
+Completed 200 OK in 3ms (Views: 0.2ms | ActiveRecord: 0.4ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Started POST "/api/v1/auth/signup" for ::1 at 2026-11-29 14:28:21 +0000
+Processing by Api::V1::AuthController#signup as */*
+  Parameters: {"full_name"=>"jasinn", "email"=>"[FILTERED]", "password"=>"[FILTERED]", "time_zone"=>"Europe/London", "role"=>"client", "auth"=>{"full_name"=>"jasinn", "email"=>"[FILTERED]", "password"=>"[FILTERED]", "time_zone"=>"Europe/London", "role"=>"client"}}
+[31mUnpermitted parameter: :auth. Context: { controller: Api::V1::AuthController, action: signup, request: #<ActionDispatch::Request:0x00007f7846975840>, params: {"full_name"=>"jasinn", "email"=>"[FILTERED]", "password"=>"[FILTERED]", "time_zone"=>"Europe/London", "role"=>"client", "controller"=>"api/v1/auth", "action"=>"signup", "auth"=>{"full_name"=>"jasinn", "email"=>"[FILTERED]", "password"=>"[FILTERED]", "time_zone"=>"Europe/London", "role"=>"client"}} }[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN[0m
+  ↳ app/domains/identity/services/register_user.rb:8:in `call'
+  [1m[36mUser Exists? (1.8ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  ↳ app/domains/identity/services/register_user.rb:8:in `call'
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[31mROLLBACK[0m
+  ↳ app/domains/identity/services/register_user.rb:8:in `call'
+Completed 422 Unprocessable Content in 276ms (Views: 0.1ms | ActiveRecord: 2.2ms (1 query, 0 cached) | GC: 0.8ms)
+
+
+Started POST "/api/v1/auth/signup" for ::1 at 2026-11-29 14:28:26 +0000
+Processing by Api::V1::AuthController#signup as */*
+  Parameters: {"full_name"=>"jasinn", "email"=>"[FILTERED]", "password"=>"[FILTERED]", "time_zone"=>"Europe/London", "role"=>"client", "auth"=>{"full_name"=>"jasinn", "email"=>"[FILTERED]", "password"=>"[FILTERED]", "time_zone"=>"Europe/London", "role"=>"client"}}
+[31mUnpermitted parameter: :auth. Context: { controller: Api::V1::AuthController, action: signup, request: #<ActionDispatch::Request:0x00007f784685c440>, params: {"full_name"=>"jasinn", "email"=>"[FILTERED]", "password"=>"[FILTERED]", "time_zone"=>"Europe/London", "role"=>"client", "controller"=>"api/v1/auth", "action"=>"signup", "auth"=>{"full_name"=>"jasinn", "email"=>"[FILTERED]", "password"=>"[FILTERED]", "time_zone"=>"Europe/London", "role"=>"client"}} }[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN[0m
+  ↳ app/domains/identity/services/register_user.rb:8:in `call'
+  [1m[36mUser Exists? (1.8ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  ↳ app/domains/identity/services/register_user.rb:8:in `call'
+  [1m[36mUser Create (0.4ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "jasinn"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 1], ["time_zone", "Europe/London"], ["created_at", "2026-11-29 14:28:26.697430"], ["updated_at", "2026-11-29 14:28:26.697430"]]
+  ↳ app/domains/identity/services/register_user.rb:8:in `call'
+  [1m[36mTRANSACTION (4.9ms)[0m  [1m[35mCOMMIT[0m
+  ↳ app/domains/identity/services/register_user.rb:8:in `call'
+Completed 201 Created in 284ms (Views: 0.2ms | ActiveRecord: 7.2ms (2 queries, 0 cached) | GC: 0.8ms)
+
+
+Started GET "/api/v1/auth/me" for ::1 at 2026-11-29 14:28:26 +0000
+Processing by Api::V1::AuthController#me as */*
+  Parameters: {"auth"=>{}}
+  [1m[36mUser Load (2.0ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 3], ["LIMIT", 1]]
+  ↳ app/controllers/api/v1/auth_controller.rb:38:in `current_user'
+Completed 200 OK in 4ms (Views: 0.1ms | ActiveRecord: 2.0ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/auth/me" for ::1 at 2026-11-29 14:28:26 +0000
+Processing by Api::V1::AuthController#me as */*
+  Parameters: {"auth"=>{}}
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 3], ["LIMIT", 1]]
+  ↳ app/controllers/api/v1/auth_controller.rb:38:in `current_user'
+Completed 200 OK in 5ms (Views: 0.2ms | ActiveRecord: 0.4ms (1 query, 0 cached) | GC: 0.0ms)
+
+

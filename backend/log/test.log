@@ -1,0 +1,348 @@
+  [1m[35m (14.2ms)[0m  [1m[35mCREATE DATABASE "pro_coach_test" ENCODING = 'unicode'[0m
+  [1m[35m (98.7ms)[0m  [1m[35mCREATE TABLE "schema_migrations" ("version" character varying NOT NULL PRIMARY KEY)[0m
+  [1m[35m (64.4ms)[0m  [1m[35mCREATE TABLE "ar_internal_metadata" ("key" character varying NOT NULL PRIMARY KEY, "value" character varying, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL)[0m
+  [1m[35m (0.7ms)[0m  [1m[34mSELECT pg_try_advisory_lock(8000079228188179440)[0m
+  [1m[36mActiveRecord::SchemaMigration Load (1.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[36mActiveRecord::InternalMetadata Load (3.3ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = $1 ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1[0m  [[nil, "environment"]]
+  [1m[36mActiveRecord::InternalMetadata Create (15.4ms)[0m  [1m[32mINSERT INTO "ar_internal_metadata" ("key", "value", "created_at", "updated_at") VALUES ('environment', 'test', '2026-11-29 14:09:21.795772', '2026-11-29 14:09:21.795783') RETURNING "key"[0m
+Migrating to CreateUsers (20261129140913)
+  [1m[36mTRANSACTION (1.4ms)[0m  [1m[35mBEGIN[0m
+  [1m[35m (59.1ms)[0m  [1m[35mCREATE TABLE "users" ("id" bigserial primary key, "full_name" character varying NOT NULL, "email" character varying NOT NULL, "password_digest" character varying NOT NULL, "role" integer NOT NULL, "time_zone" character varying DEFAULT 'Europe/London' NOT NULL, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL)[0m
+  [1m[35m (27.4ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_users_on_email" ON "users" ("email")[0m
+  [1m[36mActiveRecord::SchemaMigration Create (1.2ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20261129140913') RETURNING "version"[0m
+  [1m[36mTRANSACTION (13.4ms)[0m  [1m[35mCOMMIT[0m
+  [1m[35m (0.9ms)[0m  [1m[34mSELECT pg_advisory_unlock(8000079228188179440)[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.9ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[36mActiveRecord::InternalMetadata Load (1.0ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = $1 ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1[0m  [[nil, "schema_sha1"]]
+  [1m[36mActiveRecord::SchemaMigration Load (0.8ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.7ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = $1 ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1[0m  [[nil, "environment"]]
+  [1m[36mActiveRecord::SchemaMigration Load (0.2ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.3ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = $1 ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1[0m  [[nil, "environment"]]
+  [1m[36mActiveRecord::SchemaMigration Load (0.2ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.3ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = $1 ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1[0m  [[nil, "environment"]]
+  [1m[35m (359.9ms)[0m  [1m[35mDROP DATABASE IF EXISTS "pro_coach_test"[0m
+  [1m[35m (1071.6ms)[0m  [1m[35mCREATE DATABASE "pro_coach_test" ENCODING = 'unicode'[0m
+  [1m[35mSQL (21.4ms)[0m  [1m[35mCREATE EXTENSION IF NOT EXISTS "plpgsql"[0m
+  [1m[35m (0.8ms)[0m  [1m[35mDROP TABLE IF EXISTS "users" CASCADE[0m
+  [1m[35m (58.0ms)[0m  [1m[35mCREATE TABLE "users" ("id" bigserial primary key, "full_name" character varying NOT NULL, "email" character varying NOT NULL, "password_digest" character varying NOT NULL, "role" integer NOT NULL, "time_zone" character varying DEFAULT 'Europe/London' NOT NULL, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL)[0m
+  [1m[35m (29.1ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_users_on_email" ON "users" ("email")[0m
+  [1m[35m (47.0ms)[0m  [1m[35mCREATE TABLE "schema_migrations" ("version" character varying NOT NULL PRIMARY KEY)[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.4ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[35m (9.3ms)[0m  [1m[32mINSERT INTO "schema_migrations" (version) VALUES (20261129140913)[0m
+  [1m[35m (46.4ms)[0m  [1m[35mCREATE TABLE "ar_internal_metadata" ("key" character varying NOT NULL PRIMARY KEY, "value" character varying, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL)[0m
+  [1m[36mActiveRecord::InternalMetadata Load (1.0ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = $1 ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1[0m  [[nil, "environment"]]
+  [1m[36mActiveRecord::InternalMetadata Create (9.6ms)[0m  [1m[32mINSERT INTO "ar_internal_metadata" ("key", "value", "created_at", "updated_at") VALUES ('environment', 'test', '2026-11-29 14:09:26.979126', '2026-11-29 14:09:26.979132') RETURNING "key"[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.3ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = $1 ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1[0m  [[nil, "environment"]]
+  [1m[36mActiveRecord::InternalMetadata Load (0.3ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = $1 ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1[0m  [[nil, "schema_sha1"]]
+  [1m[36mActiveRecord::InternalMetadata Create (9.2ms)[0m  [1m[32mINSERT INTO "ar_internal_metadata" ("key", "value", "created_at", "updated_at") VALUES ('schema_sha1', '097bfe538d11ce424e15f65a5b6f16e3ff50b287', '2026-11-29 14:09:26.991622', '2026-11-29 14:09:26.991627') RETURNING "key"[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.6ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN[0m
+Started POST "/api/v1/auth/signup" for 127.0.0.1 at 2026-11-29 14:09:27 +0000
+Processing by Api::V1::AuthController#signup as JSON
+  Parameters: {"full_name"=>"Jane Doe", "email"=>"[FILTERED]", "password"=>"[FILTERED]", "role"=>"trainer", "time_zone"=>"Europe/London", "auth"=>{"full_name"=>"Jane Doe", "email"=>"[FILTERED]", "password"=>"[FILTERED]", "role"=>"trainer", "time_zone"=>"Europe/London"}}
+[31mUnpermitted parameter: :auth. Context: { controller: Api::V1::AuthController, action: signup, request: #<ActionDispatch::Request:0x00007fe7c577a970>, params: {"full_name"=>"Jane Doe", "email"=>"[FILTERED]", "password"=>"[FILTERED]", "role"=>"trainer", "time_zone"=>"Europe/London", "controller"=>"api/v1/auth", "action"=>"signup", "auth"=>{"full_name"=>"Jane Doe", "email"=>"[FILTERED]", "password"=>"[FILTERED]", "role"=>"trainer", "time_zone"=>"Europe/London"}} }[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (1.0ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.9ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Doe"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 0], ["time_zone", "Europe/London"], ["created_at", "2026-11-29 14:09:27.208492"], ["updated_at", "2026-11-29 14:09:27.208492"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Completed 500 Internal Server Error in 59ms (ActiveRecord: 8.9ms (2 queries, 0 cached) | GC: 1.2ms)
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.6ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.4ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 0], ["time_zone", "Europe/London"], ["created_at", "2026-11-29 14:09:27.219977"], ["updated_at", "2026-11-29 14:09:27.219977"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started POST "/api/v1/auth/signup" for 127.0.0.1 at 2026-11-29 14:09:27 +0000
+Processing by Api::V1::AuthController#signup as JSON
+  Parameters: {"full_name"=>"Jane Doe", "email"=>"[FILTERED]", "password"=>"[FILTERED]", "role"=>"trainer", "time_zone"=>"Europe/London", "auth"=>{"full_name"=>"Jane Doe", "email"=>"[FILTERED]", "password"=>"[FILTERED]", "role"=>"trainer", "time_zone"=>"Europe/London"}}
+[31mUnpermitted parameter: :auth. Context: { controller: Api::V1::AuthController, action: signup, request: #<ActionDispatch::Request:0x00007fe7c58b3990>, params: {"full_name"=>"Jane Doe", "email"=>"[FILTERED]", "password"=>"[FILTERED]", "role"=>"trainer", "time_zone"=>"Europe/London", "controller"=>"api/v1/auth", "action"=>"signup", "auth"=>{"full_name"=>"Jane Doe", "email"=>"[FILTERED]", "password"=>"[FILTERED]", "role"=>"trainer", "time_zone"=>"Europe/London"}} }[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (1.2ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[31mROLLBACK TO SAVEPOINT active_record_1[0m
+Completed 422 Unprocessable Content in 13ms (Views: 0.3ms | ActiveRecord: 1.6ms (1 query, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+Started POST "/api/v1/auth/signup" for 127.0.0.1 at 2026-11-29 14:09:27 +0000
+Processing by Api::V1::AuthController#signup as JSON
+  Parameters: {"full_name"=>"Jane Doe", "email"=>"[FILTERED]", "password"=>"[FILTERED]", "role"=>"trainer", "time_zone"=>"Mars/Olympus", "auth"=>{"full_name"=>"Jane Doe", "email"=>"[FILTERED]", "password"=>"[FILTERED]", "role"=>"trainer", "time_zone"=>"Mars/Olympus"}}
+[31mUnpermitted parameter: :auth. Context: { controller: Api::V1::AuthController, action: signup, request: #<ActionDispatch::Request:0x00007fe7c5870960>, params: {"full_name"=>"Jane Doe", "email"=>"[FILTERED]", "password"=>"[FILTERED]", "role"=>"trainer", "time_zone"=>"Mars/Olympus", "controller"=>"api/v1/auth", "action"=>"signup", "auth"=>{"full_name"=>"Jane Doe", "email"=>"[FILTERED]", "password"=>"[FILTERED]", "role"=>"trainer", "time_zone"=>"Mars/Olympus"}} }[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (1.1ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[31mROLLBACK TO SAVEPOINT active_record_1[0m
+Completed 422 Unprocessable Content in 6ms (Views: 0.2ms | ActiveRecord: 1.4ms (1 query, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.8ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.5ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 0], ["time_zone", "Europe/London"], ["created_at", "2026-11-29 14:09:27.290767"], ["updated_at", "2026-11-29 14:09:27.290767"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started POST "/api/v1/auth/login" for 127.0.0.1 at 2026-11-29 14:09:27 +0000
+Processing by Api::V1::AuthController#login as JSON
+  Parameters: {"email"=>"[FILTERED]", "password"=>"[FILTERED]", "auth"=>{"email"=>"[FILTERED]", "password"=>"[FILTERED]"}}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+Completed 500 Internal Server Error in 5ms (ActiveRecord: 0.5ms (1 query, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.7ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.5ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 0], ["time_zone", "Europe/London"], ["created_at", "2026-11-29 14:09:27.306497"], ["updated_at", "2026-11-29 14:09:27.306497"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started POST "/api/v1/auth/login" for 127.0.0.1 at 2026-11-29 14:09:27 +0000
+Processing by Api::V1::AuthController#login as JSON
+  Parameters: {"email"=>"[FILTERED]", "password"=>"[FILTERED]", "auth"=>{"email"=>"[FILTERED]", "password"=>"[FILTERED]"}}
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+Completed 401 Unauthorized in 3ms (Views: 0.2ms | ActiveRecord: 0.4ms (1 query, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.7ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.4ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 0], ["time_zone", "Europe/London"], ["created_at", "2026-11-29 14:09:27.323425"], ["updated_at", "2026-11-29 14:09:27.323425"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+Started GET "/api/v1/auth/me" for 127.0.0.1 at 2026-11-29 14:09:27 +0000
+Processing by Api::V1::AuthController#me as HTML
+Completed 401 Unauthorized in 0ms (Views: 0.2ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+Started GET "/api/v1/auth/me" for 127.0.0.1 at 2026-11-29 14:09:27 +0000
+Processing by Api::V1::AuthController#me as HTML
+Completed 401 Unauthorized in 0ms (Views: 0.2ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mActiveRecord::InternalMetadata Load (1.4ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = $1 ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1[0m  [[nil, "schema_sha1"]]
+  [1m[36mActiveRecord::SchemaMigration Load (0.8ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+Started POST "/api/v1/auth/signup" for 127.0.0.1 at 2026-11-29 14:09:33 +0000
+Processing by Api::V1::AuthController#signup as JSON
+  Parameters: {"full_name"=>"Jane Doe", "email"=>"[FILTERED]", "password"=>"[FILTERED]", "role"=>"trainer", "time_zone"=>"Europe/London", "auth"=>{"full_name"=>"Jane Doe", "email"=>"[FILTERED]", "password"=>"[FILTERED]", "role"=>"trainer", "time_zone"=>"Europe/London"}}
+[31mUnpermitted parameter: :auth. Context: { controller: Api::V1::AuthController, action: signup, request: #<ActionDispatch::Request:0x00007f523a850460>, params: {"full_name"=>"Jane Doe", "email"=>"[FILTERED]", "password"=>"[FILTERED]", "role"=>"trainer", "time_zone"=>"Europe/London", "controller"=>"api/v1/auth", "action"=>"signup", "auth"=>{"full_name"=>"Jane Doe", "email"=>"[FILTERED]", "password"=>"[FILTERED]", "role"=>"trainer", "time_zone"=>"Europe/London"}} }[0m
+  [1m[36mTRANSACTION (0.5ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (1.5ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.6ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Doe"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 0], ["time_zone", "Europe/London"], ["created_at", "2026-11-29 14:09:33.317168"], ["updated_at", "2026-11-29 14:09:33.317168"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Completed 201 Created in 103ms (Views: 0.4ms | ActiveRecord: 14.0ms (2 queries, 0 cached) | GC: 2.5ms)
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.8ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.5ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 0], ["time_zone", "Europe/London"], ["created_at", "2026-11-29 14:09:33.337951"], ["updated_at", "2026-11-29 14:09:33.337951"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started POST "/api/v1/auth/signup" for 127.0.0.1 at 2026-11-29 14:09:33 +0000
+Processing by Api::V1::AuthController#signup as JSON
+  Parameters: {"full_name"=>"Jane Doe", "email"=>"[FILTERED]", "password"=>"[FILTERED]", "role"=>"trainer", "time_zone"=>"Europe/London", "auth"=>{"full_name"=>"Jane Doe", "email"=>"[FILTERED]", "password"=>"[FILTERED]", "role"=>"trainer", "time_zone"=>"Europe/London"}}
+[31mUnpermitted parameter: :auth. Context: { controller: Api::V1::AuthController, action: signup, request: #<ActionDispatch::Request:0x00007f523a54d8f8>, params: {"full_name"=>"Jane Doe", "email"=>"[FILTERED]", "password"=>"[FILTERED]", "role"=>"trainer", "time_zone"=>"Europe/London", "controller"=>"api/v1/auth", "action"=>"signup", "auth"=>{"full_name"=>"Jane Doe", "email"=>"[FILTERED]", "password"=>"[FILTERED]", "role"=>"trainer", "time_zone"=>"Europe/London"}} }[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.8ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[31mROLLBACK TO SAVEPOINT active_record_1[0m
+Completed 422 Unprocessable Content in 9ms (Views: 0.3ms | ActiveRecord: 1.0ms (1 query, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.6ms)[0m  [1m[35mBEGIN[0m
+Started POST "/api/v1/auth/signup" for 127.0.0.1 at 2026-11-29 14:09:33 +0000
+Processing by Api::V1::AuthController#signup as JSON
+  Parameters: {"full_name"=>"Jane Doe", "email"=>"[FILTERED]", "password"=>"[FILTERED]", "role"=>"trainer", "time_zone"=>"Mars/Olympus", "auth"=>{"full_name"=>"Jane Doe", "email"=>"[FILTERED]", "password"=>"[FILTERED]", "role"=>"trainer", "time_zone"=>"Mars/Olympus"}}
+[31mUnpermitted parameter: :auth. Context: { controller: Api::V1::AuthController, action: signup, request: #<ActionDispatch::Request:0x00007f523a748860>, params: {"full_name"=>"Jane Doe", "email"=>"[FILTERED]", "password"=>"[FILTERED]", "role"=>"trainer", "time_zone"=>"Mars/Olympus", "controller"=>"api/v1/auth", "action"=>"signup", "auth"=>{"full_name"=>"Jane Doe", "email"=>"[FILTERED]", "password"=>"[FILTERED]", "role"=>"trainer", "time_zone"=>"Mars/Olympus"}} }[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.8ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[31mROLLBACK TO SAVEPOINT active_record_1[0m
+Completed 422 Unprocessable Content in 6ms (Views: 0.1ms | ActiveRecord: 1.1ms (1 query, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.7ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.4ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 0], ["time_zone", "Europe/London"], ["created_at", "2026-11-29 14:09:33.373984"], ["updated_at", "2026-11-29 14:09:33.373984"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started POST "/api/v1/auth/login" for 127.0.0.1 at 2026-11-29 14:09:33 +0000
+Processing by Api::V1::AuthController#login as JSON
+  Parameters: {"email"=>"[FILTERED]", "password"=>"[FILTERED]", "auth"=>{"email"=>"[FILTERED]", "password"=>"[FILTERED]"}}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+Completed 200 OK in 6ms (Views: 0.2ms | ActiveRecord: 0.5ms (1 query, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (1.0ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.5ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 0], ["time_zone", "Europe/London"], ["created_at", "2026-11-29 14:09:33.395989"], ["updated_at", "2026-11-29 14:09:33.395989"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started POST "/api/v1/auth/login" for 127.0.0.1 at 2026-11-29 14:09:33 +0000
+Processing by Api::V1::AuthController#login as JSON
+  Parameters: {"email"=>"[FILTERED]", "password"=>"[FILTERED]", "auth"=>{"email"=>"[FILTERED]", "password"=>"[FILTERED]"}}
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+Completed 401 Unauthorized in 3ms (Views: 0.2ms | ActiveRecord: 0.3ms (1 query, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (1.0ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.4ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 0], ["time_zone", "Europe/London"], ["created_at", "2026-11-29 14:09:33.409797"], ["updated_at", "2026-11-29 14:09:33.409797"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started GET "/api/v1/auth/me" for 127.0.0.1 at 2026-11-29 14:09:33 +0000
+Processing by Api::V1::AuthController#me as HTML
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 10], ["LIMIT", 1]]
+Completed 200 OK in 2ms (Views: 0.3ms | ActiveRecord: 0.3ms (1 query, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+Started GET "/api/v1/auth/me" for 127.0.0.1 at 2026-11-29 14:09:33 +0000
+Processing by Api::V1::AuthController#me as HTML
+Completed 401 Unauthorized in 0ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+Started GET "/api/v1/auth/me" for 127.0.0.1 at 2026-11-29 14:09:33 +0000
+Processing by Api::V1::AuthController#me as HTML
+Completed 401 Unauthorized in 1ms (Views: 0.3ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mActiveRecord::InternalMetadata Load (1.5ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = $1 ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1[0m  [[nil, "schema_sha1"]]
+  [1m[36mActiveRecord::SchemaMigration Load (0.9ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN[0m
+Started POST "/api/v1/auth/signup" for 127.0.0.1 at 2026-11-29 14:11:32 +0000
+Processing by Api::V1::AuthController#signup as JSON
+  Parameters: {"full_name"=>"Jane Doe", "email"=>"[FILTERED]", "password"=>"[FILTERED]", "role"=>"trainer", "time_zone"=>"Europe/London", "auth"=>{"full_name"=>"Jane Doe", "email"=>"[FILTERED]", "password"=>"[FILTERED]", "role"=>"trainer", "time_zone"=>"Europe/London"}}
+[31mUnpermitted parameter: :auth. Context: { controller: Api::V1::AuthController, action: signup, request: #<ActionDispatch::Request:0x00007f245ec91060>, params: {"full_name"=>"Jane Doe", "email"=>"[FILTERED]", "password"=>"[FILTERED]", "role"=>"trainer", "time_zone"=>"Europe/London", "controller"=>"api/v1/auth", "action"=>"signup", "auth"=>{"full_name"=>"Jane Doe", "email"=>"[FILTERED]", "password"=>"[FILTERED]", "role"=>"trainer", "time_zone"=>"Europe/London"}} }[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.8ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.7ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Doe"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 0], ["time_zone", "Europe/London"], ["created_at", "2026-11-29 14:11:32.069726"], ["updated_at", "2026-11-29 14:11:32.069726"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Completed 201 Created in 43ms (Views: 0.2ms | ActiveRecord: 6.4ms (2 queries, 0 cached) | GC: 2.6ms)
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.5ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.3ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 0], ["time_zone", "Europe/London"], ["created_at", "2026-11-29 14:11:32.083569"], ["updated_at", "2026-11-29 14:11:32.083569"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started POST "/api/v1/auth/signup" for 127.0.0.1 at 2026-11-29 14:11:32 +0000
+Processing by Api::V1::AuthController#signup as JSON
+  Parameters: {"full_name"=>"Jane Doe", "email"=>"[FILTERED]", "password"=>"[FILTERED]", "role"=>"trainer", "time_zone"=>"Europe/London", "auth"=>{"full_name"=>"Jane Doe", "email"=>"[FILTERED]", "password"=>"[FILTERED]", "role"=>"trainer", "time_zone"=>"Europe/London"}}
+[31mUnpermitted parameter: :auth. Context: { controller: Api::V1::AuthController, action: signup, request: #<ActionDispatch::Request:0x00007f245e98af10>, params: {"full_name"=>"Jane Doe", "email"=>"[FILTERED]", "password"=>"[FILTERED]", "role"=>"trainer", "time_zone"=>"Europe/London", "controller"=>"api/v1/auth", "action"=>"signup", "auth"=>{"full_name"=>"Jane Doe", "email"=>"[FILTERED]", "password"=>"[FILTERED]", "role"=>"trainer", "time_zone"=>"Europe/London"}} }[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.7ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[31mROLLBACK TO SAVEPOINT active_record_1[0m
+Completed 422 Unprocessable Content in 8ms (Views: 0.2ms | ActiveRecord: 1.0ms (1 query, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+Started POST "/api/v1/auth/signup" for 127.0.0.1 at 2026-11-29 14:11:32 +0000
+Processing by Api::V1::AuthController#signup as JSON
+  Parameters: {"full_name"=>"Jane Doe", "email"=>"[FILTERED]", "password"=>"[FILTERED]", "role"=>"trainer", "time_zone"=>"Mars/Olympus", "auth"=>{"full_name"=>"Jane Doe", "email"=>"[FILTERED]", "password"=>"[FILTERED]", "role"=>"trainer", "time_zone"=>"Mars/Olympus"}}
+[31mUnpermitted parameter: :auth. Context: { controller: Api::V1::AuthController, action: signup, request: #<ActionDispatch::Request:0x00007f245eb86698>, params: {"full_name"=>"Jane Doe", "email"=>"[FILTERED]", "password"=>"[FILTERED]", "role"=>"trainer", "time_zone"=>"Mars/Olympus", "controller"=>"api/v1/auth", "action"=>"signup", "auth"=>{"full_name"=>"Jane Doe", "email"=>"[FILTERED]", "password"=>"[FILTERED]", "role"=>"trainer", "time_zone"=>"Mars/Olympus"}} }[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.5ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[31mROLLBACK TO SAVEPOINT active_record_1[0m
+Completed 422 Unprocessable Content in 4ms (Views: 0.1ms | ActiveRecord: 0.8ms (1 query, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (1.9ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.6ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.4ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 0], ["time_zone", "Europe/London"], ["created_at", "2026-11-29 14:11:32.109817"], ["updated_at", "2026-11-29 14:11:32.109817"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started POST "/api/v1/auth/login" for 127.0.0.1 at 2026-11-29 14:11:32 +0000
+Processing by Api::V1::AuthController#login as JSON
+  Parameters: {"email"=>"[FILTERED]", "password"=>"[FILTERED]", "auth"=>{"email"=>"[FILTERED]", "password"=>"[FILTERED]"}}
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+Completed 200 OK in 4ms (Views: 0.1ms | ActiveRecord: 0.3ms (1 query, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (1.2ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.4ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 0], ["time_zone", "Europe/London"], ["created_at", "2026-11-29 14:11:32.122844"], ["updated_at", "2026-11-29 14:11:32.122844"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started POST "/api/v1/auth/login" for 127.0.0.1 at 2026-11-29 14:11:32 +0000
+Processing by Api::V1::AuthController#login as JSON
+  Parameters: {"email"=>"[FILTERED]", "password"=>"[FILTERED]", "auth"=>{"email"=>"[FILTERED]", "password"=>"[FILTERED]"}}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+Completed 401 Unauthorized in 2ms (Views: 0.1ms | ActiveRecord: 0.3ms (1 query, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.5ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.3ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 0], ["time_zone", "Europe/London"], ["created_at", "2026-11-29 14:11:32.133473"], ["updated_at", "2026-11-29 14:11:32.133473"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started GET "/api/v1/auth/me" for 127.0.0.1 at 2026-11-29 14:11:32 +0000
+Processing by Api::V1::AuthController#me as HTML
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 15], ["LIMIT", 1]]
+Completed 200 OK in 3ms (Views: 0.4ms | ActiveRecord: 0.3ms (1 query, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+Started GET "/api/v1/auth/me" for 127.0.0.1 at 2026-11-29 14:11:32 +0000
+Processing by Api::V1::AuthController#me as HTML
+Completed 401 Unauthorized in 0ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+Started GET "/api/v1/auth/me" for 127.0.0.1 at 2026-11-29 14:11:32 +0000
+Processing by Api::V1::AuthController#me as HTML
+Completed 401 Unauthorized in 0ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.9ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = $1 ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1[0m  [[nil, "schema_sha1"]]
+  [1m[36mActiveRecord::SchemaMigration Load (0.7ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+Started POST "/api/v1/auth/signup" for 127.0.0.1 at 2026-11-29 14:21:40 +0000
+Processing by Api::V1::AuthController#signup as JSON
+  Parameters: {"full_name"=>"Jane Doe", "email"=>"[FILTERED]", "password"=>"[FILTERED]", "role"=>"trainer", "time_zone"=>"Europe/London", "auth"=>{"full_name"=>"Jane Doe", "email"=>"[FILTERED]", "password"=>"[FILTERED]", "role"=>"trainer", "time_zone"=>"Europe/London"}}
+[31mUnpermitted parameter: :auth. Context: { controller: Api::V1::AuthController, action: signup, request: #<ActionDispatch::Request:0x00007fe9c80d5700>, params: {"full_name"=>"Jane Doe", "email"=>"[FILTERED]", "password"=>"[FILTERED]", "role"=>"trainer", "time_zone"=>"Europe/London", "controller"=>"api/v1/auth", "action"=>"signup", "auth"=>{"full_name"=>"Jane Doe", "email"=>"[FILTERED]", "password"=>"[FILTERED]", "role"=>"trainer", "time_zone"=>"Europe/London"}} }[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.8ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.4ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Doe"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 0], ["time_zone", "Europe/London"], ["created_at", "2026-11-29 14:21:40.594524"], ["updated_at", "2026-11-29 14:21:40.594524"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Completed 201 Created in 35ms (Views: 0.2ms | ActiveRecord: 5.7ms (2 queries, 0 cached) | GC: 2.5ms)
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.7ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.4ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 0], ["time_zone", "Europe/London"], ["created_at", "2026-11-29 14:21:40.607195"], ["updated_at", "2026-11-29 14:21:40.607195"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started POST "/api/v1/auth/signup" for 127.0.0.1 at 2026-11-29 14:21:40 +0000
+Processing by Api::V1::AuthController#signup as JSON
+  Parameters: {"full_name"=>"Jane Doe", "email"=>"[FILTERED]", "password"=>"[FILTERED]", "role"=>"trainer", "time_zone"=>"Europe/London", "auth"=>{"full_name"=>"Jane Doe", "email"=>"[FILTERED]", "password"=>"[FILTERED]", "role"=>"trainer", "time_zone"=>"Europe/London"}}
+[31mUnpermitted parameter: :auth. Context: { controller: Api::V1::AuthController, action: signup, request: #<ActionDispatch::Request:0x00007fe9c7e08cc0>, params: {"full_name"=>"Jane Doe", "email"=>"[FILTERED]", "password"=>"[FILTERED]", "role"=>"trainer", "time_zone"=>"Europe/London", "controller"=>"api/v1/auth", "action"=>"signup", "auth"=>{"full_name"=>"Jane Doe", "email"=>"[FILTERED]", "password"=>"[FILTERED]", "role"=>"trainer", "time_zone"=>"Europe/London"}} }[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.7ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[31mROLLBACK TO SAVEPOINT active_record_1[0m
+Completed 422 Unprocessable Content in 6ms (Views: 0.2ms | ActiveRecord: 1.0ms (1 query, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+Started POST "/api/v1/auth/signup" for 127.0.0.1 at 2026-11-29 14:21:40 +0000
+Processing by Api::V1::AuthController#signup as JSON
+  Parameters: {"full_name"=>"Jane Doe", "email"=>"[FILTERED]", "password"=>"[FILTERED]", "role"=>"trainer", "time_zone"=>"Mars/Olympus", "auth"=>{"full_name"=>"Jane Doe", "email"=>"[FILTERED]", "password"=>"[FILTERED]", "role"=>"trainer", "time_zone"=>"Mars/Olympus"}}
+[31mUnpermitted parameter: :auth. Context: { controller: Api::V1::AuthController, action: signup, request: #<ActionDispatch::Request:0x00007fe9c8054b00>, params: {"full_name"=>"Jane Doe", "email"=>"[FILTERED]", "password"=>"[FILTERED]", "role"=>"trainer", "time_zone"=>"Mars/Olympus", "controller"=>"api/v1/auth", "action"=>"signup", "auth"=>{"full_name"=>"Jane Doe", "email"=>"[FILTERED]", "password"=>"[FILTERED]", "role"=>"trainer", "time_zone"=>"Mars/Olympus"}} }[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.7ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[31mROLLBACK TO SAVEPOINT active_record_1[0m
+Completed 422 Unprocessable Content in 4ms (Views: 0.1ms | ActiveRecord: 1.2ms (1 query, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.6ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.3ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 0], ["time_zone", "Europe/London"], ["created_at", "2026-11-29 14:21:40.630146"], ["updated_at", "2026-11-29 14:21:40.630146"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started POST "/api/v1/auth/login" for 127.0.0.1 at 2026-11-29 14:21:40 +0000
+Processing by Api::V1::AuthController#login as JSON
+  Parameters: {"email"=>"[FILTERED]", "password"=>"[FILTERED]", "auth"=>{"email"=>"[FILTERED]", "password"=>"[FILTERED]"}}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+Completed 200 OK in 4ms (Views: 0.2ms | ActiveRecord: 0.4ms (1 query, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.7ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.3ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 0], ["time_zone", "Europe/London"], ["created_at", "2026-11-29 14:21:40.642986"], ["updated_at", "2026-11-29 14:21:40.642986"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started POST "/api/v1/auth/login" for 127.0.0.1 at 2026-11-29 14:21:40 +0000
+Processing by Api::V1::AuthController#login as JSON
+  Parameters: {"email"=>"[FILTERED]", "password"=>"[FILTERED]", "auth"=>{"email"=>"[FILTERED]", "password"=>"[FILTERED]"}}
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+Completed 401 Unauthorized in 2ms (Views: 0.1ms | ActiveRecord: 0.2ms (1 query, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.6ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.3ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 0], ["time_zone", "Europe/London"], ["created_at", "2026-11-29 14:21:40.653230"], ["updated_at", "2026-11-29 14:21:40.653230"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started GET "/api/v1/auth/me" for 127.0.0.1 at 2026-11-29 14:21:40 +0000
+Processing by Api::V1::AuthController#me as HTML
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 20], ["LIMIT", 1]]
+Completed 200 OK in 2ms (Views: 0.1ms | ActiveRecord: 0.3ms (1 query, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+Started GET "/api/v1/auth/me" for 127.0.0.1 at 2026-11-29 14:21:40 +0000
+Processing by Api::V1::AuthController#me as HTML
+Completed 401 Unauthorized in 0ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+Started GET "/api/v1/auth/me" for 127.0.0.1 at 2026-11-29 14:21:40 +0000
+Processing by Api::V1::AuthController#me as HTML
+Completed 401 Unauthorized in 0ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[31mROLLBACK[0m
