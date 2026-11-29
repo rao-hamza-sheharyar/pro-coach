@@ -346,3 +346,1266 @@ Started GET "/api/v1/auth/me" for 127.0.0.1 at 2026-11-29 14:21:40 +0000
 Processing by Api::V1::AuthController#me as HTML
 Completed 401 Unauthorized in 0ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
   [1m[36mTRANSACTION (0.1ms)[0m  [1m[31mROLLBACK[0m
+  [1m[35m (0.3ms)[0m  [1m[34mSELECT pg_try_advisory_lock(8000079228188179440)[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.6ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.7ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = $1 ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1[0m  [[nil, "environment"]]
+Migrating to CreateCoachingRelationships (20261129150000)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[35m (11.4ms)[0m  [1m[35mCREATE TABLE "coaching_relationships" ("id" bigserial primary key, "trainer_id" bigint NOT NULL, "client_id" bigint NOT NULL, "status" integer DEFAULT 0 NOT NULL, "goal" character varying, "starting_weight_kg" decimal(5,2), "notes" text, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL, CONSTRAINT "fk_rails_4bc0dd3616"
+FOREIGN KEY ("trainer_id")
+  REFERENCES "users" ("id")
+, CONSTRAINT "fk_rails_116c33da8a"
+FOREIGN KEY ("client_id")
+  REFERENCES "users" ("id")
+)[0m
+  [1m[35m (1.8ms)[0m  [1m[35mCREATE INDEX "index_coaching_relationships_on_trainer_id" ON "coaching_relationships" ("trainer_id")[0m
+  [1m[35m (1.8ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_coaching_relationships_on_client_id" ON "coaching_relationships" ("client_id")[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.4ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20261129150000') RETURNING "version"[0m
+  [1m[36mTRANSACTION (1.2ms)[0m  [1m[35mCOMMIT[0m
+  [1m[35m (0.3ms)[0m  [1m[34mSELECT pg_advisory_unlock(8000079228188179440)[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.3ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.8ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = $1 ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1[0m  [[nil, "schema_sha1"]]
+  [1m[36mActiveRecord::SchemaMigration Load (0.7ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.8ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = $1 ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1[0m  [[nil, "environment"]]
+  [1m[36mActiveRecord::SchemaMigration Load (0.3ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.4ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = $1 ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1[0m  [[nil, "environment"]]
+  [1m[36mActiveRecord::SchemaMigration Load (0.3ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.3ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = $1 ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1[0m  [[nil, "environment"]]
+  [1m[35m (48.5ms)[0m  [1m[35mDROP DATABASE IF EXISTS "pro_coach_test"[0m
+  [1m[35m (111.7ms)[0m  [1m[35mCREATE DATABASE "pro_coach_test" ENCODING = 'unicode'[0m
+  [1m[35mSQL (16.0ms)[0m  [1m[35mCREATE EXTENSION IF NOT EXISTS "plpgsql"[0m
+  [1m[35m (0.3ms)[0m  [1m[35mDROP TABLE IF EXISTS "coaching_relationships" CASCADE[0m
+  [1m[35m (7.4ms)[0m  [1m[35mCREATE TABLE "coaching_relationships" ("id" bigserial primary key, "trainer_id" bigint NOT NULL, "client_id" bigint NOT NULL, "status" integer DEFAULT 0 NOT NULL, "goal" character varying, "starting_weight_kg" decimal(5,2), "notes" text, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL)[0m
+  [1m[35m (2.7ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_coaching_relationships_on_client_id" ON "coaching_relationships" ("client_id")[0m
+  [1m[35m (2.6ms)[0m  [1m[35mCREATE INDEX "index_coaching_relationships_on_trainer_id" ON "coaching_relationships" ("trainer_id")[0m
+  [1m[35m (0.2ms)[0m  [1m[35mDROP TABLE IF EXISTS "users" CASCADE[0m
+  [1m[35m (6.2ms)[0m  [1m[35mCREATE TABLE "users" ("id" bigserial primary key, "full_name" character varying NOT NULL, "email" character varying NOT NULL, "password_digest" character varying NOT NULL, "role" integer NOT NULL, "time_zone" character varying DEFAULT 'Europe/London' NOT NULL, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL)[0m
+  [1m[35m (2.4ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_users_on_email" ON "users" ("email")[0m
+  [1m[35m (2.4ms)[0m  [1m[35mALTER TABLE "coaching_relationships" ADD CONSTRAINT "fk_rails_116c33da8a"
+FOREIGN KEY ("client_id")
+  REFERENCES "users" ("id")
+[0m
+  [1m[35m (1.9ms)[0m  [1m[35mALTER TABLE "coaching_relationships" ADD CONSTRAINT "fk_rails_4bc0dd3616"
+FOREIGN KEY ("trainer_id")
+  REFERENCES "users" ("id")
+[0m
+  [1m[35m (4.8ms)[0m  [1m[35mCREATE TABLE "schema_migrations" ("version" character varying NOT NULL PRIMARY KEY)[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.5ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[35m (0.9ms)[0m  [1m[32mINSERT INTO "schema_migrations" (version) VALUES (20261129150000)[0m
+  [1m[35m (0.7ms)[0m  [1m[32mINSERT INTO "schema_migrations" (version) VALUES
+(20261129140913);[0m
+  [1m[35m (4.7ms)[0m  [1m[35mCREATE TABLE "ar_internal_metadata" ("key" character varying NOT NULL PRIMARY KEY, "value" character varying, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL)[0m
+  [1m[36mActiveRecord::InternalMetadata Load (1.1ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = $1 ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1[0m  [[nil, "environment"]]
+  [1m[36mActiveRecord::InternalMetadata Create (1.1ms)[0m  [1m[32mINSERT INTO "ar_internal_metadata" ("key", "value", "created_at", "updated_at") VALUES ('environment', 'test', '2026-11-29 14:41:25.663061', '2026-11-29 14:41:25.663085') RETURNING "key"[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.4ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = $1 ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1[0m  [[nil, "environment"]]
+  [1m[36mActiveRecord::InternalMetadata Load (0.3ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = $1 ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1[0m  [[nil, "schema_sha1"]]
+  [1m[36mActiveRecord::InternalMetadata Create (0.8ms)[0m  [1m[32mINSERT INTO "ar_internal_metadata" ("key", "value", "created_at", "updated_at") VALUES ('schema_sha1', 'd97059d63a7a16c364f55aa4eff90eb26ea060e9', '2026-11-29 14:41:25.667238', '2026-11-29 14:41:25.667241') RETURNING "key"[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.9ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+Started POST "/api/v1/auth/signup" for 127.0.0.1 at 2026-11-29 14:41:25 +0000
+Processing by Api::V1::AuthController#signup as JSON
+  Parameters: {"full_name"=>"Jane Doe", "email"=>"[FILTERED]", "password"=>"[FILTERED]", "role"=>"trainer", "time_zone"=>"Europe/London", "auth"=>{"full_name"=>"Jane Doe", "email"=>"[FILTERED]", "password"=>"[FILTERED]", "role"=>"trainer", "time_zone"=>"Europe/London"}}
+[31mUnpermitted parameter: :auth. Context: { controller: Api::V1::AuthController, action: signup, request: #<ActionDispatch::Request:0x00007fed83804800>, params: {"full_name"=>"Jane Doe", "email"=>"[FILTERED]", "password"=>"[FILTERED]", "role"=>"trainer", "time_zone"=>"Europe/London", "controller"=>"api/v1/auth", "action"=>"signup", "auth"=>{"full_name"=>"Jane Doe", "email"=>"[FILTERED]", "password"=>"[FILTERED]", "role"=>"trainer", "time_zone"=>"Europe/London"}} }[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.9ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.7ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Doe"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 0], ["time_zone", "Europe/London"], ["created_at", "2026-11-29 14:41:25.857199"], ["updated_at", "2026-11-29 14:41:25.857199"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Completed 201 Created in 41ms (Views: 0.4ms | ActiveRecord: 7.5ms (2 queries, 0 cached) | GC: 1.5ms)
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.5ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.3ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 0], ["time_zone", "Europe/London"], ["created_at", "2026-11-29 14:41:25.870731"], ["updated_at", "2026-11-29 14:41:25.870731"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started POST "/api/v1/auth/signup" for 127.0.0.1 at 2026-11-29 14:41:25 +0000
+Processing by Api::V1::AuthController#signup as JSON
+  Parameters: {"full_name"=>"Jane Doe", "email"=>"[FILTERED]", "password"=>"[FILTERED]", "role"=>"trainer", "time_zone"=>"Europe/London", "auth"=>{"full_name"=>"Jane Doe", "email"=>"[FILTERED]", "password"=>"[FILTERED]", "role"=>"trainer", "time_zone"=>"Europe/London"}}
+[31mUnpermitted parameter: :auth. Context: { controller: Api::V1::AuthController, action: signup, request: #<ActionDispatch::Request:0x00007fed83697760>, params: {"full_name"=>"Jane Doe", "email"=>"[FILTERED]", "password"=>"[FILTERED]", "role"=>"trainer", "time_zone"=>"Europe/London", "controller"=>"api/v1/auth", "action"=>"signup", "auth"=>{"full_name"=>"Jane Doe", "email"=>"[FILTERED]", "password"=>"[FILTERED]", "role"=>"trainer", "time_zone"=>"Europe/London"}} }[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.6ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[31mROLLBACK TO SAVEPOINT active_record_1[0m
+Completed 422 Unprocessable Content in 8ms (Views: 0.2ms | ActiveRecord: 0.8ms (1 query, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+Started POST "/api/v1/auth/signup" for 127.0.0.1 at 2026-11-29 14:41:25 +0000
+Processing by Api::V1::AuthController#signup as JSON
+  Parameters: {"full_name"=>"Jane Doe", "email"=>"[FILTERED]", "password"=>"[FILTERED]", "role"=>"trainer", "time_zone"=>"Mars/Olympus", "auth"=>{"full_name"=>"Jane Doe", "email"=>"[FILTERED]", "password"=>"[FILTERED]", "role"=>"trainer", "time_zone"=>"Mars/Olympus"}}
+[31mUnpermitted parameter: :auth. Context: { controller: Api::V1::AuthController, action: signup, request: #<ActionDispatch::Request:0x00007fed8496f8d8>, params: {"full_name"=>"Jane Doe", "email"=>"[FILTERED]", "password"=>"[FILTERED]", "role"=>"trainer", "time_zone"=>"Mars/Olympus", "controller"=>"api/v1/auth", "action"=>"signup", "auth"=>{"full_name"=>"Jane Doe", "email"=>"[FILTERED]", "password"=>"[FILTERED]", "role"=>"trainer", "time_zone"=>"Mars/Olympus"}} }[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.5ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[31mROLLBACK TO SAVEPOINT active_record_1[0m
+Completed 422 Unprocessable Content in 4ms (Views: 0.1ms | ActiveRecord: 0.7ms (1 query, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (1.1ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.5ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 0], ["time_zone", "Europe/London"], ["created_at", "2026-11-29 14:41:25.895980"], ["updated_at", "2026-11-29 14:41:25.895980"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started POST "/api/v1/auth/login" for 127.0.0.1 at 2026-11-29 14:41:25 +0000
+Processing by Api::V1::AuthController#login as JSON
+  Parameters: {"email"=>"[FILTERED]", "password"=>"[FILTERED]", "auth"=>{"email"=>"[FILTERED]", "password"=>"[FILTERED]"}}
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+Completed 200 OK in 4ms (Views: 0.2ms | ActiveRecord: 0.3ms (1 query, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.5ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.4ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 0], ["time_zone", "Europe/London"], ["created_at", "2026-11-29 14:41:25.908379"], ["updated_at", "2026-11-29 14:41:25.908379"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started POST "/api/v1/auth/login" for 127.0.0.1 at 2026-11-29 14:41:25 +0000
+Processing by Api::V1::AuthController#login as JSON
+  Parameters: {"email"=>"[FILTERED]", "password"=>"[FILTERED]", "auth"=>{"email"=>"[FILTERED]", "password"=>"[FILTERED]"}}
+  [1m[36mUser Load (0.5ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+Completed 401 Unauthorized in 3ms (Views: 0.1ms | ActiveRecord: 0.4ms (1 query, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.5ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.3ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 0], ["time_zone", "Europe/London"], ["created_at", "2026-11-29 14:41:25.920942"], ["updated_at", "2026-11-29 14:41:25.920942"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started GET "/api/v1/auth/me" for 127.0.0.1 at 2026-11-29 14:41:25 +0000
+Processing by Api::V1::AuthController#me as HTML
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 5], ["LIMIT", 1]]
+Completed 200 OK in 2ms (Views: 0.2ms | ActiveRecord: 0.2ms (1 query, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN[0m
+Started GET "/api/v1/auth/me" for 127.0.0.1 at 2026-11-29 14:41:25 +0000
+Processing by Api::V1::AuthController#me as HTML
+Filter chain halted as :authenticate! rendered or redirected
+Completed 401 Unauthorized in 1ms (Views: 0.2ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+Started GET "/api/v1/auth/me" for 127.0.0.1 at 2026-11-29 14:41:25 +0000
+Processing by Api::V1::AuthController#me as HTML
+Filter chain halted as :authenticate! rendered or redirected
+Completed 401 Unauthorized in 0ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.6ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.5ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 0], ["time_zone", "Europe/London"], ["created_at", "2026-11-29 14:41:25.960346"], ["updated_at", "2026-11-29 14:41:25.960346"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.7ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.4ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 1], ["time_zone", "Europe/London"], ["created_at", "2026-11-29 14:41:25.972508"], ["updated_at", "2026-11-29 14:41:25.972508"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mCoachingRelationship Exists? (0.8ms)[0m  [1m[34mSELECT 1 AS one FROM "coaching_relationships" WHERE "coaching_relationships"."client_id" = $1 LIMIT $2[0m  [["client_id", 7], ["LIMIT", 1]]
+  [1m[36mCoachingRelationship Create (1.5ms)[0m  [1m[32mINSERT INTO "coaching_relationships" ("trainer_id", "client_id", "status", "goal", "starting_weight_kg", "notes", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING "id"[0m  [["trainer_id", 6], ["client_id", 7], ["status", 0], ["goal", "Marathon"], ["starting_weight_kg", "80.5"], ["notes", nil], ["created_at", "2026-11-29 14:41:25.976423"], ["updated_at", "2026-11-29 14:41:25.976423"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started GET "/api/v1/client/profile" for 127.0.0.1 at 2026-11-29 14:41:25 +0000
+Processing by Api::V1::Client::ProfileController#show as HTML
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 7], ["LIMIT", 1]]
+  [1m[36mCoachingRelationship Load (0.2ms)[0m  [1m[34mSELECT "coaching_relationships".* FROM "coaching_relationships" WHERE "coaching_relationships"."client_id" = $1 LIMIT $2[0m  [["client_id", 7], ["LIMIT", 1]]
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1[0m  [["id", 6]]
+Completed 200 OK in 14ms (Views: 0.2ms | ActiveRecord: 0.7ms (3 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.6ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.3ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 0], ["time_zone", "Europe/London"], ["created_at", "2026-11-29 14:41:26.004703"], ["updated_at", "2026-11-29 14:41:26.004703"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.6ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.8ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 1], ["time_zone", "Europe/London"], ["created_at", "2026-11-29 14:41:26.008999"], ["updated_at", "2026-11-29 14:41:26.008999"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mCoachingRelationship Exists? (1.1ms)[0m  [1m[34mSELECT 1 AS one FROM "coaching_relationships" WHERE "coaching_relationships"."client_id" = $1 LIMIT $2[0m  [["client_id", 9], ["LIMIT", 1]]
+  [1m[36mCoachingRelationship Create (0.5ms)[0m  [1m[32mINSERT INTO "coaching_relationships" ("trainer_id", "client_id", "status", "goal", "starting_weight_kg", "notes", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING "id"[0m  [["trainer_id", 8], ["client_id", 9], ["status", 0], ["goal", "Secret"], ["starting_weight_kg", "80.5"], ["notes", nil], ["created_at", "2026-11-29 14:41:26.014525"], ["updated_at", "2026-11-29 14:41:26.014525"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.5ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.3ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 0], ["time_zone", "Europe/London"], ["created_at", "2026-11-29 14:41:26.019877"], ["updated_at", "2026-11-29 14:41:26.019877"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.5ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.4ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 1], ["time_zone", "Europe/London"], ["created_at", "2026-11-29 14:41:26.023918"], ["updated_at", "2026-11-29 14:41:26.023918"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mCoachingRelationship Exists? (0.8ms)[0m  [1m[34mSELECT 1 AS one FROM "coaching_relationships" WHERE "coaching_relationships"."client_id" = $1 LIMIT $2[0m  [["client_id", 11], ["LIMIT", 1]]
+  [1m[36mCoachingRelationship Create (0.7ms)[0m  [1m[32mINSERT INTO "coaching_relationships" ("trainer_id", "client_id", "status", "goal", "starting_weight_kg", "notes", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING "id"[0m  [["trainer_id", 10], ["client_id", 11], ["status", 0], ["goal", "Mine"], ["starting_weight_kg", "80.5"], ["notes", nil], ["created_at", "2026-11-29 14:41:26.027770"], ["updated_at", "2026-11-29 14:41:26.027770"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started GET "/api/v1/client/profile" for 127.0.0.1 at 2026-11-29 14:41:26 +0000
+Processing by Api::V1::Client::ProfileController#show as HTML
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 11], ["LIMIT", 1]]
+  [1m[36mCoachingRelationship Load (0.3ms)[0m  [1m[34mSELECT "coaching_relationships".* FROM "coaching_relationships" WHERE "coaching_relationships"."client_id" = $1 LIMIT $2[0m  [["client_id", 11], ["LIMIT", 1]]
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1[0m  [["id", 10]]
+Completed 200 OK in 4ms (Views: 0.2ms | ActiveRecord: 0.8ms (3 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.7ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.5ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 1], ["time_zone", "Europe/London"], ["created_at", "2026-11-29 14:41:26.042974"], ["updated_at", "2026-11-29 14:41:26.042974"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started GET "/api/v1/client/profile" for 127.0.0.1 at 2026-11-29 14:41:26 +0000
+Processing by Api::V1::Client::ProfileController#show as HTML
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 12], ["LIMIT", 1]]
+  [1m[36mCoachingRelationship Load (0.3ms)[0m  [1m[34mSELECT "coaching_relationships".* FROM "coaching_relationships" WHERE "coaching_relationships"."client_id" = $1 LIMIT $2[0m  [["client_id", 12], ["LIMIT", 1]]
+Completed 200 OK in 3ms (Views: 0.1ms | ActiveRecord: 0.7ms (2 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.6ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.4ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 0], ["time_zone", "Europe/London"], ["created_at", "2026-11-29 14:41:26.055645"], ["updated_at", "2026-11-29 14:41:26.055645"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started GET "/api/v1/client/profile" for 127.0.0.1 at 2026-11-29 14:41:26 +0000
+Processing by Api::V1::Client::ProfileController#show as HTML
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 13], ["LIMIT", 1]]
+Filter chain halted as #<Proc:0x00007fed83314408 /home/arslan/Documents/project/cv project/pro-coach/backend/app/controllers/api/v1/client/profile_controller.rb:6> rendered or redirected
+Completed 403 Forbidden in 1ms (Views: 0.1ms | ActiveRecord: 0.3ms (1 query, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+Started GET "/api/v1/client/profile" for 127.0.0.1 at 2026-11-29 14:41:26 +0000
+Processing by Api::V1::Client::ProfileController#show as HTML
+Filter chain halted as :authenticate! rendered or redirected
+Completed 401 Unauthorized in 0ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.5ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.3ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 0], ["time_zone", "America/New_York"], ["created_at", "2026-11-29 14:41:26.072366"], ["updated_at", "2026-11-29 14:41:26.072366"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.6ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (1.3ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 1], ["time_zone", "Europe/London"], ["created_at", "2026-11-29 14:41:26.076986"], ["updated_at", "2026-11-29 14:41:26.076986"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mCoachingRelationship Exists? (0.7ms)[0m  [1m[34mSELECT 1 AS one FROM "coaching_relationships" WHERE "coaching_relationships"."client_id" = $1 LIMIT $2[0m  [["client_id", 15], ["LIMIT", 1]]
+  [1m[36mCoachingRelationship Create (0.6ms)[0m  [1m[32mINSERT INTO "coaching_relationships" ("trainer_id", "client_id", "status", "goal", "starting_weight_kg", "notes", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING "id"[0m  [["trainer_id", 14], ["client_id", 15], ["status", 0], ["goal", "Lose 5kg"], ["starting_weight_kg", "80.5"], ["notes", nil], ["created_at", "2026-11-29 14:41:26.082491"], ["updated_at", "2026-11-29 14:41:26.082491"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.5ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.3ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 0], ["time_zone", "Europe/London"], ["created_at", "2026-11-29 14:41:26.087096"], ["updated_at", "2026-11-29 14:41:26.087096"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.5ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.4ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 1], ["time_zone", "Europe/London"], ["created_at", "2026-11-29 14:41:26.091535"], ["updated_at", "2026-11-29 14:41:26.091535"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mCoachingRelationship Exists? (2.1ms)[0m  [1m[34mSELECT 1 AS one FROM "coaching_relationships" WHERE "coaching_relationships"."client_id" = $1 LIMIT $2[0m  [["client_id", 17], ["LIMIT", 1]]
+  [1m[36mCoachingRelationship Create (0.7ms)[0m  [1m[32mINSERT INTO "coaching_relationships" ("trainer_id", "client_id", "status", "goal", "starting_weight_kg", "notes", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING "id"[0m  [["trainer_id", 16], ["client_id", 17], ["status", 0], ["goal", "Lose 5kg"], ["starting_weight_kg", "80.5"], ["notes", nil], ["created_at", "2026-11-29 14:41:26.096645"], ["updated_at", "2026-11-29 14:41:26.096645"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started GET "/api/v1/trainer/clients" for 127.0.0.1 at 2026-11-29 14:41:26 +0000
+Processing by Api::V1::Trainer::ClientsController#index as HTML
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 14], ["LIMIT", 1]]
+  [1m[36mCoachingRelationship Load (0.4ms)[0m  [1m[34mSELECT "coaching_relationships".* FROM "coaching_relationships" WHERE "coaching_relationships"."trainer_id" = $1 ORDER BY "coaching_relationships"."created_at" ASC[0m  [["trainer_id", 14]]
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1[0m  [["id", 15]]
+Completed 200 OK in 4ms (Views: 0.1ms | ActiveRecord: 0.9ms (3 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.7ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.4ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 1], ["time_zone", "Europe/London"], ["created_at", "2026-11-29 14:41:26.113078"], ["updated_at", "2026-11-29 14:41:26.113078"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started GET "/api/v1/trainer/clients" for 127.0.0.1 at 2026-11-29 14:41:26 +0000
+Processing by Api::V1::Trainer::ClientsController#index as HTML
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 18], ["LIMIT", 1]]
+Filter chain halted as #<Proc:0x00007fed83162ba0 /home/arslan/Documents/project/cv project/pro-coach/backend/app/controllers/api/v1/trainer/clients_controller.rb:6> rendered or redirected
+Completed 403 Forbidden in 1ms (Views: 0.1ms | ActiveRecord: 0.2ms (1 query, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+Started GET "/api/v1/trainer/clients" for 127.0.0.1 at 2026-11-29 14:41:26 +0000
+Processing by Api::V1::Trainer::ClientsController#index as HTML
+Filter chain halted as :authenticate! rendered or redirected
+Completed 401 Unauthorized in 0ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mCoachingRelationship Count (0.5ms)[0m  [1m[34mSELECT COUNT(*) FROM "coaching_relationships"[0m
+  [1m[36mUser Count (0.3ms)[0m  [1m[34mSELECT COUNT(*) FROM "users"[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.6ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.3ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 0], ["time_zone", "America/New_York"], ["created_at", "2026-11-29 14:41:26.137338"], ["updated_at", "2026-11-29 14:41:26.137338"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started POST "/api/v1/trainer/clients" for 127.0.0.1 at 2026-11-29 14:41:26 +0000
+Processing by Api::V1::Trainer::ClientsController#create as JSON
+  Parameters: {"full_name"=>"Bob Client", "email"=>"[FILTERED]", "goal"=>"Run 5k", "starting_weight_kg"=>90.25, "client"=>{"full_name"=>"Bob Client", "email"=>"[FILTERED]", "goal"=>"Run 5k", "starting_weight_kg"=>90.25}}
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 19], ["LIMIT", 1]]
+[31mUnpermitted parameter: :client. Context: { controller: Api::V1::Trainer::ClientsController, action: create, request: #<ActionDispatch::Request:0x00007fed830f0280>, params: {"full_name"=>"Bob Client", "email"=>"[FILTERED]", "goal"=>"Run 5k", "starting_weight_kg"=>90.25, "controller"=>"api/v1/trainer/clients", "action"=>"create", "client"=>{"full_name"=>"Bob Client", "email"=>"[FILTERED]", "goal"=>"Run 5k", "starting_weight_kg"=>90.25}} }[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (1.1ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.4ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Bob Client"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 1], ["time_zone", "America/New_York"], ["created_at", "2026-11-29 14:41:26.147588"], ["updated_at", "2026-11-29 14:41:26.147588"]]
+  [1m[36mCoachingRelationship Exists? (0.3ms)[0m  [1m[34mSELECT 1 AS one FROM "coaching_relationships" WHERE "coaching_relationships"."client_id" IS NULL LIMIT $1[0m  [["LIMIT", 1]]
+  [1m[36mCoachingRelationship Create (0.6ms)[0m  [1m[32mINSERT INTO "coaching_relationships" ("trainer_id", "client_id", "status", "goal", "starting_weight_kg", "notes", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING "id"[0m  [["trainer_id", 19], ["client_id", 20], ["status", 0], ["goal", "Run 5k"], ["starting_weight_kg", "90.25"], ["notes", nil], ["created_at", "2026-11-29 14:41:26.150162"], ["updated_at", "2026-11-29 14:41:26.150162"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Completed 201 Created in 12ms (Views: 0.1ms | ActiveRecord: 2.8ms (5 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mUser Count (0.3ms)[0m  [1m[34mSELECT COUNT(*) FROM "users"[0m
+  [1m[36mCoachingRelationship Count (0.2ms)[0m  [1m[34mSELECT COUNT(*) FROM "coaching_relationships"[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (1.1ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.6ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 0], ["time_zone", "Europe/London"], ["created_at", "2026-11-29 14:41:26.195556"], ["updated_at", "2026-11-29 14:41:26.195556"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mCoachingRelationship Count (0.5ms)[0m  [1m[34mSELECT COUNT(*) FROM "coaching_relationships"[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.5ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.3ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 0], ["time_zone", "America/New_York"], ["created_at", "2026-11-29 14:41:26.203101"], ["updated_at", "2026-11-29 14:41:26.203101"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started POST "/api/v1/trainer/clients" for 127.0.0.1 at 2026-11-29 14:41:26 +0000
+Processing by Api::V1::Trainer::ClientsController#create as JSON
+  Parameters: {"full_name"=>"Bob Client", "email"=>"[FILTERED]", "goal"=>"Run 5k", "starting_weight_kg"=>90.25, "client"=>{"full_name"=>"Bob Client", "email"=>"[FILTERED]", "goal"=>"Run 5k", "starting_weight_kg"=>90.25}}
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 22], ["LIMIT", 1]]
+[31mUnpermitted parameter: :client. Context: { controller: Api::V1::Trainer::ClientsController, action: create, request: #<ActionDispatch::Request:0x00007fed8314f500>, params: {"full_name"=>"Bob Client", "email"=>"[FILTERED]", "goal"=>"Run 5k", "starting_weight_kg"=>90.25, "controller"=>"api/v1/trainer/clients", "action"=>"create", "client"=>{"full_name"=>"Bob Client", "email"=>"[FILTERED]", "goal"=>"Run 5k", "starting_weight_kg"=>90.25}} }[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.6ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[31mROLLBACK TO SAVEPOINT active_record_1[0m
+Completed 422 Unprocessable Content in 8ms (Views: 1.3ms | ActiveRecord: 1.2ms (2 queries, 0 cached) | GC: 1.0ms)
+  [1m[36mCoachingRelationship Count (0.4ms)[0m  [1m[34mSELECT COUNT(*) FROM "coaching_relationships"[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.5ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.3ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 1], ["time_zone", "Europe/London"], ["created_at", "2026-11-29 14:41:26.220774"], ["updated_at", "2026-11-29 14:41:26.220774"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started POST "/api/v1/trainer/clients" for 127.0.0.1 at 2026-11-29 14:41:26 +0000
+Processing by Api::V1::Trainer::ClientsController#create as JSON
+  Parameters: {"full_name"=>"Bob Client", "email"=>"[FILTERED]", "goal"=>"Run 5k", "starting_weight_kg"=>90.25, "client"=>{"full_name"=>"Bob Client", "email"=>"[FILTERED]", "goal"=>"Run 5k", "starting_weight_kg"=>90.25}}
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 23], ["LIMIT", 1]]
+Filter chain halted as #<Proc:0x00007fed83162ba0 /home/arslan/Documents/project/cv project/pro-coach/backend/app/controllers/api/v1/trainer/clients_controller.rb:6> rendered or redirected
+Completed 403 Forbidden in 1ms (Views: 0.1ms | ActiveRecord: 0.2ms (1 query, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.8ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.4ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 0], ["time_zone", "America/New_York"], ["created_at", "2026-11-29 14:41:26.231505"], ["updated_at", "2026-11-29 14:41:26.231505"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.5ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.3ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 1], ["time_zone", "Europe/London"], ["created_at", "2026-11-29 14:41:26.236435"], ["updated_at", "2026-11-29 14:41:26.236435"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mCoachingRelationship Exists? (0.5ms)[0m  [1m[34mSELECT 1 AS one FROM "coaching_relationships" WHERE "coaching_relationships"."client_id" = $1 LIMIT $2[0m  [["client_id", 25], ["LIMIT", 1]]
+  [1m[36mCoachingRelationship Create (0.4ms)[0m  [1m[32mINSERT INTO "coaching_relationships" ("trainer_id", "client_id", "status", "goal", "starting_weight_kg", "notes", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING "id"[0m  [["trainer_id", 24], ["client_id", 25], ["status", 0], ["goal", "Lose 5kg"], ["starting_weight_kg", "80.5"], ["notes", nil], ["created_at", "2026-11-29 14:41:26.239423"], ["updated_at", "2026-11-29 14:41:26.239423"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started PATCH "/api/v1/trainer/clients/25" for 127.0.0.1 at 2026-11-29 14:41:26 +0000
+Processing by Api::V1::Trainer::ClientsController#update as JSON
+  Parameters: {"status"=>"paused", "goal"=>"Gain muscle", "notes"=>"Knee injury", "id"=>"25", "client"=>{"status"=>"paused", "goal"=>"Gain muscle", "notes"=>"Knee injury"}}
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 24], ["LIMIT", 1]]
+  [1m[36mCoachingRelationship Load (0.4ms)[0m  [1m[34mSELECT "coaching_relationships".* FROM "coaching_relationships" WHERE "coaching_relationships"."trainer_id" = $1 AND "coaching_relationships"."client_id" = $2 LIMIT $3[0m  [["trainer_id", 24], ["client_id", 25], ["LIMIT", 1]]
+[31mUnpermitted parameters: :id, :client. Context: { controller: Api::V1::Trainer::ClientsController, action: update, request: #<ActionDispatch::Request:0x00007fed831ea3c0>, params: {"status"=>"paused", "goal"=>"Gain muscle", "notes"=>"Knee injury", "controller"=>"api/v1/trainer/clients", "action"=>"update", "id"=>"25", "client"=>{"status"=>"paused", "goal"=>"Gain muscle", "notes"=>"Knee injury"}} }[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mCACHE User Load (0.0ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 24], ["LIMIT", 1]]
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 25], ["LIMIT", 1]]
+  [1m[36mCoachingRelationship Update (0.5ms)[0m  [1m[33mUPDATE "coaching_relationships" SET "status" = $1, "goal" = $2, "notes" = $3, "updated_at" = $4 WHERE "coaching_relationships"."id" = $5[0m  [["status", 1], ["goal", "Gain muscle"], ["notes", "Knee injury"], ["updated_at", "2026-11-29 14:41:26.257867"], ["id", 7]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Completed 200 OK in 17ms (Views: 0.1ms | ActiveRecord: 5.4ms (5 queries, 1 cached) | GC: 0.0ms)
+  [1m[36mCoachingRelationship Load (0.3ms)[0m  [1m[34mSELECT "coaching_relationships".* FROM "coaching_relationships" WHERE "coaching_relationships"."id" = $1 LIMIT $2[0m  [["id", 7], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.5ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.3ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 0], ["time_zone", "America/New_York"], ["created_at", "2026-11-29 14:41:26.271500"], ["updated_at", "2026-11-29 14:41:26.271500"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.6ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.4ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 1], ["time_zone", "Europe/London"], ["created_at", "2026-11-29 14:41:26.275857"], ["updated_at", "2026-11-29 14:41:26.275857"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mCoachingRelationship Exists? (1.1ms)[0m  [1m[34mSELECT 1 AS one FROM "coaching_relationships" WHERE "coaching_relationships"."client_id" = $1 LIMIT $2[0m  [["client_id", 27], ["LIMIT", 1]]
+  [1m[36mCoachingRelationship Create (0.5ms)[0m  [1m[32mINSERT INTO "coaching_relationships" ("trainer_id", "client_id", "status", "goal", "starting_weight_kg", "notes", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING "id"[0m  [["trainer_id", 26], ["client_id", 27], ["status", 0], ["goal", "Lose 5kg"], ["starting_weight_kg", "80.5"], ["notes", nil], ["created_at", "2026-11-29 14:41:26.281043"], ["updated_at", "2026-11-29 14:41:26.281043"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.5ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.3ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 0], ["time_zone", "Europe/London"], ["created_at", "2026-11-29 14:41:26.285840"], ["updated_at", "2026-11-29 14:41:26.285840"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started PATCH "/api/v1/trainer/clients/27" for 127.0.0.1 at 2026-11-29 14:41:26 +0000
+Processing by Api::V1::Trainer::ClientsController#update as JSON
+  Parameters: {"starting_weight_kg"=>1, "trainer_id"=>28, "id"=>"27", "client"=>{"starting_weight_kg"=>1, "trainer_id"=>28}}
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 26], ["LIMIT", 1]]
+  [1m[36mCoachingRelationship Load (0.2ms)[0m  [1m[34mSELECT "coaching_relationships".* FROM "coaching_relationships" WHERE "coaching_relationships"."trainer_id" = $1 AND "coaching_relationships"."client_id" = $2 LIMIT $3[0m  [["trainer_id", 26], ["client_id", 27], ["LIMIT", 1]]
+[31mUnpermitted parameters: :starting_weight_kg, :trainer_id, :id, :client. Context: { controller: Api::V1::Trainer::ClientsController, action: update, request: #<ActionDispatch::Request:0x00007fed8333a298>, params: {"starting_weight_kg"=>1, "trainer_id"=>28, "controller"=>"api/v1/trainer/clients", "action"=>"update", "id"=>"27", "client"=>{"starting_weight_kg"=>1, "trainer_id"=>28}} }[0m
+  [1m[36mCACHE User Load (0.0ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 26], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 27], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Completed 200 OK in 5ms (Views: 0.2ms | ActiveRecord: 0.9ms (4 queries, 1 cached) | GC: 0.0ms)
+  [1m[36mCoachingRelationship Load (0.5ms)[0m  [1m[34mSELECT "coaching_relationships".* FROM "coaching_relationships" WHERE "coaching_relationships"."id" = $1 LIMIT $2[0m  [["id", 8], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.6ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.4ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 0], ["time_zone", "America/New_York"], ["created_at", "2026-11-29 14:41:26.303190"], ["updated_at", "2026-11-29 14:41:26.303190"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.6ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.3ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 1], ["time_zone", "Europe/London"], ["created_at", "2026-11-29 14:41:26.308386"], ["updated_at", "2026-11-29 14:41:26.308386"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mCoachingRelationship Exists? (1.2ms)[0m  [1m[34mSELECT 1 AS one FROM "coaching_relationships" WHERE "coaching_relationships"."client_id" = $1 LIMIT $2[0m  [["client_id", 30], ["LIMIT", 1]]
+  [1m[36mCoachingRelationship Create (0.6ms)[0m  [1m[32mINSERT INTO "coaching_relationships" ("trainer_id", "client_id", "status", "goal", "starting_weight_kg", "notes", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING "id"[0m  [["trainer_id", 29], ["client_id", 30], ["status", 0], ["goal", "Lose 5kg"], ["starting_weight_kg", "80.5"], ["notes", nil], ["created_at", "2026-11-29 14:41:26.312465"], ["updated_at", "2026-11-29 14:41:26.312465"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started PATCH "/api/v1/trainer/clients/30" for 127.0.0.1 at 2026-11-29 14:41:26 +0000
+Processing by Api::V1::Trainer::ClientsController#update as JSON
+  Parameters: {"status"=>"bogus", "id"=>"30", "client"=>{"status"=>"bogus"}}
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 29], ["LIMIT", 1]]
+  [1m[36mCoachingRelationship Load (0.3ms)[0m  [1m[34mSELECT "coaching_relationships".* FROM "coaching_relationships" WHERE "coaching_relationships"."trainer_id" = $1 AND "coaching_relationships"."client_id" = $2 LIMIT $3[0m  [["trainer_id", 29], ["client_id", 30], ["LIMIT", 1]]
+[31mUnpermitted parameters: :id, :client. Context: { controller: Api::V1::Trainer::ClientsController, action: update, request: #<ActionDispatch::Request:0x00007fed8339af08>, params: {"status"=>"bogus", "controller"=>"api/v1/trainer/clients", "action"=>"update", "id"=>"30", "client"=>{"status"=>"bogus"}} }[0m
+  [1m[36mCACHE User Load (0.0ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 29], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 30], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[31mROLLBACK TO SAVEPOINT active_record_1[0m
+Completed 422 Unprocessable Content in 5ms (Views: 0.1ms | ActiveRecord: 0.8ms (4 queries, 1 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTRANSACTION (0.5ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (1.2ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.5ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 0], ["time_zone", "America/New_York"], ["created_at", "2026-11-29 14:41:26.329217"], ["updated_at", "2026-11-29 14:41:26.329217"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.6ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.6ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 1], ["time_zone", "Europe/London"], ["created_at", "2026-11-29 14:41:26.335232"], ["updated_at", "2026-11-29 14:41:26.335232"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mCoachingRelationship Exists? (0.6ms)[0m  [1m[34mSELECT 1 AS one FROM "coaching_relationships" WHERE "coaching_relationships"."client_id" = $1 LIMIT $2[0m  [["client_id", 32], ["LIMIT", 1]]
+  [1m[36mCoachingRelationship Create (0.4ms)[0m  [1m[32mINSERT INTO "coaching_relationships" ("trainer_id", "client_id", "status", "goal", "starting_weight_kg", "notes", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING "id"[0m  [["trainer_id", 31], ["client_id", 32], ["status", 0], ["goal", "Lose 5kg"], ["starting_weight_kg", "80.5"], ["notes", nil], ["created_at", "2026-11-29 14:41:26.339251"], ["updated_at", "2026-11-29 14:41:26.339251"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (1.1ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.4ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 0], ["time_zone", "Europe/London"], ["created_at", "2026-11-29 14:41:26.345571"], ["updated_at", "2026-11-29 14:41:26.345571"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started PATCH "/api/v1/trainer/clients/32" for 127.0.0.1 at 2026-11-29 14:41:26 +0000
+Processing by Api::V1::Trainer::ClientsController#update as JSON
+  Parameters: {"status"=>"paused", "id"=>"32", "client"=>{"status"=>"paused"}}
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 33], ["LIMIT", 1]]
+  [1m[36mCoachingRelationship Load (0.3ms)[0m  [1m[34mSELECT "coaching_relationships".* FROM "coaching_relationships" WHERE "coaching_relationships"."trainer_id" = $1 AND "coaching_relationships"."client_id" = $2 LIMIT $3[0m  [["trainer_id", 33], ["client_id", 32], ["LIMIT", 1]]
+Completed 404 Not Found in 3ms (Views: 0.1ms | ActiveRecord: 0.5ms (2 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mCoachingRelationship Load (0.3ms)[0m  [1m[34mSELECT "coaching_relationships".* FROM "coaching_relationships" WHERE "coaching_relationships"."id" = $1 LIMIT $2[0m  [["id", 10], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.7ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (1.2ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 0], ["time_zone", "America/New_York"], ["created_at", "2026-11-29 14:41:26.360093"], ["updated_at", "2026-11-29 14:41:26.360093"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.8ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.4ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 1], ["time_zone", "Europe/London"], ["created_at", "2026-11-29 14:41:26.370145"], ["updated_at", "2026-11-29 14:41:26.370145"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mCoachingRelationship Exists? (0.6ms)[0m  [1m[34mSELECT 1 AS one FROM "coaching_relationships" WHERE "coaching_relationships"."client_id" = $1 LIMIT $2[0m  [["client_id", 35], ["LIMIT", 1]]
+  [1m[36mCoachingRelationship Create (0.4ms)[0m  [1m[32mINSERT INTO "coaching_relationships" ("trainer_id", "client_id", "status", "goal", "starting_weight_kg", "notes", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING "id"[0m  [["trainer_id", 34], ["client_id", 35], ["status", 0], ["goal", "Lose 5kg"], ["starting_weight_kg", "80.5"], ["notes", nil], ["created_at", "2026-11-29 14:41:26.373710"], ["updated_at", "2026-11-29 14:41:26.373710"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started PATCH "/api/v1/trainer/clients/35" for 127.0.0.1 at 2026-11-29 14:41:26 +0000
+Processing by Api::V1::Trainer::ClientsController#update as JSON
+  Parameters: {"status"=>"paused", "id"=>"35", "client"=>{"status"=>"paused"}}
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 35], ["LIMIT", 1]]
+Filter chain halted as #<Proc:0x00007fed83162ba0 /home/arslan/Documents/project/cv project/pro-coach/backend/app/controllers/api/v1/trainer/clients_controller.rb:6> rendered or redirected
+Completed 403 Forbidden in 3ms (Views: 0.2ms | ActiveRecord: 0.2ms (1 query, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.9ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = $1 ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1[0m  [[nil, "schema_sha1"]]
+  [1m[36mActiveRecord::SchemaMigration Load (0.6ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+Started POST "/api/v1/auth/signup" for 127.0.0.1 at 2026-11-29 14:41:32 +0000
+Processing by Api::V1::AuthController#signup as JSON
+  Parameters: {"full_name"=>"Jane Doe", "email"=>"[FILTERED]", "password"=>"[FILTERED]", "role"=>"trainer", "time_zone"=>"Europe/London", "auth"=>{"full_name"=>"Jane Doe", "email"=>"[FILTERED]", "password"=>"[FILTERED]", "role"=>"trainer", "time_zone"=>"Europe/London"}}
+[31mUnpermitted parameter: :auth. Context: { controller: Api::V1::AuthController, action: signup, request: #<ActionDispatch::Request:0x00007f50496c84a0>, params: {"full_name"=>"Jane Doe", "email"=>"[FILTERED]", "password"=>"[FILTERED]", "role"=>"trainer", "time_zone"=>"Europe/London", "controller"=>"api/v1/auth", "action"=>"signup", "auth"=>{"full_name"=>"Jane Doe", "email"=>"[FILTERED]", "password"=>"[FILTERED]", "role"=>"trainer", "time_zone"=>"Europe/London"}} }[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.8ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.4ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Doe"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 0], ["time_zone", "Europe/London"], ["created_at", "2026-11-29 14:41:32.621657"], ["updated_at", "2026-11-29 14:41:32.621657"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Completed 201 Created in 38ms (Views: 0.2ms | ActiveRecord: 5.7ms (2 queries, 0 cached) | GC: 2.2ms)
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.5ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.4ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 0], ["time_zone", "Europe/London"], ["created_at", "2026-11-29 14:41:32.634538"], ["updated_at", "2026-11-29 14:41:32.634538"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started POST "/api/v1/auth/signup" for 127.0.0.1 at 2026-11-29 14:41:32 +0000
+Processing by Api::V1::AuthController#signup as JSON
+  Parameters: {"full_name"=>"Jane Doe", "email"=>"[FILTERED]", "password"=>"[FILTERED]", "role"=>"trainer", "time_zone"=>"Europe/London", "auth"=>{"full_name"=>"Jane Doe", "email"=>"[FILTERED]", "password"=>"[FILTERED]", "role"=>"trainer", "time_zone"=>"Europe/London"}}
+[31mUnpermitted parameter: :auth. Context: { controller: Api::V1::AuthController, action: signup, request: #<ActionDispatch::Request:0x00007f504952bcc8>, params: {"full_name"=>"Jane Doe", "email"=>"[FILTERED]", "password"=>"[FILTERED]", "role"=>"trainer", "time_zone"=>"Europe/London", "controller"=>"api/v1/auth", "action"=>"signup", "auth"=>{"full_name"=>"Jane Doe", "email"=>"[FILTERED]", "password"=>"[FILTERED]", "role"=>"trainer", "time_zone"=>"Europe/London"}} }[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.5ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[31mROLLBACK TO SAVEPOINT active_record_1[0m
+Completed 422 Unprocessable Content in 6ms (Views: 0.1ms | ActiveRecord: 0.7ms (1 query, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+Started POST "/api/v1/auth/signup" for 127.0.0.1 at 2026-11-29 14:41:32 +0000
+Processing by Api::V1::AuthController#signup as JSON
+  Parameters: {"full_name"=>"Jane Doe", "email"=>"[FILTERED]", "password"=>"[FILTERED]", "role"=>"trainer", "time_zone"=>"Mars/Olympus", "auth"=>{"full_name"=>"Jane Doe", "email"=>"[FILTERED]", "password"=>"[FILTERED]", "role"=>"trainer", "time_zone"=>"Mars/Olympus"}}
+[31mUnpermitted parameter: :auth. Context: { controller: Api::V1::AuthController, action: signup, request: #<ActionDispatch::Request:0x00007f504964c760>, params: {"full_name"=>"Jane Doe", "email"=>"[FILTERED]", "password"=>"[FILTERED]", "role"=>"trainer", "time_zone"=>"Mars/Olympus", "controller"=>"api/v1/auth", "action"=>"signup", "auth"=>{"full_name"=>"Jane Doe", "email"=>"[FILTERED]", "password"=>"[FILTERED]", "role"=>"trainer", "time_zone"=>"Mars/Olympus"}} }[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.6ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[31mROLLBACK TO SAVEPOINT active_record_1[0m
+Completed 422 Unprocessable Content in 4ms (Views: 0.1ms | ActiveRecord: 0.9ms (1 query, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.6ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.4ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 0], ["time_zone", "Europe/London"], ["created_at", "2026-11-29 14:41:32.658172"], ["updated_at", "2026-11-29 14:41:32.658172"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started POST "/api/v1/auth/login" for 127.0.0.1 at 2026-11-29 14:41:32 +0000
+Processing by Api::V1::AuthController#login as JSON
+  Parameters: {"email"=>"[FILTERED]", "password"=>"[FILTERED]", "auth"=>{"email"=>"[FILTERED]", "password"=>"[FILTERED]"}}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+Completed 200 OK in 4ms (Views: 0.1ms | ActiveRecord: 0.5ms (1 query, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.5ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.3ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 0], ["time_zone", "Europe/London"], ["created_at", "2026-11-29 14:41:32.672027"], ["updated_at", "2026-11-29 14:41:32.672027"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started POST "/api/v1/auth/login" for 127.0.0.1 at 2026-11-29 14:41:32 +0000
+Processing by Api::V1::AuthController#login as JSON
+  Parameters: {"email"=>"[FILTERED]", "password"=>"[FILTERED]", "auth"=>{"email"=>"[FILTERED]", "password"=>"[FILTERED]"}}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+Completed 401 Unauthorized in 3ms (Views: 0.3ms | ActiveRecord: 0.3ms (1 query, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.6ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.3ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 0], ["time_zone", "Europe/London"], ["created_at", "2026-11-29 14:41:32.684451"], ["updated_at", "2026-11-29 14:41:32.684451"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started GET "/api/v1/auth/me" for 127.0.0.1 at 2026-11-29 14:41:32 +0000
+Processing by Api::V1::AuthController#me as HTML
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 40], ["LIMIT", 1]]
+Completed 200 OK in 2ms (Views: 0.1ms | ActiveRecord: 0.3ms (1 query, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+Started GET "/api/v1/auth/me" for 127.0.0.1 at 2026-11-29 14:41:32 +0000
+Processing by Api::V1::AuthController#me as HTML
+Filter chain halted as :authenticate! rendered or redirected
+Completed 401 Unauthorized in 0ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN[0m
+Started GET "/api/v1/auth/me" for 127.0.0.1 at 2026-11-29 14:41:32 +0000
+Processing by Api::V1::AuthController#me as HTML
+Filter chain halted as :authenticate! rendered or redirected
+Completed 401 Unauthorized in 0ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.6ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.3ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 0], ["time_zone", "Europe/London"], ["created_at", "2026-11-29 14:41:32.717417"], ["updated_at", "2026-11-29 14:41:32.717417"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.5ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.4ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 1], ["time_zone", "Europe/London"], ["created_at", "2026-11-29 14:41:32.723268"], ["updated_at", "2026-11-29 14:41:32.723268"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mCoachingRelationship Exists? (1.1ms)[0m  [1m[34mSELECT 1 AS one FROM "coaching_relationships" WHERE "coaching_relationships"."client_id" = $1 LIMIT $2[0m  [["client_id", 42], ["LIMIT", 1]]
+  [1m[36mCoachingRelationship Create (1.1ms)[0m  [1m[32mINSERT INTO "coaching_relationships" ("trainer_id", "client_id", "status", "goal", "starting_weight_kg", "notes", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING "id"[0m  [["trainer_id", 41], ["client_id", 42], ["status", 0], ["goal", "Marathon"], ["starting_weight_kg", "80.5"], ["notes", nil], ["created_at", "2026-11-29 14:41:32.728462"], ["updated_at", "2026-11-29 14:41:32.728462"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started GET "/api/v1/client/profile" for 127.0.0.1 at 2026-11-29 14:41:32 +0000
+Processing by Api::V1::Client::ProfileController#show as HTML
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 42], ["LIMIT", 1]]
+  [1m[36mCoachingRelationship Load (0.3ms)[0m  [1m[34mSELECT "coaching_relationships".* FROM "coaching_relationships" WHERE "coaching_relationships"."client_id" = $1 LIMIT $2[0m  [["client_id", 42], ["LIMIT", 1]]
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1[0m  [["id", 41]]
+Completed 200 OK in 6ms (Views: 0.2ms | ActiveRecord: 0.8ms (3 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.7ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.4ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 0], ["time_zone", "Europe/London"], ["created_at", "2026-11-29 14:41:32.748246"], ["updated_at", "2026-11-29 14:41:32.748246"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.6ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.3ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 1], ["time_zone", "Europe/London"], ["created_at", "2026-11-29 14:41:32.752850"], ["updated_at", "2026-11-29 14:41:32.752850"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mCoachingRelationship Exists? (0.5ms)[0m  [1m[34mSELECT 1 AS one FROM "coaching_relationships" WHERE "coaching_relationships"."client_id" = $1 LIMIT $2[0m  [["client_id", 44], ["LIMIT", 1]]
+  [1m[36mCoachingRelationship Create (0.5ms)[0m  [1m[32mINSERT INTO "coaching_relationships" ("trainer_id", "client_id", "status", "goal", "starting_weight_kg", "notes", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING "id"[0m  [["trainer_id", 43], ["client_id", 44], ["status", 0], ["goal", "Secret"], ["starting_weight_kg", "80.5"], ["notes", nil], ["created_at", "2026-11-29 14:41:32.755626"], ["updated_at", "2026-11-29 14:41:32.755626"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.8ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.5ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 0], ["time_zone", "Europe/London"], ["created_at", "2026-11-29 14:41:32.761440"], ["updated_at", "2026-11-29 14:41:32.761440"]]
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.7ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.4ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 1], ["time_zone", "Europe/London"], ["created_at", "2026-11-29 14:41:32.767481"], ["updated_at", "2026-11-29 14:41:32.767481"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mCoachingRelationship Exists? (0.5ms)[0m  [1m[34mSELECT 1 AS one FROM "coaching_relationships" WHERE "coaching_relationships"."client_id" = $1 LIMIT $2[0m  [["client_id", 46], ["LIMIT", 1]]
+  [1m[36mCoachingRelationship Create (0.5ms)[0m  [1m[32mINSERT INTO "coaching_relationships" ("trainer_id", "client_id", "status", "goal", "starting_weight_kg", "notes", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING "id"[0m  [["trainer_id", 45], ["client_id", 46], ["status", 0], ["goal", "Mine"], ["starting_weight_kg", "80.5"], ["notes", nil], ["created_at", "2026-11-29 14:41:32.770386"], ["updated_at", "2026-11-29 14:41:32.770386"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started GET "/api/v1/client/profile" for 127.0.0.1 at 2026-11-29 14:41:32 +0000
+Processing by Api::V1::Client::ProfileController#show as HTML
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 46], ["LIMIT", 1]]
+  [1m[36mCoachingRelationship Load (0.3ms)[0m  [1m[34mSELECT "coaching_relationships".* FROM "coaching_relationships" WHERE "coaching_relationships"."client_id" = $1 LIMIT $2[0m  [["client_id", 46], ["LIMIT", 1]]
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1[0m  [["id", 45]]
+Completed 200 OK in 4ms (Views: 0.2ms | ActiveRecord: 0.8ms (3 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.6ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.3ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 1], ["time_zone", "Europe/London"], ["created_at", "2026-11-29 14:41:32.783854"], ["updated_at", "2026-11-29 14:41:32.783854"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started GET "/api/v1/client/profile" for 127.0.0.1 at 2026-11-29 14:41:32 +0000
+Processing by Api::V1::Client::ProfileController#show as HTML
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 47], ["LIMIT", 1]]
+  [1m[36mCoachingRelationship Load (0.2ms)[0m  [1m[34mSELECT "coaching_relationships".* FROM "coaching_relationships" WHERE "coaching_relationships"."client_id" = $1 LIMIT $2[0m  [["client_id", 47], ["LIMIT", 1]]
+Completed 200 OK in 2ms (Views: 0.1ms | ActiveRecord: 0.5ms (2 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.7ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.6ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 0], ["time_zone", "Europe/London"], ["created_at", "2026-11-29 14:41:32.796082"], ["updated_at", "2026-11-29 14:41:32.796082"]]
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started GET "/api/v1/client/profile" for 127.0.0.1 at 2026-11-29 14:41:32 +0000
+Processing by Api::V1::Client::ProfileController#show as HTML
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 48], ["LIMIT", 1]]
+Filter chain halted as #<Proc:0x00007f50492805c8 /home/arslan/Documents/project/cv project/pro-coach/backend/app/controllers/api/v1/client/profile_controller.rb:6> rendered or redirected
+Completed 403 Forbidden in 1ms (Views: 0.1ms | ActiveRecord: 0.3ms (1 query, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+Started GET "/api/v1/client/profile" for 127.0.0.1 at 2026-11-29 14:41:32 +0000
+Processing by Api::V1::Client::ProfileController#show as HTML
+Filter chain halted as :authenticate! rendered or redirected
+Completed 401 Unauthorized in 0ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.6ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.7ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 0], ["time_zone", "America/New_York"], ["created_at", "2026-11-29 14:41:32.813354"], ["updated_at", "2026-11-29 14:41:32.813354"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.6ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.3ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 1], ["time_zone", "Europe/London"], ["created_at", "2026-11-29 14:41:32.818851"], ["updated_at", "2026-11-29 14:41:32.818851"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mCoachingRelationship Exists? (0.4ms)[0m  [1m[34mSELECT 1 AS one FROM "coaching_relationships" WHERE "coaching_relationships"."client_id" = $1 LIMIT $2[0m  [["client_id", 50], ["LIMIT", 1]]
+  [1m[36mCoachingRelationship Create (0.5ms)[0m  [1m[32mINSERT INTO "coaching_relationships" ("trainer_id", "client_id", "status", "goal", "starting_weight_kg", "notes", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING "id"[0m  [["trainer_id", 49], ["client_id", 50], ["status", 0], ["goal", "Lose 5kg"], ["starting_weight_kg", "80.5"], ["notes", nil], ["created_at", "2026-11-29 14:41:32.821766"], ["updated_at", "2026-11-29 14:41:32.821766"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (1.0ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.5ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 0], ["time_zone", "Europe/London"], ["created_at", "2026-11-29 14:41:32.827320"], ["updated_at", "2026-11-29 14:41:32.827320"]]
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.8ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.4ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 1], ["time_zone", "Europe/London"], ["created_at", "2026-11-29 14:41:32.834251"], ["updated_at", "2026-11-29 14:41:32.834251"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mCoachingRelationship Exists? (0.5ms)[0m  [1m[34mSELECT 1 AS one FROM "coaching_relationships" WHERE "coaching_relationships"."client_id" = $1 LIMIT $2[0m  [["client_id", 52], ["LIMIT", 1]]
+  [1m[36mCoachingRelationship Create (0.5ms)[0m  [1m[32mINSERT INTO "coaching_relationships" ("trainer_id", "client_id", "status", "goal", "starting_weight_kg", "notes", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING "id"[0m  [["trainer_id", 51], ["client_id", 52], ["status", 0], ["goal", "Lose 5kg"], ["starting_weight_kg", "80.5"], ["notes", nil], ["created_at", "2026-11-29 14:41:32.837352"], ["updated_at", "2026-11-29 14:41:32.837352"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started GET "/api/v1/trainer/clients" for 127.0.0.1 at 2026-11-29 14:41:32 +0000
+Processing by Api::V1::Trainer::ClientsController#index as HTML
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 49], ["LIMIT", 1]]
+  [1m[36mCoachingRelationship Load (0.3ms)[0m  [1m[34mSELECT "coaching_relationships".* FROM "coaching_relationships" WHERE "coaching_relationships"."trainer_id" = $1 ORDER BY "coaching_relationships"."created_at" ASC[0m  [["trainer_id", 49]]
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1[0m  [["id", 50]]
+Completed 200 OK in 6ms (Views: 0.3ms | ActiveRecord: 0.9ms (3 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.5ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.3ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 0], ["time_zone", "America/New_York"], ["created_at", "2026-11-29 14:41:32.852784"], ["updated_at", "2026-11-29 14:41:32.852784"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.5ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.4ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 1], ["time_zone", "Europe/London"], ["created_at", "2026-11-29 14:41:32.857204"], ["updated_at", "2026-11-29 14:41:32.857204"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started GET "/api/v1/trainer/clients" for 127.0.0.1 at 2026-11-29 14:41:32 +0000
+Processing by Api::V1::Trainer::ClientsController#index as HTML
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 54], ["LIMIT", 1]]
+Filter chain halted as #<Proc:0x00007f50490fa988 /home/arslan/Documents/project/cv project/pro-coach/backend/app/controllers/api/v1/trainer/clients_controller.rb:6> rendered or redirected
+Completed 403 Forbidden in 2ms (Views: 0.2ms | ActiveRecord: 0.2ms (1 query, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.5ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.3ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 0], ["time_zone", "America/New_York"], ["created_at", "2026-11-29 14:41:32.869070"], ["updated_at", "2026-11-29 14:41:32.869070"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started GET "/api/v1/trainer/clients" for 127.0.0.1 at 2026-11-29 14:41:32 +0000
+Processing by Api::V1::Trainer::ClientsController#index as HTML
+Filter chain halted as :authenticate! rendered or redirected
+Completed 401 Unauthorized in 0ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.8ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.4ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 0], ["time_zone", "America/New_York"], ["created_at", "2026-11-29 14:41:32.878347"], ["updated_at", "2026-11-29 14:41:32.878347"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mCoachingRelationship Count (0.5ms)[0m  [1m[34mSELECT COUNT(*) FROM "coaching_relationships"[0m
+  [1m[36mUser Count (0.3ms)[0m  [1m[34mSELECT COUNT(*) FROM "users"[0m
+Started POST "/api/v1/trainer/clients" for 127.0.0.1 at 2026-11-29 14:41:32 +0000
+Processing by Api::V1::Trainer::ClientsController#create as JSON
+  Parameters: {"full_name"=>"Bob Client", "email"=>"[FILTERED]", "goal"=>"Run 5k", "starting_weight_kg"=>90.25, "client"=>{"full_name"=>"Bob Client", "email"=>"[FILTERED]", "goal"=>"Run 5k", "starting_weight_kg"=>90.25}}
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 56], ["LIMIT", 1]]
+[31mUnpermitted parameter: :client. Context: { controller: Api::V1::Trainer::ClientsController, action: create, request: #<ActionDispatch::Request:0x00007f5049072bc8>, params: {"full_name"=>"Bob Client", "email"=>"[FILTERED]", "goal"=>"Run 5k", "starting_weight_kg"=>90.25, "controller"=>"api/v1/trainer/clients", "action"=>"create", "client"=>{"full_name"=>"Bob Client", "email"=>"[FILTERED]", "goal"=>"Run 5k", "starting_weight_kg"=>90.25}} }[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.6ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.4ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Bob Client"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 1], ["time_zone", "America/New_York"], ["created_at", "2026-11-29 14:41:32.890729"], ["updated_at", "2026-11-29 14:41:32.890729"]]
+  [1m[36mCoachingRelationship Exists? (0.3ms)[0m  [1m[34mSELECT 1 AS one FROM "coaching_relationships" WHERE "coaching_relationships"."client_id" IS NULL LIMIT $1[0m  [["LIMIT", 1]]
+  [1m[36mCoachingRelationship Create (0.7ms)[0m  [1m[32mINSERT INTO "coaching_relationships" ("trainer_id", "client_id", "status", "goal", "starting_weight_kg", "notes", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING "id"[0m  [["trainer_id", 56], ["client_id", 57], ["status", 0], ["goal", "Run 5k"], ["starting_weight_kg", "90.25"], ["notes", nil], ["created_at", "2026-11-29 14:41:32.894061"], ["updated_at", "2026-11-29 14:41:32.894061"]]
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Completed 201 Created in 12ms (Views: 0.3ms | ActiveRecord: 2.6ms (5 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mUser Count (0.3ms)[0m  [1m[34mSELECT COUNT(*) FROM "users"[0m
+  [1m[36mCoachingRelationship Count (0.3ms)[0m  [1m[34mSELECT COUNT(*) FROM "coaching_relationships"[0m
+Started POST "/api/v1/auth/login" for 127.0.0.1 at 2026-11-29 14:41:32 +0000
+Processing by Api::V1::AuthController#login as JSON
+  Parameters: {"email"=>"[FILTERED]", "password"=>"[FILTERED]", "auth"=>{"email"=>"[FILTERED]", "password"=>"[FILTERED]"}}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+Completed 200 OK in 3ms (Views: 0.2ms | ActiveRecord: 0.3ms (1 query, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (1.4ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.5ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 0], ["time_zone", "America/New_York"], ["created_at", "2026-11-29 14:41:32.912136"], ["updated_at", "2026-11-29 14:41:32.912136"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.5ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.3ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 0], ["time_zone", "Europe/London"], ["created_at", "2026-11-29 14:41:32.917579"], ["updated_at", "2026-11-29 14:41:32.917579"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mCoachingRelationship Count (0.3ms)[0m  [1m[34mSELECT COUNT(*) FROM "coaching_relationships"[0m
+Started POST "/api/v1/trainer/clients" for 127.0.0.1 at 2026-11-29 14:41:32 +0000
+Processing by Api::V1::Trainer::ClientsController#create as JSON
+  Parameters: {"full_name"=>"Bob Client", "email"=>"[FILTERED]", "goal"=>"Run 5k", "starting_weight_kg"=>90.25, "client"=>{"full_name"=>"Bob Client", "email"=>"[FILTERED]", "goal"=>"Run 5k", "starting_weight_kg"=>90.25}}
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 58], ["LIMIT", 1]]
+[31mUnpermitted parameter: :client. Context: { controller: Api::V1::Trainer::ClientsController, action: create, request: #<ActionDispatch::Request:0x00007f5048ffe4d0>, params: {"full_name"=>"Bob Client", "email"=>"[FILTERED]", "goal"=>"Run 5k", "starting_weight_kg"=>90.25, "controller"=>"api/v1/trainer/clients", "action"=>"create", "client"=>{"full_name"=>"Bob Client", "email"=>"[FILTERED]", "goal"=>"Run 5k", "starting_weight_kg"=>90.25}} }[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.7ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[31mROLLBACK TO SAVEPOINT active_record_1[0m
+Completed 422 Unprocessable Content in 7ms (Views: 0.2ms | ActiveRecord: 1.2ms (2 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mCoachingRelationship Count (0.4ms)[0m  [1m[34mSELECT COUNT(*) FROM "coaching_relationships"[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.6ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.3ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 0], ["time_zone", "America/New_York"], ["created_at", "2026-11-29 14:41:32.936694"], ["updated_at", "2026-11-29 14:41:32.936694"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.6ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (6.2ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 1], ["time_zone", "Europe/London"], ["created_at", "2026-11-29 14:41:32.974920"], ["updated_at", "2026-11-29 14:41:32.974920"]]
+  [1m[36mTRANSACTION (4.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started POST "/api/v1/trainer/clients" for 127.0.0.1 at 2026-11-29 14:41:32 +0000
+Processing by Api::V1::Trainer::ClientsController#create as JSON
+  Parameters: {"full_name"=>"Bob Client", "email"=>"[FILTERED]", "goal"=>"Run 5k", "starting_weight_kg"=>90.25, "client"=>{"full_name"=>"Bob Client", "email"=>"[FILTERED]", "goal"=>"Run 5k", "starting_weight_kg"=>90.25}}
+  [1m[36mUser Load (2.8ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 61], ["LIMIT", 1]]
+Filter chain halted as #<Proc:0x00007f50490fa988 /home/arslan/Documents/project/cv project/pro-coach/backend/app/controllers/api/v1/trainer/clients_controller.rb:6> rendered or redirected
+Completed 403 Forbidden in 8ms (Views: 0.2ms | ActiveRecord: 2.8ms (1 query, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (1.0ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.4ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 0], ["time_zone", "America/New_York"], ["created_at", "2026-11-29 14:41:33.005531"], ["updated_at", "2026-11-29 14:41:33.005531"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (1.1ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.3ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 1], ["time_zone", "Europe/London"], ["created_at", "2026-11-29 14:41:33.019771"], ["updated_at", "2026-11-29 14:41:33.019771"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mCoachingRelationship Exists? (1.1ms)[0m  [1m[34mSELECT 1 AS one FROM "coaching_relationships" WHERE "coaching_relationships"."client_id" = $1 LIMIT $2[0m  [["client_id", 63], ["LIMIT", 1]]
+  [1m[36mCoachingRelationship Create (0.5ms)[0m  [1m[32mINSERT INTO "coaching_relationships" ("trainer_id", "client_id", "status", "goal", "starting_weight_kg", "notes", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING "id"[0m  [["trainer_id", 62], ["client_id", 63], ["status", 0], ["goal", "Lose 5kg"], ["starting_weight_kg", "80.5"], ["notes", nil], ["created_at", "2026-11-29 14:41:33.024132"], ["updated_at", "2026-11-29 14:41:33.024132"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started PATCH "/api/v1/trainer/clients/63" for 127.0.0.1 at 2026-11-29 14:41:33 +0000
+Processing by Api::V1::Trainer::ClientsController#update as JSON
+  Parameters: {"status"=>"paused", "goal"=>"Gain muscle", "notes"=>"Knee injury", "id"=>"63", "client"=>{"status"=>"paused", "goal"=>"Gain muscle", "notes"=>"Knee injury"}}
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 62], ["LIMIT", 1]]
+  [1m[36mCoachingRelationship Load (0.2ms)[0m  [1m[34mSELECT "coaching_relationships".* FROM "coaching_relationships" WHERE "coaching_relationships"."trainer_id" = $1 AND "coaching_relationships"."client_id" = $2 LIMIT $3[0m  [["trainer_id", 62], ["client_id", 63], ["LIMIT", 1]]
+[31mUnpermitted parameters: :id, :client. Context: { controller: Api::V1::Trainer::ClientsController, action: update, request: #<ActionDispatch::Request:0x00007f504922a650>, params: {"status"=>"paused", "goal"=>"Gain muscle", "notes"=>"Knee injury", "controller"=>"api/v1/trainer/clients", "action"=>"update", "id"=>"63", "client"=>{"status"=>"paused", "goal"=>"Gain muscle", "notes"=>"Knee injury"}} }[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mCACHE User Load (0.0ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 62], ["LIMIT", 1]]
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 63], ["LIMIT", 1]]
+  [1m[36mCoachingRelationship Update (0.6ms)[0m  [1m[33mUPDATE "coaching_relationships" SET "status" = $1, "goal" = $2, "notes" = $3, "updated_at" = $4 WHERE "coaching_relationships"."id" = $5[0m  [["status", 1], ["goal", "Gain muscle"], ["notes", "Knee injury"], ["updated_at", "2026-11-29 14:41:33.047036"], ["id", 18]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Completed 200 OK in 20ms (Views: 0.2ms | ActiveRecord: 4.7ms (5 queries, 1 cached) | GC: 1.2ms)
+  [1m[36mCoachingRelationship Load (0.2ms)[0m  [1m[34mSELECT "coaching_relationships".* FROM "coaching_relationships" WHERE "coaching_relationships"."id" = $1 LIMIT $2[0m  [["id", 18], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (1.4ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.5ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 0], ["time_zone", "America/New_York"], ["created_at", "2026-11-29 14:41:33.063029"], ["updated_at", "2026-11-29 14:41:33.063029"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.8ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.4ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 1], ["time_zone", "Europe/London"], ["created_at", "2026-11-29 14:41:33.070264"], ["updated_at", "2026-11-29 14:41:33.070264"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mCoachingRelationship Exists? (0.7ms)[0m  [1m[34mSELECT 1 AS one FROM "coaching_relationships" WHERE "coaching_relationships"."client_id" = $1 LIMIT $2[0m  [["client_id", 65], ["LIMIT", 1]]
+  [1m[36mCoachingRelationship Create (0.5ms)[0m  [1m[32mINSERT INTO "coaching_relationships" ("trainer_id", "client_id", "status", "goal", "starting_weight_kg", "notes", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING "id"[0m  [["trainer_id", 64], ["client_id", 65], ["status", 0], ["goal", "Lose 5kg"], ["starting_weight_kg", "80.5"], ["notes", nil], ["created_at", "2026-11-29 14:41:33.074542"], ["updated_at", "2026-11-29 14:41:33.074542"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.8ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.4ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 0], ["time_zone", "Europe/London"], ["created_at", "2026-11-29 14:41:33.081233"], ["updated_at", "2026-11-29 14:41:33.081233"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started PATCH "/api/v1/trainer/clients/65" for 127.0.0.1 at 2026-11-29 14:41:33 +0000
+Processing by Api::V1::Trainer::ClientsController#update as JSON
+  Parameters: {"starting_weight_kg"=>1, "trainer_id"=>66, "id"=>"65", "client"=>{"starting_weight_kg"=>1, "trainer_id"=>66}}
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 64], ["LIMIT", 1]]
+  [1m[36mCoachingRelationship Load (0.3ms)[0m  [1m[34mSELECT "coaching_relationships".* FROM "coaching_relationships" WHERE "coaching_relationships"."trainer_id" = $1 AND "coaching_relationships"."client_id" = $2 LIMIT $3[0m  [["trainer_id", 64], ["client_id", 65], ["LIMIT", 1]]
+[31mUnpermitted parameters: :starting_weight_kg, :trainer_id, :id, :client. Context: { controller: Api::V1::Trainer::ClientsController, action: update, request: #<ActionDispatch::Request:0x00007f50490ae240>, params: {"starting_weight_kg"=>1, "trainer_id"=>66, "controller"=>"api/v1/trainer/clients", "action"=>"update", "id"=>"65", "client"=>{"starting_weight_kg"=>1, "trainer_id"=>66}} }[0m
+  [1m[36mCACHE User Load (0.0ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 64], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 65], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Completed 200 OK in 7ms (Views: 0.2ms | ActiveRecord: 1.1ms (4 queries, 1 cached) | GC: 0.4ms)
+  [1m[36mCoachingRelationship Load (0.4ms)[0m  [1m[34mSELECT "coaching_relationships".* FROM "coaching_relationships" WHERE "coaching_relationships"."id" = $1 LIMIT $2[0m  [["id", 19], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.6ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.4ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 0], ["time_zone", "America/New_York"], ["created_at", "2026-11-29 14:41:33.105012"], ["updated_at", "2026-11-29 14:41:33.105012"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (1.8ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.8ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 1], ["time_zone", "Europe/London"], ["created_at", "2026-11-29 14:41:33.112225"], ["updated_at", "2026-11-29 14:41:33.112225"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mCoachingRelationship Exists? (0.6ms)[0m  [1m[34mSELECT 1 AS one FROM "coaching_relationships" WHERE "coaching_relationships"."client_id" = $1 LIMIT $2[0m  [["client_id", 68], ["LIMIT", 1]]
+  [1m[36mCoachingRelationship Create (0.4ms)[0m  [1m[32mINSERT INTO "coaching_relationships" ("trainer_id", "client_id", "status", "goal", "starting_weight_kg", "notes", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING "id"[0m  [["trainer_id", 67], ["client_id", 68], ["status", 0], ["goal", "Lose 5kg"], ["starting_weight_kg", "80.5"], ["notes", nil], ["created_at", "2026-11-29 14:41:33.117265"], ["updated_at", "2026-11-29 14:41:33.117265"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started PATCH "/api/v1/trainer/clients/68" for 127.0.0.1 at 2026-11-29 14:41:33 +0000
+Processing by Api::V1::Trainer::ClientsController#update as JSON
+  Parameters: {"status"=>"bogus", "id"=>"68", "client"=>{"status"=>"bogus"}}
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 67], ["LIMIT", 1]]
+  [1m[36mCoachingRelationship Load (0.3ms)[0m  [1m[34mSELECT "coaching_relationships".* FROM "coaching_relationships" WHERE "coaching_relationships"."trainer_id" = $1 AND "coaching_relationships"."client_id" = $2 LIMIT $3[0m  [["trainer_id", 67], ["client_id", 68], ["LIMIT", 1]]
+[31mUnpermitted parameters: :id, :client. Context: { controller: Api::V1::Trainer::ClientsController, action: update, request: #<ActionDispatch::Request:0x00007f504910fc98>, params: {"status"=>"bogus", "controller"=>"api/v1/trainer/clients", "action"=>"update", "id"=>"68", "client"=>{"status"=>"bogus"}} }[0m
+  [1m[36mCACHE User Load (0.0ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 67], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 68], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[31mROLLBACK TO SAVEPOINT active_record_1[0m
+Completed 422 Unprocessable Content in 12ms (Views: 0.1ms | ActiveRecord: 1.3ms (4 queries, 1 cached) | GC: 0.3ms)
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.5ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.3ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 0], ["time_zone", "America/New_York"], ["created_at", "2026-11-29 14:41:33.138636"], ["updated_at", "2026-11-29 14:41:33.138636"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (6.8ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (7.7ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.4ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 1], ["time_zone", "Europe/London"], ["created_at", "2026-11-29 14:41:33.152450"], ["updated_at", "2026-11-29 14:41:33.152450"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mCoachingRelationship Exists? (0.5ms)[0m  [1m[34mSELECT 1 AS one FROM "coaching_relationships" WHERE "coaching_relationships"."client_id" = $1 LIMIT $2[0m  [["client_id", 70], ["LIMIT", 1]]
+  [1m[36mCoachingRelationship Create (0.5ms)[0m  [1m[32mINSERT INTO "coaching_relationships" ("trainer_id", "client_id", "status", "goal", "starting_weight_kg", "notes", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING "id"[0m  [["trainer_id", 69], ["client_id", 70], ["status", 0], ["goal", "Lose 5kg"], ["starting_weight_kg", "80.5"], ["notes", nil], ["created_at", "2026-11-29 14:41:33.156370"], ["updated_at", "2026-11-29 14:41:33.156370"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.7ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.4ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 0], ["time_zone", "Europe/London"], ["created_at", "2026-11-29 14:41:33.162698"], ["updated_at", "2026-11-29 14:41:33.162698"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started PATCH "/api/v1/trainer/clients/70" for 127.0.0.1 at 2026-11-29 14:41:33 +0000
+Processing by Api::V1::Trainer::ClientsController#update as JSON
+  Parameters: {"status"=>"paused", "id"=>"70", "client"=>{"status"=>"paused"}}
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 71], ["LIMIT", 1]]
+  [1m[36mCoachingRelationship Load (0.2ms)[0m  [1m[34mSELECT "coaching_relationships".* FROM "coaching_relationships" WHERE "coaching_relationships"."trainer_id" = $1 AND "coaching_relationships"."client_id" = $2 LIMIT $3[0m  [["trainer_id", 71], ["client_id", 70], ["LIMIT", 1]]
+Completed 404 Not Found in 2ms (Views: 0.1ms | ActiveRecord: 0.4ms (2 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mCoachingRelationship Load (0.2ms)[0m  [1m[34mSELECT "coaching_relationships".* FROM "coaching_relationships" WHERE "coaching_relationships"."id" = $1 LIMIT $2[0m  [["id", 21], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTRANSACTION (0.6ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (1.6ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.5ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 0], ["time_zone", "America/New_York"], ["created_at", "2026-11-29 14:41:33.178360"], ["updated_at", "2026-11-29 14:41:33.178360"]]
+  [1m[36mTRANSACTION (0.9ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.7ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.4ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 1], ["time_zone", "Europe/London"], ["created_at", "2026-11-29 14:41:33.187017"], ["updated_at", "2026-11-29 14:41:33.187017"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mCoachingRelationship Exists? (0.7ms)[0m  [1m[34mSELECT 1 AS one FROM "coaching_relationships" WHERE "coaching_relationships"."client_id" = $1 LIMIT $2[0m  [["client_id", 73], ["LIMIT", 1]]
+  [1m[36mCoachingRelationship Create (0.6ms)[0m  [1m[32mINSERT INTO "coaching_relationships" ("trainer_id", "client_id", "status", "goal", "starting_weight_kg", "notes", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING "id"[0m  [["trainer_id", 72], ["client_id", 73], ["status", 0], ["goal", "Lose 5kg"], ["starting_weight_kg", "80.5"], ["notes", nil], ["created_at", "2026-11-29 14:41:33.191347"], ["updated_at", "2026-11-29 14:41:33.191347"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started PATCH "/api/v1/trainer/clients/73" for 127.0.0.1 at 2026-11-29 14:41:33 +0000
+Processing by Api::V1::Trainer::ClientsController#update as JSON
+  Parameters: {"status"=>"paused", "id"=>"73", "client"=>{"status"=>"paused"}}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 73], ["LIMIT", 1]]
+Filter chain halted as #<Proc:0x00007f50490fa988 /home/arslan/Documents/project/cv project/pro-coach/backend/app/controllers/api/v1/trainer/clients_controller.rb:6> rendered or redirected
+Completed 403 Forbidden in 2ms (Views: 0.2ms | ActiveRecord: 0.3ms (1 query, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.9ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = $1 ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1[0m  [[nil, "schema_sha1"]]
+  [1m[36mActiveRecord::SchemaMigration Load (0.6ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN[0m
+Started POST "/api/v1/auth/signup" for 127.0.0.1 at 2026-11-29 14:48:00 +0000
+Processing by Api::V1::AuthController#signup as JSON
+  Parameters: {"full_name"=>"Jane Doe", "email"=>"[FILTERED]", "password"=>"[FILTERED]", "role"=>"trainer", "time_zone"=>"Europe/London", "auth"=>{"full_name"=>"Jane Doe", "email"=>"[FILTERED]", "password"=>"[FILTERED]", "role"=>"trainer", "time_zone"=>"Europe/London"}}
+[31mUnpermitted parameter: :auth. Context: { controller: Api::V1::AuthController, action: signup, request: #<ActionDispatch::Request:0x00007f0938ccd0d8>, params: {"full_name"=>"Jane Doe", "email"=>"[FILTERED]", "password"=>"[FILTERED]", "role"=>"trainer", "time_zone"=>"Europe/London", "controller"=>"api/v1/auth", "action"=>"signup", "auth"=>{"full_name"=>"Jane Doe", "email"=>"[FILTERED]", "password"=>"[FILTERED]", "role"=>"trainer", "time_zone"=>"Europe/London"}} }[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.8ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.5ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Doe"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 0], ["time_zone", "Europe/London"], ["created_at", "2026-11-29 14:48:00.592991"], ["updated_at", "2026-11-29 14:48:00.592991"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Completed 201 Created in 38ms (Views: 0.2ms | ActiveRecord: 6.5ms (2 queries, 0 cached) | GC: 1.7ms)
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.6ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.3ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 0], ["time_zone", "Europe/London"], ["created_at", "2026-11-29 14:48:00.607215"], ["updated_at", "2026-11-29 14:48:00.607215"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started POST "/api/v1/auth/signup" for 127.0.0.1 at 2026-11-29 14:48:00 +0000
+Processing by Api::V1::AuthController#signup as JSON
+  Parameters: {"full_name"=>"Jane Doe", "email"=>"[FILTERED]", "password"=>"[FILTERED]", "role"=>"trainer", "time_zone"=>"Europe/London", "auth"=>{"full_name"=>"Jane Doe", "email"=>"[FILTERED]", "password"=>"[FILTERED]", "role"=>"trainer", "time_zone"=>"Europe/London"}}
+[31mUnpermitted parameter: :auth. Context: { controller: Api::V1::AuthController, action: signup, request: #<ActionDispatch::Request:0x00007f0938b2b0e0>, params: {"full_name"=>"Jane Doe", "email"=>"[FILTERED]", "password"=>"[FILTERED]", "role"=>"trainer", "time_zone"=>"Europe/London", "controller"=>"api/v1/auth", "action"=>"signup", "auth"=>{"full_name"=>"Jane Doe", "email"=>"[FILTERED]", "password"=>"[FILTERED]", "role"=>"trainer", "time_zone"=>"Europe/London"}} }[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.5ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[31mROLLBACK TO SAVEPOINT active_record_1[0m
+Completed 422 Unprocessable Content in 7ms (Views: 0.2ms | ActiveRecord: 0.8ms (1 query, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+Started POST "/api/v1/auth/signup" for 127.0.0.1 at 2026-11-29 14:48:00 +0000
+Processing by Api::V1::AuthController#signup as JSON
+  Parameters: {"full_name"=>"Jane Doe", "email"=>"[FILTERED]", "password"=>"[FILTERED]", "role"=>"trainer", "time_zone"=>"Mars/Olympus", "auth"=>{"full_name"=>"Jane Doe", "email"=>"[FILTERED]", "password"=>"[FILTERED]", "role"=>"trainer", "time_zone"=>"Mars/Olympus"}}
+[31mUnpermitted parameter: :auth. Context: { controller: Api::V1::AuthController, action: signup, request: #<ActionDispatch::Request:0x00007f0938c00790>, params: {"full_name"=>"Jane Doe", "email"=>"[FILTERED]", "password"=>"[FILTERED]", "role"=>"trainer", "time_zone"=>"Mars/Olympus", "controller"=>"api/v1/auth", "action"=>"signup", "auth"=>{"full_name"=>"Jane Doe", "email"=>"[FILTERED]", "password"=>"[FILTERED]", "role"=>"trainer", "time_zone"=>"Mars/Olympus"}} }[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.5ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[31mROLLBACK TO SAVEPOINT active_record_1[0m
+Completed 422 Unprocessable Content in 4ms (Views: 0.1ms | ActiveRecord: 0.7ms (1 query, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.8ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.4ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 0], ["time_zone", "Europe/London"], ["created_at", "2026-11-29 14:48:00.630394"], ["updated_at", "2026-11-29 14:48:00.630394"]]
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started POST "/api/v1/auth/login" for 127.0.0.1 at 2026-11-29 14:48:00 +0000
+Processing by Api::V1::AuthController#login as JSON
+  Parameters: {"email"=>"[FILTERED]", "password"=>"[FILTERED]", "auth"=>{"email"=>"[FILTERED]", "password"=>"[FILTERED]"}}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+Completed 200 OK in 4ms (Views: 0.1ms | ActiveRecord: 0.6ms (1 query, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.7ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.4ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 0], ["time_zone", "Europe/London"], ["created_at", "2026-11-29 14:48:00.644819"], ["updated_at", "2026-11-29 14:48:00.644819"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started POST "/api/v1/auth/login" for 127.0.0.1 at 2026-11-29 14:48:00 +0000
+Processing by Api::V1::AuthController#login as JSON
+  Parameters: {"email"=>"[FILTERED]", "password"=>"[FILTERED]", "auth"=>{"email"=>"[FILTERED]", "password"=>"[FILTERED]"}}
+  [1m[36mUser Load (0.5ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+Completed 401 Unauthorized in 3ms (Views: 0.2ms | ActiveRecord: 0.5ms (1 query, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.6ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.3ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 0], ["time_zone", "Europe/London"], ["created_at", "2026-11-29 14:48:00.657748"], ["updated_at", "2026-11-29 14:48:00.657748"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started GET "/api/v1/auth/me" for 127.0.0.1 at 2026-11-29 14:48:00 +0000
+Processing by Api::V1::AuthController#me as HTML
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 78], ["LIMIT", 1]]
+Completed 200 OK in 2ms (Views: 0.2ms | ActiveRecord: 0.3ms (1 query, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+Started GET "/api/v1/auth/me" for 127.0.0.1 at 2026-11-29 14:48:00 +0000
+Processing by Api::V1::AuthController#me as HTML
+Filter chain halted as :authenticate! rendered or redirected
+Completed 401 Unauthorized in 0ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+Started GET "/api/v1/auth/me" for 127.0.0.1 at 2026-11-29 14:48:00 +0000
+Processing by Api::V1::AuthController#me as HTML
+Filter chain halted as :authenticate! rendered or redirected
+Completed 401 Unauthorized in 0ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.6ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.3ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 0], ["time_zone", "Europe/London"], ["created_at", "2026-11-29 14:48:00.692714"], ["updated_at", "2026-11-29 14:48:00.692714"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (1.0ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.4ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 1], ["time_zone", "Europe/London"], ["created_at", "2026-11-29 14:48:00.700312"], ["updated_at", "2026-11-29 14:48:00.700312"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mCoachingRelationship Exists? (0.9ms)[0m  [1m[34mSELECT 1 AS one FROM "coaching_relationships" WHERE "coaching_relationships"."client_id" = $1 LIMIT $2[0m  [["client_id", 80], ["LIMIT", 1]]
+  [1m[36mCoachingRelationship Create (0.7ms)[0m  [1m[32mINSERT INTO "coaching_relationships" ("trainer_id", "client_id", "status", "goal", "starting_weight_kg", "notes", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING "id"[0m  [["trainer_id", 79], ["client_id", 80], ["status", 0], ["goal", "Marathon"], ["starting_weight_kg", "80.5"], ["notes", nil], ["created_at", "2026-11-29 14:48:00.705114"], ["updated_at", "2026-11-29 14:48:00.705114"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started GET "/api/v1/client/profile" for 127.0.0.1 at 2026-11-29 14:48:00 +0000
+Processing by Api::V1::Client::ProfileController#show as HTML
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 80], ["LIMIT", 1]]
+  [1m[36mCoachingRelationship Load (0.3ms)[0m  [1m[34mSELECT "coaching_relationships".* FROM "coaching_relationships" WHERE "coaching_relationships"."client_id" = $1 LIMIT $2[0m  [["client_id", 80], ["LIMIT", 1]]
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1[0m  [["id", 79]]
+Completed 200 OK in 9ms (Views: 0.2ms | ActiveRecord: 0.9ms (3 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.5ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.4ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 0], ["time_zone", "Europe/London"], ["created_at", "2026-11-29 14:48:00.724176"], ["updated_at", "2026-11-29 14:48:00.724176"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.6ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.4ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 1], ["time_zone", "Europe/London"], ["created_at", "2026-11-29 14:48:00.728489"], ["updated_at", "2026-11-29 14:48:00.728489"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mCoachingRelationship Exists? (1.0ms)[0m  [1m[34mSELECT 1 AS one FROM "coaching_relationships" WHERE "coaching_relationships"."client_id" = $1 LIMIT $2[0m  [["client_id", 82], ["LIMIT", 1]]
+  [1m[36mCoachingRelationship Create (0.7ms)[0m  [1m[32mINSERT INTO "coaching_relationships" ("trainer_id", "client_id", "status", "goal", "starting_weight_kg", "notes", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING "id"[0m  [["trainer_id", 81], ["client_id", 82], ["status", 0], ["goal", "Secret"], ["starting_weight_kg", "80.5"], ["notes", nil], ["created_at", "2026-11-29 14:48:00.733719"], ["updated_at", "2026-11-29 14:48:00.733719"]]
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.6ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.4ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 0], ["time_zone", "Europe/London"], ["created_at", "2026-11-29 14:48:00.739301"], ["updated_at", "2026-11-29 14:48:00.739301"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.6ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.5ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 1], ["time_zone", "Europe/London"], ["created_at", "2026-11-29 14:48:00.743881"], ["updated_at", "2026-11-29 14:48:00.743881"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mCoachingRelationship Exists? (0.8ms)[0m  [1m[34mSELECT 1 AS one FROM "coaching_relationships" WHERE "coaching_relationships"."client_id" = $1 LIMIT $2[0m  [["client_id", 84], ["LIMIT", 1]]
+  [1m[36mCoachingRelationship Create (0.7ms)[0m  [1m[32mINSERT INTO "coaching_relationships" ("trainer_id", "client_id", "status", "goal", "starting_weight_kg", "notes", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING "id"[0m  [["trainer_id", 83], ["client_id", 84], ["status", 0], ["goal", "Mine"], ["starting_weight_kg", "80.5"], ["notes", nil], ["created_at", "2026-11-29 14:48:00.747793"], ["updated_at", "2026-11-29 14:48:00.747793"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started GET "/api/v1/client/profile" for 127.0.0.1 at 2026-11-29 14:48:00 +0000
+Processing by Api::V1::Client::ProfileController#show as HTML
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 84], ["LIMIT", 1]]
+  [1m[36mCoachingRelationship Load (0.3ms)[0m  [1m[34mSELECT "coaching_relationships".* FROM "coaching_relationships" WHERE "coaching_relationships"."client_id" = $1 LIMIT $2[0m  [["client_id", 84], ["LIMIT", 1]]
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1[0m  [["id", 83]]
+Completed 200 OK in 4ms (Views: 0.1ms | ActiveRecord: 0.7ms (3 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.4ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.4ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 1], ["time_zone", "Europe/London"], ["created_at", "2026-11-29 14:48:00.760889"], ["updated_at", "2026-11-29 14:48:00.760889"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started GET "/api/v1/client/profile" for 127.0.0.1 at 2026-11-29 14:48:00 +0000
+Processing by Api::V1::Client::ProfileController#show as HTML
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 85], ["LIMIT", 1]]
+  [1m[36mCoachingRelationship Load (0.4ms)[0m  [1m[34mSELECT "coaching_relationships".* FROM "coaching_relationships" WHERE "coaching_relationships"."client_id" = $1 LIMIT $2[0m  [["client_id", 85], ["LIMIT", 1]]
+Completed 200 OK in 3ms (Views: 0.2ms | ActiveRecord: 0.7ms (2 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.6ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.4ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 0], ["time_zone", "Europe/London"], ["created_at", "2026-11-29 14:48:00.774403"], ["updated_at", "2026-11-29 14:48:00.774403"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started GET "/api/v1/client/profile" for 127.0.0.1 at 2026-11-29 14:48:00 +0000
+Processing by Api::V1::Client::ProfileController#show as HTML
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 86], ["LIMIT", 1]]
+Filter chain halted as #<Proc:0x00007f0938884738 /home/arslan/Documents/project/cv project/pro-coach/backend/app/controllers/api/v1/client/profile_controller.rb:6> rendered or redirected
+Completed 403 Forbidden in 1ms (Views: 0.1ms | ActiveRecord: 0.3ms (1 query, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+Started GET "/api/v1/client/profile" for 127.0.0.1 at 2026-11-29 14:48:00 +0000
+Processing by Api::V1::Client::ProfileController#show as HTML
+Filter chain halted as :authenticate! rendered or redirected
+Completed 401 Unauthorized in 0ms (Views: 0.2ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.5ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.3ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 0], ["time_zone", "America/New_York"], ["created_at", "2026-11-29 14:48:00.792329"], ["updated_at", "2026-11-29 14:48:00.792329"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (1.0ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.4ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 1], ["time_zone", "Europe/London"], ["created_at", "2026-11-29 14:48:00.797986"], ["updated_at", "2026-11-29 14:48:00.797986"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mCoachingRelationship Exists? (0.7ms)[0m  [1m[34mSELECT 1 AS one FROM "coaching_relationships" WHERE "coaching_relationships"."client_id" = $1 LIMIT $2[0m  [["client_id", 88], ["LIMIT", 1]]
+  [1m[36mCoachingRelationship Create (0.5ms)[0m  [1m[32mINSERT INTO "coaching_relationships" ("trainer_id", "client_id", "status", "goal", "starting_weight_kg", "notes", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING "id"[0m  [["trainer_id", 87], ["client_id", 88], ["status", 0], ["goal", "Lose 5kg"], ["starting_weight_kg", "80.5"], ["notes", nil], ["created_at", "2026-11-29 14:48:00.802457"], ["updated_at", "2026-11-29 14:48:00.802457"]]
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.6ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.4ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 0], ["time_zone", "Europe/London"], ["created_at", "2026-11-29 14:48:00.807139"], ["updated_at", "2026-11-29 14:48:00.807139"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.6ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.5ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 1], ["time_zone", "Europe/London"], ["created_at", "2026-11-29 14:48:00.811804"], ["updated_at", "2026-11-29 14:48:00.811804"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mCoachingRelationship Exists? (0.8ms)[0m  [1m[34mSELECT 1 AS one FROM "coaching_relationships" WHERE "coaching_relationships"."client_id" = $1 LIMIT $2[0m  [["client_id", 90], ["LIMIT", 1]]
+  [1m[36mCoachingRelationship Create (0.7ms)[0m  [1m[32mINSERT INTO "coaching_relationships" ("trainer_id", "client_id", "status", "goal", "starting_weight_kg", "notes", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING "id"[0m  [["trainer_id", 89], ["client_id", 90], ["status", 0], ["goal", "Lose 5kg"], ["starting_weight_kg", "80.5"], ["notes", nil], ["created_at", "2026-11-29 14:48:00.816798"], ["updated_at", "2026-11-29 14:48:00.816798"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started GET "/api/v1/trainer/clients" for 127.0.0.1 at 2026-11-29 14:48:00 +0000
+Processing by Api::V1::Trainer::ClientsController#index as HTML
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 87], ["LIMIT", 1]]
+  [1m[36mCoachingRelationship Load (0.4ms)[0m  [1m[34mSELECT "coaching_relationships".* FROM "coaching_relationships" WHERE "coaching_relationships"."trainer_id" = $1 ORDER BY "coaching_relationships"."created_at" ASC[0m  [["trainer_id", 87]]
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1[0m  [["id", 88]]
+Completed 200 OK in 4ms (Views: 0.2ms | ActiveRecord: 0.9ms (3 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (1.1ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.5ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 0], ["time_zone", "America/New_York"], ["created_at", "2026-11-29 14:48:00.832864"], ["updated_at", "2026-11-29 14:48:00.832864"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.6ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.3ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 1], ["time_zone", "Europe/London"], ["created_at", "2026-11-29 14:48:00.838256"], ["updated_at", "2026-11-29 14:48:00.838256"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started GET "/api/v1/trainer/clients" for 127.0.0.1 at 2026-11-29 14:48:00 +0000
+Processing by Api::V1::Trainer::ClientsController#index as HTML
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 92], ["LIMIT", 1]]
+Filter chain halted as #<Proc:0x00007f09386fea80 /home/arslan/Documents/project/cv project/pro-coach/backend/app/controllers/api/v1/trainer/clients_controller.rb:6> rendered or redirected
+Completed 403 Forbidden in 1ms (Views: 0.1ms | ActiveRecord: 0.3ms (1 query, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (1.2ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.9ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 0], ["time_zone", "America/New_York"], ["created_at", "2026-11-29 14:48:00.848257"], ["updated_at", "2026-11-29 14:48:00.848257"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started GET "/api/v1/trainer/clients" for 127.0.0.1 at 2026-11-29 14:48:00 +0000
+Processing by Api::V1::Trainer::ClientsController#index as HTML
+Filter chain halted as :authenticate! rendered or redirected
+Completed 401 Unauthorized in 0ms (Views: 0.1ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.6ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.3ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 0], ["time_zone", "America/New_York"], ["created_at", "2026-11-29 14:48:00.858178"], ["updated_at", "2026-11-29 14:48:00.858178"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mCoachingRelationship Count (0.4ms)[0m  [1m[34mSELECT COUNT(*) FROM "coaching_relationships"[0m
+  [1m[36mUser Count (0.3ms)[0m  [1m[34mSELECT COUNT(*) FROM "users"[0m
+Started POST "/api/v1/trainer/clients" for 127.0.0.1 at 2026-11-29 14:48:00 +0000
+Processing by Api::V1::Trainer::ClientsController#create as JSON
+  Parameters: {"full_name"=>"Bob Client", "email"=>"[FILTERED]", "goal"=>"Run 5k", "starting_weight_kg"=>90.25, "client"=>{"full_name"=>"Bob Client", "email"=>"[FILTERED]", "goal"=>"Run 5k", "starting_weight_kg"=>90.25}}
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 94], ["LIMIT", 1]]
+[31mUnpermitted parameter: :client. Context: { controller: Api::V1::Trainer::ClientsController, action: create, request: #<ActionDispatch::Request:0x00007f0938674ba0>, params: {"full_name"=>"Bob Client", "email"=>"[FILTERED]", "goal"=>"Run 5k", "starting_weight_kg"=>90.25, "controller"=>"api/v1/trainer/clients", "action"=>"create", "client"=>{"full_name"=>"Bob Client", "email"=>"[FILTERED]", "goal"=>"Run 5k", "starting_weight_kg"=>90.25}} }[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.6ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.3ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Bob Client"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 1], ["time_zone", "America/New_York"], ["created_at", "2026-11-29 14:48:00.871485"], ["updated_at", "2026-11-29 14:48:00.871485"]]
+  [1m[36mCoachingRelationship Exists? (0.2ms)[0m  [1m[34mSELECT 1 AS one FROM "coaching_relationships" WHERE "coaching_relationships"."client_id" IS NULL LIMIT $1[0m  [["LIMIT", 1]]
+  [1m[36mCoachingRelationship Create (0.5ms)[0m  [1m[32mINSERT INTO "coaching_relationships" ("trainer_id", "client_id", "status", "goal", "starting_weight_kg", "notes", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING "id"[0m  [["trainer_id", 94], ["client_id", 95], ["status", 0], ["goal", "Run 5k"], ["starting_weight_kg", "90.25"], ["notes", nil], ["created_at", "2026-11-29 14:48:00.873515"], ["updated_at", "2026-11-29 14:48:00.873515"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Completed 201 Created in 10ms (Views: 0.1ms | ActiveRecord: 2.1ms (5 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mUser Count (0.2ms)[0m  [1m[34mSELECT COUNT(*) FROM "users"[0m
+  [1m[36mCoachingRelationship Count (0.2ms)[0m  [1m[34mSELECT COUNT(*) FROM "coaching_relationships"[0m
+Started POST "/api/v1/auth/login" for 127.0.0.1 at 2026-11-29 14:48:00 +0000
+Processing by Api::V1::AuthController#login as JSON
+  Parameters: {"email"=>"[FILTERED]", "password"=>"[FILTERED]", "auth"=>{"email"=>"[FILTERED]", "password"=>"[FILTERED]"}}
+  [1m[36mUser Load (0.5ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+Completed 200 OK in 5ms (Views: 0.3ms | ActiveRecord: 0.5ms (1 query, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.5ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.3ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 0], ["time_zone", "America/New_York"], ["created_at", "2026-11-29 14:48:00.889510"], ["updated_at", "2026-11-29 14:48:00.889510"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.5ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.4ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 0], ["time_zone", "Europe/London"], ["created_at", "2026-11-29 14:48:00.893795"], ["updated_at", "2026-11-29 14:48:00.893795"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mCoachingRelationship Count (0.3ms)[0m  [1m[34mSELECT COUNT(*) FROM "coaching_relationships"[0m
+Started POST "/api/v1/trainer/clients" for 127.0.0.1 at 2026-11-29 14:48:00 +0000
+Processing by Api::V1::Trainer::ClientsController#create as JSON
+  Parameters: {"full_name"=>"Bob Client", "email"=>"[FILTERED]", "goal"=>"Run 5k", "starting_weight_kg"=>90.25, "client"=>{"full_name"=>"Bob Client", "email"=>"[FILTERED]", "goal"=>"Run 5k", "starting_weight_kg"=>90.25}}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 96], ["LIMIT", 1]]
+[31mUnpermitted parameter: :client. Context: { controller: Api::V1::Trainer::ClientsController, action: create, request: #<ActionDispatch::Request:0x00007f0938610470>, params: {"full_name"=>"Bob Client", "email"=>"[FILTERED]", "goal"=>"Run 5k", "starting_weight_kg"=>90.25, "controller"=>"api/v1/trainer/clients", "action"=>"create", "client"=>{"full_name"=>"Bob Client", "email"=>"[FILTERED]", "goal"=>"Run 5k", "starting_weight_kg"=>90.25}} }[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.8ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[31mROLLBACK TO SAVEPOINT active_record_1[0m
+Completed 422 Unprocessable Content in 8ms (Views: 0.1ms | ActiveRecord: 1.4ms (2 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mCoachingRelationship Count (0.3ms)[0m  [1m[34mSELECT COUNT(*) FROM "coaching_relationships"[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.8ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (2.2ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 0], ["time_zone", "America/New_York"], ["created_at", "2026-11-29 14:48:00.914252"], ["updated_at", "2026-11-29 14:48:00.914252"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.6ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.4ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 1], ["time_zone", "Europe/London"], ["created_at", "2026-11-29 14:48:00.921191"], ["updated_at", "2026-11-29 14:48:00.921191"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started POST "/api/v1/trainer/clients" for 127.0.0.1 at 2026-11-29 14:48:00 +0000
+Processing by Api::V1::Trainer::ClientsController#create as JSON
+  Parameters: {"full_name"=>"Bob Client", "email"=>"[FILTERED]", "goal"=>"Run 5k", "starting_weight_kg"=>90.25, "client"=>{"full_name"=>"Bob Client", "email"=>"[FILTERED]", "goal"=>"Run 5k", "starting_weight_kg"=>90.25}}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 99], ["LIMIT", 1]]
+Filter chain halted as #<Proc:0x00007f09386fea80 /home/arslan/Documents/project/cv project/pro-coach/backend/app/controllers/api/v1/trainer/clients_controller.rb:6> rendered or redirected
+Completed 403 Forbidden in 2ms (Views: 0.2ms | ActiveRecord: 0.2ms (1 query, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.6ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.3ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 0], ["time_zone", "America/New_York"], ["created_at", "2026-11-29 14:48:00.955217"], ["updated_at", "2026-11-29 14:48:00.955217"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.5ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.4ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 1], ["time_zone", "Europe/London"], ["created_at", "2026-11-29 14:48:00.960722"], ["updated_at", "2026-11-29 14:48:00.960722"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mCoachingRelationship Exists? (0.8ms)[0m  [1m[34mSELECT 1 AS one FROM "coaching_relationships" WHERE "coaching_relationships"."client_id" = $1 LIMIT $2[0m  [["client_id", 101], ["LIMIT", 1]]
+  [1m[36mCoachingRelationship Create (0.5ms)[0m  [1m[32mINSERT INTO "coaching_relationships" ("trainer_id", "client_id", "status", "goal", "starting_weight_kg", "notes", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING "id"[0m  [["trainer_id", 100], ["client_id", 101], ["status", 0], ["goal", "Lose 5kg"], ["starting_weight_kg", "80.5"], ["notes", nil], ["created_at", "2026-11-29 14:48:00.964472"], ["updated_at", "2026-11-29 14:48:00.964472"]]
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started PATCH "/api/v1/trainer/clients/101" for 127.0.0.1 at 2026-11-29 14:48:00 +0000
+Processing by Api::V1::Trainer::ClientsController#update as JSON
+  Parameters: {"status"=>"paused", "goal"=>"Gain muscle", "notes"=>"Knee injury", "id"=>"101", "client"=>{"status"=>"paused", "goal"=>"Gain muscle", "notes"=>"Knee injury"}}
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 100], ["LIMIT", 1]]
+  [1m[36mCoachingRelationship Load (0.3ms)[0m  [1m[34mSELECT "coaching_relationships".* FROM "coaching_relationships" WHERE "coaching_relationships"."trainer_id" = $1 AND "coaching_relationships"."client_id" = $2 LIMIT $3[0m  [["trainer_id", 100], ["client_id", 101], ["LIMIT", 1]]
+[31mUnpermitted parameters: :id, :client. Context: { controller: Api::V1::Trainer::ClientsController, action: update, request: #<ActionDispatch::Request:0x00007f0938827d08>, params: {"status"=>"paused", "goal"=>"Gain muscle", "notes"=>"Knee injury", "controller"=>"api/v1/trainer/clients", "action"=>"update", "id"=>"101", "client"=>{"status"=>"paused", "goal"=>"Gain muscle", "notes"=>"Knee injury"}} }[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mCACHE User Load (0.0ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 100], ["LIMIT", 1]]
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 101], ["LIMIT", 1]]
+  [1m[36mCoachingRelationship Update (0.8ms)[0m  [1m[33mUPDATE "coaching_relationships" SET "status" = $1, "goal" = $2, "notes" = $3, "updated_at" = $4 WHERE "coaching_relationships"."id" = $5[0m  [["status", 1], ["goal", "Gain muscle"], ["notes", "Knee injury"], ["updated_at", "2026-11-29 14:48:00.979415"], ["id", 29]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Completed 200 OK in 13ms (Views: 0.2ms | ActiveRecord: 4.2ms (5 queries, 1 cached) | GC: 0.7ms)
+  [1m[36mCoachingRelationship Load (0.4ms)[0m  [1m[34mSELECT "coaching_relationships".* FROM "coaching_relationships" WHERE "coaching_relationships"."id" = $1 LIMIT $2[0m  [["id", 29], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.5ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.3ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 0], ["time_zone", "America/New_York"], ["created_at", "2026-11-29 14:48:00.991925"], ["updated_at", "2026-11-29 14:48:00.991925"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.7ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.5ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 1], ["time_zone", "Europe/London"], ["created_at", "2026-11-29 14:48:00.996561"], ["updated_at", "2026-11-29 14:48:00.996561"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mCoachingRelationship Exists? (0.7ms)[0m  [1m[34mSELECT 1 AS one FROM "coaching_relationships" WHERE "coaching_relationships"."client_id" = $1 LIMIT $2[0m  [["client_id", 103], ["LIMIT", 1]]
+  [1m[36mCoachingRelationship Create (0.5ms)[0m  [1m[32mINSERT INTO "coaching_relationships" ("trainer_id", "client_id", "status", "goal", "starting_weight_kg", "notes", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING "id"[0m  [["trainer_id", 102], ["client_id", 103], ["status", 0], ["goal", "Lose 5kg"], ["starting_weight_kg", "80.5"], ["notes", nil], ["created_at", "2026-11-29 14:48:01.002145"], ["updated_at", "2026-11-29 14:48:01.002145"]]
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.7ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.5ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 0], ["time_zone", "Europe/London"], ["created_at", "2026-11-29 14:48:01.007158"], ["updated_at", "2026-11-29 14:48:01.007158"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started PATCH "/api/v1/trainer/clients/103" for 127.0.0.1 at 2026-11-29 14:48:01 +0000
+Processing by Api::V1::Trainer::ClientsController#update as JSON
+  Parameters: {"starting_weight_kg"=>1, "trainer_id"=>104, "id"=>"103", "client"=>{"starting_weight_kg"=>1, "trainer_id"=>104}}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 102], ["LIMIT", 1]]
+  [1m[36mCoachingRelationship Load (0.3ms)[0m  [1m[34mSELECT "coaching_relationships".* FROM "coaching_relationships" WHERE "coaching_relationships"."trainer_id" = $1 AND "coaching_relationships"."client_id" = $2 LIMIT $3[0m  [["trainer_id", 102], ["client_id", 103], ["LIMIT", 1]]
+[31mUnpermitted parameters: :starting_weight_kg, :trainer_id, :id, :client. Context: { controller: Api::V1::Trainer::ClientsController, action: update, request: #<ActionDispatch::Request:0x00007f093867c120>, params: {"starting_weight_kg"=>1, "trainer_id"=>104, "controller"=>"api/v1/trainer/clients", "action"=>"update", "id"=>"103", "client"=>{"starting_weight_kg"=>1, "trainer_id"=>104}} }[0m
+  [1m[36mCACHE User Load (0.0ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 102], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 103], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Completed 200 OK in 7ms (Views: 0.1ms | ActiveRecord: 1.2ms (4 queries, 1 cached) | GC: 0.0ms)
+  [1m[36mCoachingRelationship Load (0.3ms)[0m  [1m[34mSELECT "coaching_relationships".* FROM "coaching_relationships" WHERE "coaching_relationships"."id" = $1 LIMIT $2[0m  [["id", 30], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.7ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.4ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 0], ["time_zone", "America/New_York"], ["created_at", "2026-11-29 14:48:01.024780"], ["updated_at", "2026-11-29 14:48:01.024780"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.6ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.5ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 1], ["time_zone", "Europe/London"], ["created_at", "2026-11-29 14:48:01.029648"], ["updated_at", "2026-11-29 14:48:01.029648"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mCoachingRelationship Exists? (0.8ms)[0m  [1m[34mSELECT 1 AS one FROM "coaching_relationships" WHERE "coaching_relationships"."client_id" = $1 LIMIT $2[0m  [["client_id", 106], ["LIMIT", 1]]
+  [1m[36mCoachingRelationship Create (0.5ms)[0m  [1m[32mINSERT INTO "coaching_relationships" ("trainer_id", "client_id", "status", "goal", "starting_weight_kg", "notes", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING "id"[0m  [["trainer_id", 105], ["client_id", 106], ["status", 0], ["goal", "Lose 5kg"], ["starting_weight_kg", "80.5"], ["notes", nil], ["created_at", "2026-11-29 14:48:01.034979"], ["updated_at", "2026-11-29 14:48:01.034979"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started PATCH "/api/v1/trainer/clients/106" for 127.0.0.1 at 2026-11-29 14:48:01 +0000
+Processing by Api::V1::Trainer::ClientsController#update as JSON
+  Parameters: {"status"=>"bogus", "id"=>"106", "client"=>{"status"=>"bogus"}}
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 105], ["LIMIT", 1]]
+  [1m[36mCoachingRelationship Load (0.3ms)[0m  [1m[34mSELECT "coaching_relationships".* FROM "coaching_relationships" WHERE "coaching_relationships"."trainer_id" = $1 AND "coaching_relationships"."client_id" = $2 LIMIT $3[0m  [["trainer_id", 105], ["client_id", 106], ["LIMIT", 1]]
+[31mUnpermitted parameters: :id, :client. Context: { controller: Api::V1::Trainer::ClientsController, action: update, request: #<ActionDispatch::Request:0x00007f09386dc318>, params: {"status"=>"bogus", "controller"=>"api/v1/trainer/clients", "action"=>"update", "id"=>"106", "client"=>{"status"=>"bogus"}} }[0m
+  [1m[36mCACHE User Load (0.0ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 105], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 106], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[31mROLLBACK TO SAVEPOINT active_record_1[0m
+Completed 422 Unprocessable Content in 5ms (Views: 0.1ms | ActiveRecord: 0.9ms (4 queries, 1 cached) | GC: 0.2ms)
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.9ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.4ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 0], ["time_zone", "America/New_York"], ["created_at", "2026-11-29 14:48:01.050691"], ["updated_at", "2026-11-29 14:48:01.050691"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.5ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.4ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 1], ["time_zone", "Europe/London"], ["created_at", "2026-11-29 14:48:01.055633"], ["updated_at", "2026-11-29 14:48:01.055633"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mCoachingRelationship Exists? (0.6ms)[0m  [1m[34mSELECT 1 AS one FROM "coaching_relationships" WHERE "coaching_relationships"."client_id" = $1 LIMIT $2[0m  [["client_id", 108], ["LIMIT", 1]]
+  [1m[36mCoachingRelationship Create (0.5ms)[0m  [1m[32mINSERT INTO "coaching_relationships" ("trainer_id", "client_id", "status", "goal", "starting_weight_kg", "notes", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING "id"[0m  [["trainer_id", 107], ["client_id", 108], ["status", 0], ["goal", "Lose 5kg"], ["starting_weight_kg", "80.5"], ["notes", nil], ["created_at", "2026-11-29 14:48:01.059013"], ["updated_at", "2026-11-29 14:48:01.059013"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (1.0ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.4ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 0], ["time_zone", "Europe/London"], ["created_at", "2026-11-29 14:48:01.064598"], ["updated_at", "2026-11-29 14:48:01.064598"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started PATCH "/api/v1/trainer/clients/108" for 127.0.0.1 at 2026-11-29 14:48:01 +0000
+Processing by Api::V1::Trainer::ClientsController#update as JSON
+  Parameters: {"status"=>"paused", "id"=>"108", "client"=>{"status"=>"paused"}}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 109], ["LIMIT", 1]]
+  [1m[36mCoachingRelationship Load (0.3ms)[0m  [1m[34mSELECT "coaching_relationships".* FROM "coaching_relationships" WHERE "coaching_relationships"."trainer_id" = $1 AND "coaching_relationships"."client_id" = $2 LIMIT $3[0m  [["trainer_id", 109], ["client_id", 108], ["LIMIT", 1]]
+Completed 404 Not Found in 2ms (Views: 0.1ms | ActiveRecord: 0.6ms (2 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mCoachingRelationship Load (0.3ms)[0m  [1m[34mSELECT "coaching_relationships".* FROM "coaching_relationships" WHERE "coaching_relationships"."id" = $1 LIMIT $2[0m  [["id", 32], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[31mROLLBACK[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.5ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.4ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 0], ["time_zone", "America/New_York"], ["created_at", "2026-11-29 14:48:01.077637"], ["updated_at", "2026-11-29 14:48:01.077637"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mUser Exists? (0.8ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.4ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "Jane Trainer"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 1], ["time_zone", "Europe/London"], ["created_at", "2026-11-29 14:48:01.083323"], ["updated_at", "2026-11-29 14:48:01.083323"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mCoachingRelationship Exists? (0.7ms)[0m  [1m[34mSELECT 1 AS one FROM "coaching_relationships" WHERE "coaching_relationships"."client_id" = $1 LIMIT $2[0m  [["client_id", 111], ["LIMIT", 1]]
+  [1m[36mCoachingRelationship Create (0.4ms)[0m  [1m[32mINSERT INTO "coaching_relationships" ("trainer_id", "client_id", "status", "goal", "starting_weight_kg", "notes", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING "id"[0m  [["trainer_id", 110], ["client_id", 111], ["status", 0], ["goal", "Lose 5kg"], ["starting_weight_kg", "80.5"], ["notes", nil], ["created_at", "2026-11-29 14:48:01.087520"], ["updated_at", "2026-11-29 14:48:01.087520"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started PATCH "/api/v1/trainer/clients/111" for 127.0.0.1 at 2026-11-29 14:48:01 +0000
+Processing by Api::V1::Trainer::ClientsController#update as JSON
+  Parameters: {"status"=>"paused", "id"=>"111", "client"=>{"status"=>"paused"}}
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 111], ["LIMIT", 1]]
+Filter chain halted as #<Proc:0x00007f09386fea80 /home/arslan/Documents/project/cv project/pro-coach/backend/app/controllers/api/v1/trainer/clients_controller.rb:6> rendered or redirected
+Completed 403 Forbidden in 1ms (Views: 0.1ms | ActiveRecord: 0.2ms (1 query, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[31mROLLBACK[0m

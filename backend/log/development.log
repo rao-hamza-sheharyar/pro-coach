@@ -146,3 +146,462 @@ Processing by Api::V1::AuthController#me as */*
 Completed 200 OK in 5ms (Views: 0.2ms | ActiveRecord: 0.4ms (1 query, 0 cached) | GC: 0.0ms)
 
 
+  [1m[35m (0.2ms)[0m  [1m[34mSELECT pg_try_advisory_lock(392502958156658790)[0m
+  [1m[36mActiveRecord::SchemaMigration Load (1.2ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[36mActiveRecord::InternalMetadata Load (1.0ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = $1 ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1[0m  [[nil, "environment"]]
+Migrating to CreateCoachingRelationships (20261129150000)
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN[0m
+  [1m[35m (11.2ms)[0m  [1m[35mCREATE TABLE "coaching_relationships" ("id" bigserial primary key, "trainer_id" bigint NOT NULL, "client_id" bigint NOT NULL, "status" integer DEFAULT 0 NOT NULL, "goal" character varying, "starting_weight_kg" decimal(5,2), "notes" text, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL, CONSTRAINT "fk_rails_4bc0dd3616"
+FOREIGN KEY ("trainer_id")
+  REFERENCES "users" ("id")
+, CONSTRAINT "fk_rails_116c33da8a"
+FOREIGN KEY ("client_id")
+  REFERENCES "users" ("id")
+)[0m
+  [1m[35m (1.7ms)[0m  [1m[35mCREATE INDEX "index_coaching_relationships_on_trainer_id" ON "coaching_relationships" ("trainer_id")[0m
+  [1m[35m (1.6ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_coaching_relationships_on_client_id" ON "coaching_relationships" ("client_id")[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.3ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20261129150000') RETURNING "version"[0m
+  [1m[36mTRANSACTION (1.2ms)[0m  [1m[35mCOMMIT[0m
+  [1m[35m (0.5ms)[0m  [1m[34mSELECT pg_advisory_unlock(392502958156658790)[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.3ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+Started GET "/api/v1/client/profile" for ::1 at 2026-11-29 14:41:57 +0000
+Started GET "/api/v1/auth/me" for ::1 at 2026-11-29 14:41:57 +0000
+  [1m[36mActiveRecord::SchemaMigration Load (1.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+Processing by Api::V1::Client::ProfileController#show as */*
+  Parameters: {"profile"=>{}}
+  [1m[36mUser Load (1.7ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 3], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:9:in `current_user'
+Completed 500 Internal Server Error in 36ms (ActiveRecord: 10.6ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+  
+NameError (uninitialized constant Api::V1::Client::ProfileController::CoachingRelationship):
+  
+app/controllers/api/v1/client/profile_controller.rb:9:in `show'
+Started GET "/api/v1/client/profile" for ::1 at 2026-11-29 14:41:57 +0000
+Processing by Api::V1::Client::ProfileController#show as */*
+  Parameters: {"profile"=>{}}
+Processing by Api::V1::AuthController#me as */*
+  Parameters: {"auth"=>{}}
+  [1m[36mUser Load (2.0ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 3], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:9:in `current_user'
+Completed 500 Internal Server Error in 30ms (ActiveRecord: 15.5ms (1 query, 0 cached) | GC: 0.1ms)
+
+
+  
+NameError (uninitialized constant Api::V1::Client::ProfileController::CoachingRelationship):
+  
+app/controllers/api/v1/client/profile_controller.rb:9:in `show'
+  [1m[36mUser Load (0.6ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 3], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:9:in `current_user'
+Completed 200 OK in 101ms (Views: 0.3ms | ActiveRecord: 77.6ms (1 query, 0 cached) | GC: 12.9ms)
+
+
+Started GET "/api/v1/auth/me" for ::1 at 2026-11-29 14:42:36 +0000
+Processing by Api::V1::AuthController#me as */*
+  Parameters: {"auth"=>{}}
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 3], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:9:in `current_user'
+Completed 200 OK in 4ms (Views: 0.2ms | ActiveRecord: 0.3ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/auth/me" for ::1 at 2026-11-29 14:42:36 +0000
+Processing by Api::V1::AuthController#me as */*
+  Parameters: {"auth"=>{}}
+  [1m[36mUser Load (0.5ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 3], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:9:in `current_user'
+Completed 200 OK in 4ms (Views: 0.4ms | ActiveRecord: 0.5ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/client/profile" for ::1 at 2026-11-29 14:42:36 +0000
+Processing by Api::V1::Client::ProfileController#show as */*
+  Parameters: {"profile"=>{}}
+  [1m[36mUser Load (0.5ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 3], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:9:in `current_user'
+Completed 500 Internal Server Error in 3ms (ActiveRecord: 0.5ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+  
+NameError (uninitialized constant Api::V1::Client::ProfileController::CoachingRelationship):
+  
+app/controllers/api/v1/client/profile_controller.rb:9:in `show'
+Started GET "/api/v1/client/profile" for ::1 at 2026-11-29 14:42:36 +0000
+Processing by Api::V1::Client::ProfileController#show as */*
+  Parameters: {"profile"=>{}}
+  [1m[36mUser Load (1.5ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 3], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:9:in `current_user'
+Completed 500 Internal Server Error in 4ms (ActiveRecord: 1.5ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+  
+NameError (uninitialized constant Api::V1::Client::ProfileController::CoachingRelationship):
+  
+app/controllers/api/v1/client/profile_controller.rb:9:in `show'
+Started POST "/api/v1/auth/login" for ::1 at 2026-11-29 14:42:41 +0000
+Processing by Api::V1::AuthController#login as */*
+  Parameters: {"email"=>"[FILTERED]", "password"=>"[FILTERED]", "auth"=>{"email"=>"[FILTERED]", "password"=>"[FILTERED]"}}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  ↳ app/domains/identity/services/authenticate_user.rb:7:in `call'
+Completed 200 OK in 290ms (Views: 0.1ms | ActiveRecord: 0.3ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/auth/me" for ::1 at 2026-11-29 14:42:41 +0000
+Processing by Api::V1::AuthController#me as */*
+  Parameters: {"auth"=>{}}
+  [1m[36mUser Load (0.5ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 3], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:9:in `current_user'
+Completed 200 OK in 4ms (Views: 0.3ms | ActiveRecord: 0.4ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/auth/me" for ::1 at 2026-11-29 14:42:41 +0000
+Processing by Api::V1::AuthController#me as */*
+  Parameters: {"auth"=>{}}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 3], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:9:in `current_user'
+Completed 200 OK in 4ms (Views: 0.2ms | ActiveRecord: 0.3ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/client/profile" for ::1 at 2026-11-29 14:42:41 +0000
+Processing by Api::V1::Client::ProfileController#show as */*
+  Parameters: {"profile"=>{}}
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 3], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:9:in `current_user'
+Completed 500 Internal Server Error in 4ms (ActiveRecord: 0.4ms (1 query, 0 cached) | GC: 2.2ms)
+
+
+  
+NameError (uninitialized constant Api::V1::Client::ProfileController::CoachingRelationship):
+  
+app/controllers/api/v1/client/profile_controller.rb:9:in `show'
+Started GET "/api/v1/client/profile" for ::1 at 2026-11-29 14:42:41 +0000
+Processing by Api::V1::Client::ProfileController#show as */*
+  Parameters: {"profile"=>{}}
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 3], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:9:in `current_user'
+Completed 500 Internal Server Error in 3ms (ActiveRecord: 0.2ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+  
+NameError (uninitialized constant Api::V1::Client::ProfileController::CoachingRelationship):
+  
+app/controllers/api/v1/client/profile_controller.rb:9:in `show'
+Started POST "/api/v1/auth/login" for ::1 at 2026-11-29 14:43:01 +0000
+Processing by Api::V1::AuthController#login as */*
+  Parameters: {"email"=>"[FILTERED]", "password"=>"[FILTERED]", "auth"=>{"email"=>"[FILTERED]", "password"=>"[FILTERED]"}}
+  [1m[36mUser Load (0.9ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  ↳ app/domains/identity/services/authenticate_user.rb:7:in `call'
+Completed 200 OK in 296ms (Views: 0.1ms | ActiveRecord: 0.9ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/auth/me" for ::1 at 2026-11-29 14:43:01 +0000
+Processing by Api::V1::AuthController#me as */*
+  Parameters: {"auth"=>{}}
+  [1m[36mUser Load (1.6ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 3], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:9:in `current_user'
+Completed 200 OK in 5ms (Views: 0.2ms | ActiveRecord: 1.6ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/auth/me" for ::1 at 2026-11-29 14:43:01 +0000
+Processing by Api::V1::AuthController#me as */*
+  Parameters: {"auth"=>{}}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 3], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:9:in `current_user'
+Completed 200 OK in 2ms (Views: 0.2ms | ActiveRecord: 0.3ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/client/profile" for ::1 at 2026-11-29 14:43:01 +0000
+Processing by Api::V1::Client::ProfileController#show as */*
+  Parameters: {"profile"=>{}}
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 3], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:9:in `current_user'
+Completed 500 Internal Server Error in 2ms (ActiveRecord: 0.2ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+  
+NameError (uninitialized constant Api::V1::Client::ProfileController::CoachingRelationship):
+  
+app/controllers/api/v1/client/profile_controller.rb:9:in `show'
+Started GET "/api/v1/client/profile" for ::1 at 2026-11-29 14:43:01 +0000
+Processing by Api::V1::Client::ProfileController#show as */*
+  Parameters: {"profile"=>{}}
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 3], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:9:in `current_user'
+Completed 500 Internal Server Error in 3ms (ActiveRecord: 0.2ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+  
+NameError (uninitialized constant Api::V1::Client::ProfileController::CoachingRelationship):
+  
+app/controllers/api/v1/client/profile_controller.rb:9:in `show'
+  [1m[36mUser Load (0.6ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mUser Exists? (0.4ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.6ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "C"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 1], ["time_zone", "Europe/London"], ["created_at", "2026-11-29 14:47:34.272076"], ["updated_at", "2026-11-29 14:47:34.272076"]]
+  [1m[36mTRANSACTION (4.7ms)[0m  [1m[35mCOMMIT[0m
+  [1m[36mUser Load (0.5ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mUser Exists? (0.3ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mUser Create (0.5ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "T"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 0], ["time_zone", "Europe/London"], ["created_at", "2026-11-29 14:47:44.904290"], ["updated_at", "2026-11-29 14:47:44.904290"]]
+  [1m[36mTRANSACTION (0.7ms)[0m  [1m[35mCOMMIT[0m
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  [1m[36mCoachingRelationship Load (0.8ms)[0m  [1m[34mSELECT "coaching_relationships".* FROM "coaching_relationships" WHERE "coaching_relationships"."trainer_id" = $1 AND "coaching_relationships"."client_id" = $2 LIMIT $3[0m  [["trainer_id", 5], ["client_id", 4], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[36mCoachingRelationship Exists? (0.4ms)[0m  [1m[34mSELECT 1 AS one FROM "coaching_relationships" WHERE "coaching_relationships"."client_id" = $1 LIMIT $2[0m  [["client_id", 4], ["LIMIT", 1]]
+  [1m[36mCoachingRelationship Create (1.0ms)[0m  [1m[32mINSERT INTO "coaching_relationships" ("trainer_id", "client_id", "status", "goal", "starting_weight_kg", "notes", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING "id"[0m  [["trainer_id", 5], ["client_id", 4], ["status", 0], ["goal", "Test"], ["starting_weight_kg", nil], ["notes", nil], ["created_at", "2026-11-29 14:47:44.973279"], ["updated_at", "2026-11-29 14:47:44.973279"]]
+  [1m[36mTRANSACTION (0.9ms)[0m  [1m[35mCOMMIT[0m
+Started GET "/api/v1/client/profile" for 127.0.0.1 at 2026-11-29 14:47:50 +0000
+  [1m[36mActiveRecord::SchemaMigration Load (0.8ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+Processing by Api::V1::Client::ProfileController#show as */*
+  [1m[36mUser Load (0.9ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 4], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:9:in `current_user'
+  [1m[36mCoachingRelationship Load (0.4ms)[0m  [1m[34mSELECT "coaching_relationships".* FROM "coaching_relationships" WHERE "coaching_relationships"."client_id" = $1 LIMIT $2[0m  [["client_id", 4], ["LIMIT", 1]]
+  ↳ app/controllers/api/v1/client/profile_controller.rb:9:in `show'
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1[0m  [["id", 5]]
+  ↳ app/controllers/api/v1/client/profile_controller.rb:9:in `show'
+Completed 200 OK in 73ms (Views: 0.3ms | ActiveRecord: 15.0ms (3 queries, 0 cached) | GC: 0.0ms)
+
+
+  [1m[36mCoachingRelationship Delete All (5.7ms)[0m  [1m[31mDELETE FROM "coaching_relationships" WHERE "coaching_relationships"."goal" = $1[0m  [["goal", "Test"]]
+  [1m[36mUser Delete All (1.7ms)[0m  [1m[31mDELETE FROM "users" WHERE "users"."email" IN ($1, $2)[0m  [["email", "[FILTERED]"], ["email", "[FILTERED]"]]
+Started POST "/api/v1/auth/login" for ::1 at 2026-11-29 14:50:07 +0000
+  [1m[36mActiveRecord::SchemaMigration Load (0.6ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+Processing by Api::V1::AuthController#login as */*
+  Parameters: {"email"=>"[FILTERED]", "password"=>"[FILTERED]", "auth"=>{"email"=>"[FILTERED]", "password"=>"[FILTERED]"}}
+  [1m[36mUser Load (0.5ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  ↳ app/domains/identity/services/authenticate_user.rb:7:in `call'
+Completed 200 OK in 314ms (Views: 0.2ms | ActiveRecord: 10.9ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/auth/me" for ::1 at 2026-11-29 14:50:08 +0000
+Processing by Api::V1::AuthController#me as */*
+  Parameters: {"auth"=>{}}
+  [1m[36mUser Load (3.7ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 3], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:9:in `current_user'
+Completed 200 OK in 9ms (Views: 0.2ms | ActiveRecord: 3.7ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/auth/me" for ::1 at 2026-11-29 14:50:08 +0000
+Processing by Api::V1::AuthController#me as */*
+  Parameters: {"auth"=>{}}
+  [1m[36mUser Load (0.6ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 3], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:9:in `current_user'
+Completed 200 OK in 4ms (Views: 0.2ms | ActiveRecord: 0.5ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/client/profile" for ::1 at 2026-11-29 14:50:08 +0000
+Processing by Api::V1::Client::ProfileController#show as */*
+  Parameters: {"profile"=>{}}
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 3], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:9:in `current_user'
+  [1m[36mCoachingRelationship Load (0.4ms)[0m  [1m[34mSELECT "coaching_relationships".* FROM "coaching_relationships" WHERE "coaching_relationships"."client_id" = $1 LIMIT $2[0m  [["client_id", 3], ["LIMIT", 1]]
+  ↳ app/controllers/api/v1/client/profile_controller.rb:9:in `show'
+Completed 200 OK in 13ms (Views: 0.2ms | ActiveRecord: 2.0ms (2 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/client/profile" for ::1 at 2026-11-29 14:50:08 +0000
+Processing by Api::V1::Client::ProfileController#show as */*
+  Parameters: {"profile"=>{}}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 3], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:9:in `current_user'
+  [1m[36mCoachingRelationship Load (0.2ms)[0m  [1m[34mSELECT "coaching_relationships".* FROM "coaching_relationships" WHERE "coaching_relationships"."client_id" = $1 LIMIT $2[0m  [["client_id", 3], ["LIMIT", 1]]
+  ↳ app/controllers/api/v1/client/profile_controller.rb:9:in `show'
+Completed 200 OK in 4ms (Views: 0.1ms | ActiveRecord: 0.5ms (2 queries, 0 cached) | GC: 0.0ms)
+
+
+Started POST "/api/v1/auth/login" for ::1 at 2026-11-29 14:50:17 +0000
+Processing by Api::V1::AuthController#login as */*
+  Parameters: {"email"=>"[FILTERED]", "password"=>"[FILTERED]", "auth"=>{"email"=>"[FILTERED]", "password"=>"[FILTERED]"}}
+  [1m[36mUser Load (1.1ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  ↳ app/domains/identity/services/authenticate_user.rb:7:in `call'
+Completed 200 OK in 284ms (Views: 0.1ms | ActiveRecord: 1.0ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/auth/me" for ::1 at 2026-11-29 14:50:18 +0000
+Processing by Api::V1::AuthController#me as */*
+  Parameters: {"auth"=>{}}
+  [1m[36mUser Load (1.0ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:9:in `current_user'
+Completed 200 OK in 9ms (Views: 0.2ms | ActiveRecord: 1.0ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/auth/me" for ::1 at 2026-11-29 14:50:18 +0000
+Processing by Api::V1::AuthController#me as */*
+  Parameters: {"auth"=>{}}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:9:in `current_user'
+Completed 200 OK in 3ms (Views: 0.2ms | ActiveRecord: 0.3ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/trainer/clients" for ::1 at 2026-11-29 14:50:18 +0000
+Processing by Api::V1::Trainer::ClientsController#index as */*
+  Parameters: {"client"=>{}}
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:9:in `current_user'
+  [1m[36mCoachingRelationship Load (0.3ms)[0m  [1m[34mSELECT "coaching_relationships".* FROM "coaching_relationships" WHERE "coaching_relationships"."trainer_id" = $1 ORDER BY "coaching_relationships"."created_at" ASC[0m  [["trainer_id", 2]]
+  ↳ app/controllers/api/v1/trainer/clients_controller.rb:10:in `map'
+Completed 200 OK in 4ms (Views: 0.1ms | ActiveRecord: 0.5ms (2 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/trainer/clients" for ::1 at 2026-11-29 14:50:18 +0000
+Processing by Api::V1::Trainer::ClientsController#index as */*
+  Parameters: {"client"=>{}}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:9:in `current_user'
+  [1m[36mCoachingRelationship Load (0.4ms)[0m  [1m[34mSELECT "coaching_relationships".* FROM "coaching_relationships" WHERE "coaching_relationships"."trainer_id" = $1 ORDER BY "coaching_relationships"."created_at" ASC[0m  [["trainer_id", 2]]
+  ↳ app/controllers/api/v1/trainer/clients_controller.rb:10:in `map'
+Completed 200 OK in 3ms (Views: 0.1ms | ActiveRecord: 0.6ms (2 queries, 0 cached) | GC: 0.0ms)
+
+
+Started POST "/api/v1/trainer/clients" for ::1 at 2026-11-29 14:51:48 +0000
+Processing by Api::V1::Trainer::ClientsController#create as */*
+  Parameters: {"full_name"=>"jony", "email"=>"[FILTERED]", "goal"=>"weght loss", "starting_weight_kg"=>"56", "notes"=>"hhhh", "client"=>{"full_name"=>"jony", "email"=>"[FILTERED]", "goal"=>"weght loss", "starting_weight_kg"=>"56", "notes"=>"hhhh"}}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:9:in `current_user'
+[31mUnpermitted parameter: :client. Context: { controller: Api::V1::Trainer::ClientsController, action: create, request: #<ActionDispatch::Request:0x00007f1000c5c760>, params: {"full_name"=>"jony", "email"=>"[FILTERED]", "goal"=>"weght loss", "starting_weight_kg"=>"56", "notes"=>"hhhh", "controller"=>"api/v1/trainer/clients", "action"=>"create", "client"=>{"full_name"=>"jony", "email"=>"[FILTERED]", "goal"=>"weght loss", "starting_weight_kg"=>"56", "notes"=>"hhhh"}} }[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN[0m
+  ↳ app/domains/coaching/services/coaching/onboard_client.rb:22:in `block in call'
+  [1m[36mUser Exists? (2.0ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  ↳ app/domains/coaching/services/coaching/onboard_client.rb:22:in `block in call'
+  [1m[36mUser Create (0.5ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "jony"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 1], ["time_zone", "Europe/London"], ["created_at", "2026-11-29 14:51:49.335062"], ["updated_at", "2026-11-29 14:51:49.335062"]]
+  ↳ app/domains/coaching/services/coaching/onboard_client.rb:22:in `block in call'
+  [1m[36mCoachingRelationship Exists? (0.4ms)[0m  [1m[34mSELECT 1 AS one FROM "coaching_relationships" WHERE "coaching_relationships"."client_id" IS NULL LIMIT $1[0m  [["LIMIT", 1]]
+  ↳ app/domains/coaching/services/coaching/onboard_client.rb:23:in `block in call'
+  [1m[36mCoachingRelationship Create (0.9ms)[0m  [1m[32mINSERT INTO "coaching_relationships" ("trainer_id", "client_id", "status", "goal", "starting_weight_kg", "notes", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING "id"[0m  [["trainer_id", 2], ["client_id", 6], ["status", 0], ["goal", "weght loss"], ["starting_weight_kg", "56.0"], ["notes", "hhhh"], ["created_at", "2026-11-29 14:51:49.341057"], ["updated_at", "2026-11-29 14:51:49.341057"]]
+  ↳ app/domains/coaching/services/coaching/onboard_client.rb:23:in `block in call'
+  [1m[36mTRANSACTION (4.8ms)[0m  [1m[35mCOMMIT[0m
+  ↳ app/domains/coaching/services/coaching/onboard_client.rb:21:in `call'
+Completed 201 Created in 343ms (Views: 0.2ms | ActiveRecord: 10.4ms (5 queries, 0 cached) | GC: 2.9ms)
+
+
+Started PATCH "/api/v1/trainer/clients/6" for ::1 at 2026-11-29 14:52:05 +0000
+Processing by Api::V1::Trainer::ClientsController#update as */*
+  Parameters: {"status"=>"paused", "id"=>"6", "client"=>{"status"=>"paused"}}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:9:in `current_user'
+  [1m[36mCoachingRelationship Load (0.4ms)[0m  [1m[34mSELECT "coaching_relationships".* FROM "coaching_relationships" WHERE "coaching_relationships"."trainer_id" = $1 AND "coaching_relationships"."client_id" = $2 LIMIT $3[0m  [["trainer_id", 2], ["client_id", 6], ["LIMIT", 1]]
+  ↳ app/controllers/api/v1/trainer/clients_controller.rb:23:in `update'
+[31mUnpermitted parameters: :id, :client. Context: { controller: Api::V1::Trainer::ClientsController, action: update, request: #<ActionDispatch::Request:0x00007f1000ae7768>, params: {"status"=>"paused", "controller"=>"api/v1/trainer/clients", "action"=>"update", "id"=>"6", "client"=>{"status"=>"paused"}} }[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN[0m
+  ↳ app/controllers/api/v1/trainer/clients_controller.rb:26:in `update'
+  [1m[36mCACHE User Load (0.0ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/domains/coaching/models/coaching_relationship.rb:14:in `roles_must_match'
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 6], ["LIMIT", 1]]
+  ↳ app/domains/coaching/models/coaching_relationship.rb:15:in `roles_must_match'
+  [1m[36mCoachingRelationship Update (0.4ms)[0m  [1m[33mUPDATE "coaching_relationships" SET "status" = $1, "updated_at" = $2 WHERE "coaching_relationships"."id" = $3[0m  [["status", 1], ["updated_at", "2026-11-29 14:52:05.645372"], ["id", 2]]
+  ↳ app/controllers/api/v1/trainer/clients_controller.rb:26:in `update'
+  [1m[36mTRANSACTION (4.5ms)[0m  [1m[35mCOMMIT[0m
+  ↳ app/controllers/api/v1/trainer/clients_controller.rb:26:in `update'
+Completed 200 OK in 24ms (Views: 0.1ms | ActiveRecord: 10.1ms (5 queries, 1 cached) | GC: 0.9ms)
+
+
+Started PATCH "/api/v1/trainer/clients/6" for ::1 at 2026-11-29 14:52:09 +0000
+Processing by Api::V1::Trainer::ClientsController#update as */*
+  Parameters: {"status"=>"active", "id"=>"6", "client"=>{"status"=>"active"}}
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:9:in `current_user'
+  [1m[36mCoachingRelationship Load (0.6ms)[0m  [1m[34mSELECT "coaching_relationships".* FROM "coaching_relationships" WHERE "coaching_relationships"."trainer_id" = $1 AND "coaching_relationships"."client_id" = $2 LIMIT $3[0m  [["trainer_id", 2], ["client_id", 6], ["LIMIT", 1]]
+  ↳ app/controllers/api/v1/trainer/clients_controller.rb:23:in `update'
+[31mUnpermitted parameters: :id, :client. Context: { controller: Api::V1::Trainer::ClientsController, action: update, request: #<ActionDispatch::Request:0x00007f100111add8>, params: {"status"=>"active", "controller"=>"api/v1/trainer/clients", "action"=>"update", "id"=>"6", "client"=>{"status"=>"active"}} }[0m
+  [1m[36mCACHE User Load (0.1ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/domains/coaching/models/coaching_relationship.rb:14:in `roles_must_match'
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN[0m
+  ↳ app/domains/coaching/models/coaching_relationship.rb:15:in `roles_must_match'
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 6], ["LIMIT", 1]]
+  ↳ app/domains/coaching/models/coaching_relationship.rb:15:in `roles_must_match'
+  [1m[36mCoachingRelationship Update (0.6ms)[0m  [1m[33mUPDATE "coaching_relationships" SET "status" = $1, "updated_at" = $2 WHERE "coaching_relationships"."id" = $3[0m  [["status", 0], ["updated_at", "2026-11-29 14:52:09.596055"], ["id", 2]]
+  ↳ app/controllers/api/v1/trainer/clients_controller.rb:26:in `update'
+  [1m[36mTRANSACTION (5.1ms)[0m  [1m[35mCOMMIT[0m
+  ↳ app/controllers/api/v1/trainer/clients_controller.rb:26:in `update'
+Completed 200 OK in 29ms (Views: 0.2ms | ActiveRecord: 7.2ms (5 queries, 1 cached) | GC: 0.0ms)
+
+
+Started POST "/api/v1/auth/login" for ::1 at 2026-11-29 14:53:45 +0000
+Processing by Api::V1::AuthController#login as */*
+  Parameters: {"email"=>"[FILTERED]", "password"=>"[FILTERED]", "auth"=>{"email"=>"[FILTERED]", "password"=>"[FILTERED]"}}
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  ↳ app/domains/identity/services/authenticate_user.rb:7:in `call'
+Completed 200 OK in 291ms (Views: 0.1ms | ActiveRecord: 0.3ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/auth/me" for ::1 at 2026-11-29 14:53:46 +0000
+Processing by Api::V1::AuthController#me as */*
+  Parameters: {"auth"=>{}}
+  [1m[36mUser Load (0.6ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:9:in `current_user'
+Completed 200 OK in 5ms (Views: 0.2ms | ActiveRecord: 0.6ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/auth/me" for ::1 at 2026-11-29 14:53:46 +0000
+Processing by Api::V1::AuthController#me as */*
+  Parameters: {"auth"=>{}}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:9:in `current_user'
+Completed 200 OK in 10ms (Views: 0.3ms | ActiveRecord: 0.2ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/trainer/clients" for ::1 at 2026-11-29 14:53:46 +0000
+Processing by Api::V1::Trainer::ClientsController#index as */*
+  Parameters: {"client"=>{}}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:9:in `current_user'
+  [1m[36mCoachingRelationship Load (0.4ms)[0m  [1m[34mSELECT "coaching_relationships".* FROM "coaching_relationships" WHERE "coaching_relationships"."trainer_id" = $1 ORDER BY "coaching_relationships"."created_at" ASC[0m  [["trainer_id", 2]]
+  ↳ app/controllers/api/v1/trainer/clients_controller.rb:10:in `map'
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1[0m  [["id", 6]]
+  ↳ app/controllers/api/v1/trainer/clients_controller.rb:10:in `map'
+Completed 200 OK in 30ms (Views: 0.2ms | ActiveRecord: 1.0ms (3 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/trainer/clients" for ::1 at 2026-11-29 14:53:46 +0000
+Processing by Api::V1::Trainer::ClientsController#index as */*
+  Parameters: {"client"=>{}}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:9:in `current_user'
+  [1m[36mCoachingRelationship Load (0.4ms)[0m  [1m[34mSELECT "coaching_relationships".* FROM "coaching_relationships" WHERE "coaching_relationships"."trainer_id" = $1 ORDER BY "coaching_relationships"."created_at" ASC[0m  [["trainer_id", 2]]
+  ↳ app/controllers/api/v1/trainer/clients_controller.rb:10:in `map'
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1[0m  [["id", 6]]
+  ↳ app/controllers/api/v1/trainer/clients_controller.rb:10:in `map'
+Completed 200 OK in 15ms (Views: 0.2ms | ActiveRecord: 1.0ms (3 queries, 0 cached) | GC: 0.0ms)
+
+
+Started PATCH "/api/v1/trainer/clients/6" for ::1 at 2026-11-29 14:53:53 +0000
+Processing by Api::V1::Trainer::ClientsController#update as */*
+  Parameters: {"status"=>"paused", "id"=>"6", "client"=>{"status"=>"paused"}}
+  [1m[36mUser Load (0.5ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:9:in `current_user'
+  [1m[36mCoachingRelationship Load (0.8ms)[0m  [1m[34mSELECT "coaching_relationships".* FROM "coaching_relationships" WHERE "coaching_relationships"."trainer_id" = $1 AND "coaching_relationships"."client_id" = $2 LIMIT $3[0m  [["trainer_id", 2], ["client_id", 6], ["LIMIT", 1]]
+  ↳ app/controllers/api/v1/trainer/clients_controller.rb:23:in `update'
+[31mUnpermitted parameters: :id, :client. Context: { controller: Api::V1::Trainer::ClientsController, action: update, request: #<ActionDispatch::Request:0x00007f10023e2bc8>, params: {"status"=>"paused", "controller"=>"api/v1/trainer/clients", "action"=>"update", "id"=>"6", "client"=>{"status"=>"paused"}} }[0m
+  [1m[36mCACHE User Load (0.0ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/domains/coaching/models/coaching_relationship.rb:14:in `roles_must_match'
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN[0m
+  ↳ app/domains/coaching/models/coaching_relationship.rb:15:in `roles_must_match'
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 6], ["LIMIT", 1]]
+  ↳ app/domains/coaching/models/coaching_relationship.rb:15:in `roles_must_match'
+  [1m[36mCoachingRelationship Update (0.4ms)[0m  [1m[33mUPDATE "coaching_relationships" SET "status" = $1, "updated_at" = $2 WHERE "coaching_relationships"."id" = $3[0m  [["status", 1], ["updated_at", "2026-11-29 14:53:53.223898"], ["id", 2]]
+  ↳ app/controllers/api/v1/trainer/clients_controller.rb:26:in `update'
+  [1m[36mTRANSACTION (4.9ms)[0m  [1m[35mCOMMIT[0m
+  ↳ app/controllers/api/v1/trainer/clients_controller.rb:26:in `update'
+Completed 200 OK in 44ms (Views: 0.1ms | ActiveRecord: 7.0ms (5 queries, 1 cached) | GC: 18.2ms)
+
+
+Started PATCH "/api/v1/trainer/clients/6" for ::1 at 2026-11-29 14:53:58 +0000
+Processing by Api::V1::Trainer::ClientsController#update as */*
+  Parameters: {"status"=>"active", "id"=>"6", "client"=>{"status"=>"active"}}
+  [1m[36mUser Load (0.5ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:9:in `current_user'
+  [1m[36mCoachingRelationship Load (1.0ms)[0m  [1m[34mSELECT "coaching_relationships".* FROM "coaching_relationships" WHERE "coaching_relationships"."trainer_id" = $1 AND "coaching_relationships"."client_id" = $2 LIMIT $3[0m  [["trainer_id", 2], ["client_id", 6], ["LIMIT", 1]]
+  ↳ app/controllers/api/v1/trainer/clients_controller.rb:23:in `update'
+[31mUnpermitted parameters: :id, :client. Context: { controller: Api::V1::Trainer::ClientsController, action: update, request: #<ActionDispatch::Request:0x00007f1000c5bfe0>, params: {"status"=>"active", "controller"=>"api/v1/trainer/clients", "action"=>"update", "id"=>"6", "client"=>{"status"=>"active"}} }[0m
+  [1m[36mCACHE User Load (0.1ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/domains/coaching/models/coaching_relationship.rb:14:in `roles_must_match'
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN[0m
+  ↳ app/domains/coaching/models/coaching_relationship.rb:15:in `roles_must_match'
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 6], ["LIMIT", 1]]
+  ↳ app/domains/coaching/models/coaching_relationship.rb:15:in `roles_must_match'
+  [1m[36mCoachingRelationship Update (0.6ms)[0m  [1m[33mUPDATE "coaching_relationships" SET "status" = $1, "updated_at" = $2 WHERE "coaching_relationships"."id" = $3[0m  [["status", 0], ["updated_at", "2026-11-29 14:53:58.948745"], ["id", 2]]
+  ↳ app/controllers/api/v1/trainer/clients_controller.rb:26:in `update'
+  [1m[36mTRANSACTION (4.9ms)[0m  [1m[35mCOMMIT[0m
+  ↳ app/controllers/api/v1/trainer/clients_controller.rb:26:in `update'
+Completed 200 OK in 33ms (Views: 0.1ms | ActiveRecord: 7.6ms (5 queries, 1 cached) | GC: 1.9ms)
+
+
