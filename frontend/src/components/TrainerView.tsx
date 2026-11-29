@@ -1,9 +1,41 @@
 import { useEffect, useState } from 'react'
 import { listClients, updateClient, type RosterEntry } from '../lib/api'
 import AddClientModal from './AddClientModal'
+import MealPlanTemplatesSection from './MealPlanTemplatesSection'
+import WorkoutTemplatesSection from './WorkoutTemplatesSection'
 import StatusBadge from './StatusBadge'
 
+type Tab = 'clients' | 'workouts' | 'meals'
+const tabs: { id: Tab; label: string }[] = [
+  { id: 'clients', label: 'Clients' },
+  { id: 'workouts', label: 'Workout templates' },
+  { id: 'meals', label: 'Meal plan templates' },
+]
+
 export default function TrainerView() {
+  const [tab, setTab] = useState<Tab>('clients')
+  return (
+    <div className="space-y-6">
+      <nav className="flex gap-1 border-b" aria-label="Trainer sections">
+        {tabs.map((t) => (
+          <button
+            key={t.id}
+            onClick={() => setTab(t.id)}
+            aria-current={tab === t.id ? 'page' : undefined}
+            className={`-mb-px border-b-2 px-4 py-2 text-sm ${tab === t.id ? 'border-indigo-600 font-medium text-indigo-600' : 'border-transparent text-gray-600 hover:text-gray-900'}`}
+          >
+            {t.label}
+          </button>
+        ))}
+      </nav>
+      {tab === 'clients' && <ClientsSection />}
+      {tab === 'workouts' && <WorkoutTemplatesSection />}
+      {tab === 'meals' && <MealPlanTemplatesSection />}
+    </div>
+  )
+}
+
+function ClientsSection() {
   const [roster, setRoster] = useState<RosterEntry[] | null>(null)
   const [error, setError] = useState('')
   const [showModal, setShowModal] = useState(false)

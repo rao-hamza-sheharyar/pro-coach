@@ -16,3 +16,18 @@ FactoryBot.define do
     starting_weight_kg { 80.5 }
   end
 end
+
+FactoryBot.define do
+  factory :workout_template do
+    association :trainer, factory: :user, role: :trainer
+    name { "Push Day" }
+    notes { "Warm up first" }
+  end
+
+  factory :meal_plan_template do
+    association :trainer, factory: :user, role: :trainer
+    name { "Cutting 2000" }
+    daily_calories { 2000 }
+    protein_g { 150 }
+  end
+end

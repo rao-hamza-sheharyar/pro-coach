@@ -9,6 +9,8 @@ Rails.application.routes.draw do
 
       namespace :trainer do
         resources :clients, only: %i[index create update]
+        resources :workout_templates, only: %i[index show create update destroy]
+        resources :meal_plan_templates, only: %i[index show create update destroy]
       end
 
       namespace :client do

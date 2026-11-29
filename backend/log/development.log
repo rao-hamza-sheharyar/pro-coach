@@ -605,3 +605,661 @@ Processing by Api::V1::Trainer::ClientsController#update as */*
 Completed 200 OK in 33ms (Views: 0.1ms | ActiveRecord: 7.6ms (5 queries, 1 cached) | GC: 1.9ms)
 
 
+  [1m[35m (0.2ms)[0m  [1m[34mSELECT pg_try_advisory_lock(392502958156658790)[0m
+  [1m[36mActiveRecord::SchemaMigration Load (1.2ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.7ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = $1 ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1[0m  [[nil, "environment"]]
+Migrating to CreateWorkoutTemplates (20261129160001)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[35m (9.9ms)[0m  [1m[35mCREATE TABLE "workout_templates" ("id" bigserial primary key, "trainer_id" bigint NOT NULL, "name" character varying NOT NULL, "notes" text, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL, CONSTRAINT "fk_rails_952b91df47"
+FOREIGN KEY ("trainer_id")
+  REFERENCES "users" ("id")
+)[0m
+  [1m[35m (1.6ms)[0m  [1m[35mCREATE INDEX "index_workout_templates_on_trainer_id" ON "workout_templates" ("trainer_id")[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.3ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20261129160001') RETURNING "version"[0m
+  [1m[36mTRANSACTION (0.9ms)[0m  [1m[35mCOMMIT[0m
+Migrating to CreateWorkoutExercises (20261129160002)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  [1m[35m (7.9ms)[0m  [1m[35mCREATE TABLE "workout_exercises" ("id" bigserial primary key, "workout_template_id" bigint NOT NULL, "name" character varying NOT NULL, "sets" integer NOT NULL, "reps" character varying NOT NULL, "rest_seconds" integer, "target_notes" character varying, "position" integer NOT NULL, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL, CONSTRAINT "fk_rails_e17273ea8b"
+FOREIGN KEY ("workout_template_id")
+  REFERENCES "workout_templates" ("id")
+)[0m
+  [1m[35m (1.6ms)[0m  [1m[35mCREATE INDEX "index_workout_exercises_on_workout_template_id" ON "workout_exercises" ("workout_template_id")[0m
+  [1m[35m (1.6ms)[0m  [1m[35mCREATE INDEX "index_workout_exercises_on_workout_template_id_and_position" ON "workout_exercises" ("workout_template_id", "position")[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.2ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20261129160002') RETURNING "version"[0m
+  [1m[36mTRANSACTION (0.8ms)[0m  [1m[35mCOMMIT[0m
+Migrating to CreateMealPlanTemplates (20261129160003)
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN[0m
+  [1m[35m (8.6ms)[0m  [1m[35mCREATE TABLE "meal_plan_templates" ("id" bigserial primary key, "trainer_id" bigint NOT NULL, "name" character varying NOT NULL, "daily_calories" integer, "protein_g" integer, "carbs_g" integer, "fats_g" integer, "notes" text, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL, CONSTRAINT "fk_rails_b018e438ce"
+FOREIGN KEY ("trainer_id")
+  REFERENCES "users" ("id")
+)[0m
+  [1m[35m (1.5ms)[0m  [1m[35mCREATE INDEX "index_meal_plan_templates_on_trainer_id" ON "meal_plan_templates" ("trainer_id")[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.3ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20261129160003') RETURNING "version"[0m
+  [1m[36mTRANSACTION (0.7ms)[0m  [1m[35mCOMMIT[0m
+Migrating to CreateMealSlots (20261129160004)
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN[0m
+  [1m[35m (7.6ms)[0m  [1m[35mCREATE TABLE "meal_slots" ("id" bigserial primary key, "meal_plan_template_id" bigint NOT NULL, "title" character varying NOT NULL, "scheduled_time" character varying, "items_summary" text NOT NULL, "position" integer NOT NULL, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL, CONSTRAINT "fk_rails_458cb7ac8b"
+FOREIGN KEY ("meal_plan_template_id")
+  REFERENCES "meal_plan_templates" ("id")
+)[0m
+  [1m[35m (1.5ms)[0m  [1m[35mCREATE INDEX "index_meal_slots_on_meal_plan_template_id" ON "meal_slots" ("meal_plan_template_id")[0m
+  [1m[35m (1.6ms)[0m  [1m[35mCREATE INDEX "index_meal_slots_on_meal_plan_template_id_and_position" ON "meal_slots" ("meal_plan_template_id", "position")[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.6ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20261129160004') RETURNING "version"[0m
+  [1m[36mTRANSACTION (0.9ms)[0m  [1m[35mCOMMIT[0m
+  [1m[35m (0.3ms)[0m  [1m[34mSELECT pg_advisory_unlock(392502958156658790)[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.2ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+Started GET "/api/v1/auth/me" for ::1 at 2026-11-29 15:03:27 +0000
+  [1m[36mActiveRecord::SchemaMigration Load (1.0ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+Processing by Api::V1::AuthController#me as */*
+  Parameters: {"auth"=>{}}
+  [1m[36mUser Load (0.6ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:9:in `current_user'
+Completed 200 OK in 35ms (Views: 0.2ms | ActiveRecord: 10.6ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/auth/me" for ::1 at 2026-11-29 15:04:34 +0000
+Processing by Api::V1::AuthController#me as */*
+  Parameters: {"auth"=>{}}
+  [1m[36mUser Load (1.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:9:in `current_user'
+Completed 200 OK in 5ms (Views: 0.2ms | ActiveRecord: 1.3ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/auth/me" for ::1 at 2026-11-29 15:04:34 +0000
+Processing by Api::V1::AuthController#me as */*
+  Parameters: {"auth"=>{}}
+  [1m[36mUser Load (0.6ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:9:in `current_user'
+Completed 200 OK in 4ms (Views: 0.2ms | ActiveRecord: 0.6ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/trainer/clients" for ::1 at 2026-11-29 15:04:34 +0000
+Processing by Api::V1::Trainer::ClientsController#index as */*
+  Parameters: {"client"=>{}}
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:9:in `current_user'
+  [1m[36mCoachingRelationship Load (0.7ms)[0m  [1m[34mSELECT "coaching_relationships".* FROM "coaching_relationships" WHERE "coaching_relationships"."trainer_id" = $1 ORDER BY "coaching_relationships"."created_at" ASC[0m  [["trainer_id", 2]]
+  ↳ app/controllers/api/v1/trainer/clients_controller.rb:10:in `map'
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1[0m  [["id", 6]]
+  ↳ app/controllers/api/v1/trainer/clients_controller.rb:10:in `map'
+Completed 200 OK in 26ms (Views: 0.2ms | ActiveRecord: 1.4ms (3 queries, 0 cached) | GC: 1.6ms)
+
+
+Started GET "/api/v1/trainer/clients" for ::1 at 2026-11-29 15:04:34 +0000
+Processing by Api::V1::Trainer::ClientsController#index as */*
+  Parameters: {"client"=>{}}
+  [1m[36mUser Load (0.5ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:9:in `current_user'
+  [1m[36mCoachingRelationship Load (0.4ms)[0m  [1m[34mSELECT "coaching_relationships".* FROM "coaching_relationships" WHERE "coaching_relationships"."trainer_id" = $1 ORDER BY "coaching_relationships"."created_at" ASC[0m  [["trainer_id", 2]]
+  ↳ app/controllers/api/v1/trainer/clients_controller.rb:10:in `map'
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1[0m  [["id", 6]]
+  ↳ app/controllers/api/v1/trainer/clients_controller.rb:10:in `map'
+Completed 200 OK in 9ms (Views: 0.1ms | ActiveRecord: 1.1ms (3 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/trainer/workout_templates" for ::1 at 2026-11-29 15:04:38 +0000
+Processing by Api::V1::Trainer::WorkoutTemplatesController#index as */*
+  Parameters: {"workout_template"=>{}}
+  [1m[36mUser Load (0.5ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:9:in `current_user'
+Completed 500 Internal Server Error in 3ms (ActiveRecord: 0.5ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+  
+NameError (uninitialized constant Api::V1::Trainer::WorkoutTemplatesController::WorkoutTemplate):
+  
+app/controllers/api/v1/trainer/workout_templates_controller.rb:31:in `scope'
+app/controllers/api/v1/trainer/workout_templates_controller.rb:8:in `index'
+Started GET "/api/v1/trainer/workout_templates" for ::1 at 2026-11-29 15:04:38 +0000
+Processing by Api::V1::Trainer::WorkoutTemplatesController#index as */*
+  Parameters: {"workout_template"=>{}}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:9:in `current_user'
+Completed 500 Internal Server Error in 3ms (ActiveRecord: 0.3ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+  
+NameError (uninitialized constant Api::V1::Trainer::WorkoutTemplatesController::WorkoutTemplate):
+  
+app/controllers/api/v1/trainer/workout_templates_controller.rb:31:in `scope'
+app/controllers/api/v1/trainer/workout_templates_controller.rb:8:in `index'
+Started GET "/api/v1/trainer/meal_plan_templates" for ::1 at 2026-11-29 15:04:41 +0000
+Processing by Api::V1::Trainer::MealPlanTemplatesController#index as */*
+  Parameters: {"meal_plan_template"=>{}}
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:9:in `current_user'
+Completed 500 Internal Server Error in 2ms (ActiveRecord: 0.2ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+  
+NameError (uninitialized constant Api::V1::Trainer::MealPlanTemplatesController::MealPlanTemplate):
+  
+app/controllers/api/v1/trainer/meal_plan_templates_controller.rb:31:in `scope'
+app/controllers/api/v1/trainer/meal_plan_templates_controller.rb:8:in `index'
+Started GET "/api/v1/trainer/meal_plan_templates" for ::1 at 2026-11-29 15:04:41 +0000
+Processing by Api::V1::Trainer::MealPlanTemplatesController#index as */*
+  Parameters: {"meal_plan_template"=>{}}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:9:in `current_user'
+Completed 500 Internal Server Error in 2ms (ActiveRecord: 0.3ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+  
+NameError (uninitialized constant Api::V1::Trainer::MealPlanTemplatesController::MealPlanTemplate):
+  
+app/controllers/api/v1/trainer/meal_plan_templates_controller.rb:31:in `scope'
+app/controllers/api/v1/trainer/meal_plan_templates_controller.rb:8:in `index'
+Started GET "/api/v1/trainer/workout_templates" for ::1 at 2026-11-29 15:04:55 +0000
+Processing by Api::V1::Trainer::WorkoutTemplatesController#index as */*
+  Parameters: {"workout_template"=>{}}
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:9:in `current_user'
+Completed 500 Internal Server Error in 5ms (ActiveRecord: 0.2ms (1 query, 0 cached) | GC: 1.8ms)
+
+
+  
+NameError (uninitialized constant Api::V1::Trainer::WorkoutTemplatesController::WorkoutTemplate):
+  
+app/controllers/api/v1/trainer/workout_templates_controller.rb:31:in `scope'
+app/controllers/api/v1/trainer/workout_templates_controller.rb:8:in `index'
+Started GET "/api/v1/trainer/workout_templates" for ::1 at 2026-11-29 15:04:55 +0000
+Processing by Api::V1::Trainer::WorkoutTemplatesController#index as */*
+  Parameters: {"workout_template"=>{}}
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:9:in `current_user'
+Completed 500 Internal Server Error in 2ms (ActiveRecord: 0.2ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+  
+NameError (uninitialized constant Api::V1::Trainer::WorkoutTemplatesController::WorkoutTemplate):
+  
+app/controllers/api/v1/trainer/workout_templates_controller.rb:31:in `scope'
+app/controllers/api/v1/trainer/workout_templates_controller.rb:8:in `index'
+Started GET "/api/v1/auth/me" for ::1 at 2026-11-29 15:05:09 +0000
+  [1m[36mActiveRecord::SchemaMigration Load (0.9ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+Processing by Api::V1::AuthController#me as */*
+  Parameters: {"auth"=>{}}
+  [1m[36mUser Load (0.5ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:9:in `current_user'
+Completed 200 OK in 47ms (Views: 0.3ms | ActiveRecord: 12.9ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/auth/me" for ::1 at 2026-11-29 15:05:09 +0000
+Processing by Api::V1::AuthController#me as */*
+  Parameters: {"auth"=>{}}
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:9:in `current_user'
+Completed 200 OK in 3ms (Views: 0.2ms | ActiveRecord: 0.4ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/trainer/clients" for ::1 at 2026-11-29 15:05:09 +0000
+Processing by Api::V1::Trainer::ClientsController#index as */*
+  Parameters: {"client"=>{}}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:9:in `current_user'
+  [1m[36mCoachingRelationship Load (0.6ms)[0m  [1m[34mSELECT "coaching_relationships".* FROM "coaching_relationships" WHERE "coaching_relationships"."trainer_id" = $1 ORDER BY "coaching_relationships"."created_at" ASC[0m  [["trainer_id", 2]]
+  ↳ app/controllers/api/v1/trainer/clients_controller.rb:10:in `map'
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1[0m  [["id", 6]]
+  ↳ app/controllers/api/v1/trainer/clients_controller.rb:10:in `map'
+Completed 200 OK in 24ms (Views: 0.1ms | ActiveRecord: 3.9ms (3 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/trainer/clients" for ::1 at 2026-11-29 15:05:09 +0000
+Processing by Api::V1::Trainer::ClientsController#index as */*
+  Parameters: {"client"=>{}}
+  [1m[36mUser Load (0.5ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:9:in `current_user'
+  [1m[36mCoachingRelationship Load (0.4ms)[0m  [1m[34mSELECT "coaching_relationships".* FROM "coaching_relationships" WHERE "coaching_relationships"."trainer_id" = $1 ORDER BY "coaching_relationships"."created_at" ASC[0m  [["trainer_id", 2]]
+  ↳ app/controllers/api/v1/trainer/clients_controller.rb:10:in `map'
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1[0m  [["id", 6]]
+  ↳ app/controllers/api/v1/trainer/clients_controller.rb:10:in `map'
+Completed 200 OK in 8ms (Views: 0.2ms | ActiveRecord: 1.1ms (3 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/trainer/workout_templates" for ::1 at 2026-11-29 15:05:12 +0000
+Processing by Api::V1::Trainer::WorkoutTemplatesController#index as */*
+  Parameters: {"workout_template"=>{}}
+  [1m[36mUser Load (0.8ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:9:in `current_user'
+  [1m[36mWorkoutTemplate Load (1.4ms)[0m  [1m[34mSELECT "workout_templates".* FROM "workout_templates" WHERE "workout_templates"."trainer_id" = $1 ORDER BY "workout_templates"."created_at" ASC[0m  [["trainer_id", 2]]
+  ↳ app/controllers/api/v1/trainer/workout_templates_controller.rb:9:in `map'
+Completed 200 OK in 16ms (Views: 0.3ms | ActiveRecord: 6.7ms (2 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/trainer/workout_templates" for ::1 at 2026-11-29 15:05:12 +0000
+Processing by Api::V1::Trainer::WorkoutTemplatesController#index as */*
+  Parameters: {"workout_template"=>{}}
+  [1m[36mUser Load (0.5ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:9:in `current_user'
+  [1m[36mWorkoutTemplate Load (2.5ms)[0m  [1m[34mSELECT "workout_templates".* FROM "workout_templates" WHERE "workout_templates"."trainer_id" = $1 ORDER BY "workout_templates"."created_at" ASC[0m  [["trainer_id", 2]]
+  ↳ app/controllers/api/v1/trainer/workout_templates_controller.rb:9:in `map'
+Completed 200 OK in 9ms (Views: 0.2ms | ActiveRecord: 3.0ms (2 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/trainer/meal_plan_templates" for ::1 at 2026-11-29 15:05:13 +0000
+Processing by Api::V1::Trainer::MealPlanTemplatesController#index as */*
+  Parameters: {"meal_plan_template"=>{}}
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:9:in `current_user'
+  [1m[36mMealPlanTemplate Load (0.5ms)[0m  [1m[34mSELECT "meal_plan_templates".* FROM "meal_plan_templates" WHERE "meal_plan_templates"."trainer_id" = $1 ORDER BY "meal_plan_templates"."created_at" ASC[0m  [["trainer_id", 2]]
+  ↳ app/controllers/api/v1/trainer/meal_plan_templates_controller.rb:9:in `map'
+Completed 200 OK in 6ms (Views: 0.2ms | ActiveRecord: 1.9ms (2 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/trainer/meal_plan_templates" for ::1 at 2026-11-29 15:05:13 +0000
+Processing by Api::V1::Trainer::MealPlanTemplatesController#index as */*
+  Parameters: {"meal_plan_template"=>{}}
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:9:in `current_user'
+  [1m[36mMealPlanTemplate Load (0.3ms)[0m  [1m[34mSELECT "meal_plan_templates".* FROM "meal_plan_templates" WHERE "meal_plan_templates"."trainer_id" = $1 ORDER BY "meal_plan_templates"."created_at" ASC[0m  [["trainer_id", 2]]
+  ↳ app/controllers/api/v1/trainer/meal_plan_templates_controller.rb:9:in `map'
+Completed 200 OK in 4ms (Views: 0.1ms | ActiveRecord: 0.4ms (2 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/trainer/clients" for ::1 at 2026-11-29 15:05:15 +0000
+Processing by Api::V1::Trainer::ClientsController#index as */*
+  Parameters: {"client"=>{}}
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:9:in `current_user'
+  [1m[36mCoachingRelationship Load (0.4ms)[0m  [1m[34mSELECT "coaching_relationships".* FROM "coaching_relationships" WHERE "coaching_relationships"."trainer_id" = $1 ORDER BY "coaching_relationships"."created_at" ASC[0m  [["trainer_id", 2]]
+  ↳ app/controllers/api/v1/trainer/clients_controller.rb:10:in `map'
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1[0m  [["id", 6]]
+  ↳ app/controllers/api/v1/trainer/clients_controller.rb:10:in `map'
+Completed 200 OK in 6ms (Views: 0.1ms | ActiveRecord: 1.1ms (3 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/trainer/clients" for ::1 at 2026-11-29 15:05:15 +0000
+Processing by Api::V1::Trainer::ClientsController#index as */*
+  Parameters: {"client"=>{}}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:9:in `current_user'
+  [1m[36mCoachingRelationship Load (0.4ms)[0m  [1m[34mSELECT "coaching_relationships".* FROM "coaching_relationships" WHERE "coaching_relationships"."trainer_id" = $1 ORDER BY "coaching_relationships"."created_at" ASC[0m  [["trainer_id", 2]]
+  ↳ app/controllers/api/v1/trainer/clients_controller.rb:10:in `map'
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1[0m  [["id", 6]]
+  ↳ app/controllers/api/v1/trainer/clients_controller.rb:10:in `map'
+Completed 200 OK in 8ms (Views: 0.1ms | ActiveRecord: 1.0ms (3 queries, 0 cached) | GC: 1.1ms)
+
+
+Started GET "/api/v1/trainer/workout_templates" for ::1 at 2026-11-29 15:05:16 +0000
+Processing by Api::V1::Trainer::WorkoutTemplatesController#index as */*
+  Parameters: {"workout_template"=>{}}
+  [1m[36mUser Load (0.7ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:9:in `current_user'
+  [1m[36mWorkoutTemplate Load (0.5ms)[0m  [1m[34mSELECT "workout_templates".* FROM "workout_templates" WHERE "workout_templates"."trainer_id" = $1 ORDER BY "workout_templates"."created_at" ASC[0m  [["trainer_id", 2]]
+  ↳ app/controllers/api/v1/trainer/workout_templates_controller.rb:9:in `map'
+Completed 200 OK in 10ms (Views: 0.2ms | ActiveRecord: 1.1ms (2 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/trainer/workout_templates" for ::1 at 2026-11-29 15:05:16 +0000
+Processing by Api::V1::Trainer::WorkoutTemplatesController#index as */*
+  Parameters: {"workout_template"=>{}}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:9:in `current_user'
+  [1m[36mWorkoutTemplate Load (0.3ms)[0m  [1m[34mSELECT "workout_templates".* FROM "workout_templates" WHERE "workout_templates"."trainer_id" = $1 ORDER BY "workout_templates"."created_at" ASC[0m  [["trainer_id", 2]]
+  ↳ app/controllers/api/v1/trainer/workout_templates_controller.rb:9:in `map'
+Completed 200 OK in 5ms (Views: 0.1ms | ActiveRecord: 0.5ms (2 queries, 0 cached) | GC: 0.3ms)
+
+
+Started GET "/api/v1/trainer/meal_plan_templates" for ::1 at 2026-11-29 15:06:20 +0000
+Processing by Api::V1::Trainer::MealPlanTemplatesController#index as */*
+  Parameters: {"meal_plan_template"=>{}}
+  [1m[36mUser Load (0.5ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:9:in `current_user'
+  [1m[36mMealPlanTemplate Load (1.0ms)[0m  [1m[34mSELECT "meal_plan_templates".* FROM "meal_plan_templates" WHERE "meal_plan_templates"."trainer_id" = $1 ORDER BY "meal_plan_templates"."created_at" ASC[0m  [["trainer_id", 2]]
+  ↳ app/controllers/api/v1/trainer/meal_plan_templates_controller.rb:9:in `map'
+Completed 200 OK in 13ms (Views: 0.3ms | ActiveRecord: 1.4ms (2 queries, 0 cached) | GC: 1.9ms)
+
+
+Started GET "/api/v1/trainer/meal_plan_templates" for ::1 at 2026-11-29 15:06:20 +0000
+Processing by Api::V1::Trainer::MealPlanTemplatesController#index as */*
+  Parameters: {"meal_plan_template"=>{}}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:9:in `current_user'
+  [1m[36mMealPlanTemplate Load (0.4ms)[0m  [1m[34mSELECT "meal_plan_templates".* FROM "meal_plan_templates" WHERE "meal_plan_templates"."trainer_id" = $1 ORDER BY "meal_plan_templates"."created_at" ASC[0m  [["trainer_id", 2]]
+  ↳ app/controllers/api/v1/trainer/meal_plan_templates_controller.rb:9:in `map'
+Completed 200 OK in 5ms (Views: 0.1ms | ActiveRecord: 0.6ms (2 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/auth/me" for ::1 at 2026-11-29 15:12:38 +0000
+Processing by Api::V1::AuthController#me as */*
+  Parameters: {"auth"=>{}}
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:9:in `current_user'
+Completed 200 OK in 23ms (Views: 0.2ms | ActiveRecord: 10.2ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/auth/me" for ::1 at 2026-11-29 15:12:38 +0000
+Processing by Api::V1::AuthController#me as */*
+  Parameters: {"auth"=>{}}
+  [1m[36mUser Load (0.5ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:9:in `current_user'
+Completed 200 OK in 4ms (Views: 0.2ms | ActiveRecord: 0.4ms (1 query, 0 cached) | GC: 0.5ms)
+
+
+Started GET "/api/v1/trainer/clients" for ::1 at 2026-11-29 15:12:38 +0000
+Processing by Api::V1::Trainer::ClientsController#index as */*
+  Parameters: {"client"=>{}}
+  [1m[36mUser Load (0.5ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:9:in `current_user'
+  [1m[36mCoachingRelationship Load (0.7ms)[0m  [1m[34mSELECT "coaching_relationships".* FROM "coaching_relationships" WHERE "coaching_relationships"."trainer_id" = $1 ORDER BY "coaching_relationships"."created_at" ASC[0m  [["trainer_id", 2]]
+  ↳ app/controllers/api/v1/trainer/clients_controller.rb:10:in `map'
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1[0m  [["id", 6]]
+  ↳ app/controllers/api/v1/trainer/clients_controller.rb:10:in `map'
+Completed 200 OK in 14ms (Views: 0.2ms | ActiveRecord: 1.3ms (3 queries, 0 cached) | GC: 0.1ms)
+
+
+Started GET "/api/v1/trainer/clients" for ::1 at 2026-11-29 15:12:38 +0000
+Processing by Api::V1::Trainer::ClientsController#index as */*
+  Parameters: {"client"=>{}}
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:9:in `current_user'
+  [1m[36mCoachingRelationship Load (0.5ms)[0m  [1m[34mSELECT "coaching_relationships".* FROM "coaching_relationships" WHERE "coaching_relationships"."trainer_id" = $1 ORDER BY "coaching_relationships"."created_at" ASC[0m  [["trainer_id", 2]]
+  ↳ app/controllers/api/v1/trainer/clients_controller.rb:10:in `map'
+  [1m[36mUser Load (0.5ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1[0m  [["id", 6]]
+  ↳ app/controllers/api/v1/trainer/clients_controller.rb:10:in `map'
+Completed 200 OK in 10ms (Views: 0.2ms | ActiveRecord: 1.4ms (3 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/trainer/workout_templates" for ::1 at 2026-11-29 15:12:46 +0000
+Processing by Api::V1::Trainer::WorkoutTemplatesController#index as */*
+  Parameters: {"workout_template"=>{}}
+  [1m[36mUser Load (0.7ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:9:in `current_user'
+  [1m[36mWorkoutTemplate Load (0.8ms)[0m  [1m[34mSELECT "workout_templates".* FROM "workout_templates" WHERE "workout_templates"."trainer_id" = $1 ORDER BY "workout_templates"."created_at" ASC[0m  [["trainer_id", 2]]
+  ↳ app/controllers/api/v1/trainer/workout_templates_controller.rb:9:in `map'
+Completed 200 OK in 14ms (Views: 0.2ms | ActiveRecord: 1.4ms (2 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/trainer/workout_templates" for ::1 at 2026-11-29 15:12:46 +0000
+Processing by Api::V1::Trainer::WorkoutTemplatesController#index as */*
+  Parameters: {"workout_template"=>{}}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:9:in `current_user'
+  [1m[36mWorkoutTemplate Load (0.3ms)[0m  [1m[34mSELECT "workout_templates".* FROM "workout_templates" WHERE "workout_templates"."trainer_id" = $1 ORDER BY "workout_templates"."created_at" ASC[0m  [["trainer_id", 2]]
+  ↳ app/controllers/api/v1/trainer/workout_templates_controller.rb:9:in `map'
+Completed 200 OK in 4ms (Views: 0.1ms | ActiveRecord: 0.6ms (2 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/trainer/clients" for ::1 at 2026-11-29 15:12:48 +0000
+Processing by Api::V1::Trainer::ClientsController#index as */*
+  Parameters: {"client"=>{}}
+  [1m[36mUser Load (0.6ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:9:in `current_user'
+  [1m[36mCoachingRelationship Load (0.9ms)[0m  [1m[34mSELECT "coaching_relationships".* FROM "coaching_relationships" WHERE "coaching_relationships"."trainer_id" = $1 ORDER BY "coaching_relationships"."created_at" ASC[0m  [["trainer_id", 2]]
+  ↳ app/controllers/api/v1/trainer/clients_controller.rb:10:in `map'
+  [1m[36mUser Load (0.6ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1[0m  [["id", 6]]
+  ↳ app/controllers/api/v1/trainer/clients_controller.rb:10:in `map'
+Completed 200 OK in 18ms (Views: 0.3ms | ActiveRecord: 1.9ms (3 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/trainer/clients" for ::1 at 2026-11-29 15:12:48 +0000
+Processing by Api::V1::Trainer::ClientsController#index as */*
+  Parameters: {"client"=>{}}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:9:in `current_user'
+  [1m[36mCoachingRelationship Load (0.4ms)[0m  [1m[34mSELECT "coaching_relationships".* FROM "coaching_relationships" WHERE "coaching_relationships"."trainer_id" = $1 ORDER BY "coaching_relationships"."created_at" ASC[0m  [["trainer_id", 2]]
+  ↳ app/controllers/api/v1/trainer/clients_controller.rb:10:in `map'
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1[0m  [["id", 6]]
+  ↳ app/controllers/api/v1/trainer/clients_controller.rb:10:in `map'
+Completed 200 OK in 22ms (Views: 0.1ms | ActiveRecord: 1.1ms (3 queries, 0 cached) | GC: 15.4ms)
+
+
+Started POST "/api/v1/trainer/clients" for ::1 at 2026-11-29 15:13:10 +0000
+Processing by Api::V1::Trainer::ClientsController#create as */*
+  Parameters: {"full_name"=>"hamza", "email"=>"[FILTERED]", "goal"=>"test", "starting_weight_kg"=>"12", "notes"=>"test", "client"=>{"full_name"=>"hamza", "email"=>"[FILTERED]", "goal"=>"test", "starting_weight_kg"=>"12", "notes"=>"test"}}
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:9:in `current_user'
+[31mUnpermitted parameter: :client. Context: { controller: Api::V1::Trainer::ClientsController, action: create, request: #<ActionDispatch::Request:0x00007efc211e35d8>, params: {"full_name"=>"hamza", "email"=>"[FILTERED]", "goal"=>"test", "starting_weight_kg"=>"12", "notes"=>"test", "controller"=>"api/v1/trainer/clients", "action"=>"create", "client"=>{"full_name"=>"hamza", "email"=>"[FILTERED]", "goal"=>"test", "starting_weight_kg"=>"12", "notes"=>"test"}} }[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN[0m
+  ↳ app/domains/coaching/services/coaching/onboard_client.rb:22:in `block in call'
+  [1m[36mUser Exists? (2.0ms)[0m  [1m[34mSELECT 1 AS one FROM "users" WHERE "users"."email" = $1 LIMIT $2[0m  [["email", "[FILTERED]"], ["LIMIT", 1]]
+  ↳ app/domains/coaching/services/coaching/onboard_client.rb:22:in `block in call'
+  [1m[36mUser Create (0.6ms)[0m  [1m[32mINSERT INTO "users" ("full_name", "email", "password_digest", "role", "time_zone", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["full_name", "hamza"], ["email", "[FILTERED]"], ["password_digest", "[FILTERED]"], ["role", 1], ["time_zone", "Europe/London"], ["created_at", "2026-11-29 15:13:10.825967"], ["updated_at", "2026-11-29 15:13:10.825967"]]
+  ↳ app/domains/coaching/services/coaching/onboard_client.rb:22:in `block in call'
+  [1m[36mCoachingRelationship Exists? (0.4ms)[0m  [1m[34mSELECT 1 AS one FROM "coaching_relationships" WHERE "coaching_relationships"."client_id" IS NULL LIMIT $1[0m  [["LIMIT", 1]]
+  ↳ app/domains/coaching/services/coaching/onboard_client.rb:23:in `block in call'
+  [1m[36mCoachingRelationship Create (1.2ms)[0m  [1m[32mINSERT INTO "coaching_relationships" ("trainer_id", "client_id", "status", "goal", "starting_weight_kg", "notes", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING "id"[0m  [["trainer_id", 2], ["client_id", 7], ["status", 0], ["goal", "test"], ["starting_weight_kg", "12.0"], ["notes", "test"], ["created_at", "2026-11-29 15:13:10.831884"], ["updated_at", "2026-11-29 15:13:10.831884"]]
+  ↳ app/domains/coaching/services/coaching/onboard_client.rb:23:in `block in call'
+  [1m[36mTRANSACTION (5.2ms)[0m  [1m[35mCOMMIT[0m
+  ↳ app/domains/coaching/services/coaching/onboard_client.rb:21:in `call'
+Completed 201 Created in 313ms (Views: 0.3ms | ActiveRecord: 9.5ms (5 queries, 0 cached) | GC: 1.8ms)
+
+
+Started GET "/api/v1/trainer/workout_templates" for ::1 at 2026-11-29 15:13:16 +0000
+Processing by Api::V1::Trainer::WorkoutTemplatesController#index as */*
+  Parameters: {"workout_template"=>{}}
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:9:in `current_user'
+  [1m[36mWorkoutTemplate Load (0.7ms)[0m  [1m[34mSELECT "workout_templates".* FROM "workout_templates" WHERE "workout_templates"."trainer_id" = $1 ORDER BY "workout_templates"."created_at" ASC[0m  [["trainer_id", 2]]
+  ↳ app/controllers/api/v1/trainer/workout_templates_controller.rb:9:in `map'
+Completed 200 OK in 10ms (Views: 0.2ms | ActiveRecord: 1.0ms (2 queries, 0 cached) | GC: 0.4ms)
+
+
+Started GET "/api/v1/trainer/workout_templates" for ::1 at 2026-11-29 15:13:16 +0000
+Processing by Api::V1::Trainer::WorkoutTemplatesController#index as */*
+  Parameters: {"workout_template"=>{}}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:9:in `current_user'
+  [1m[36mWorkoutTemplate Load (0.4ms)[0m  [1m[34mSELECT "workout_templates".* FROM "workout_templates" WHERE "workout_templates"."trainer_id" = $1 ORDER BY "workout_templates"."created_at" ASC[0m  [["trainer_id", 2]]
+  ↳ app/controllers/api/v1/trainer/workout_templates_controller.rb:9:in `map'
+Completed 200 OK in 6ms (Views: 0.1ms | ActiveRecord: 0.7ms (2 queries, 0 cached) | GC: 0.0ms)
+
+
+Started POST "/api/v1/trainer/workout_templates" for ::1 at 2026-11-29 15:14:28 +0000
+Processing by Api::V1::Trainer::WorkoutTemplatesController#create as */*
+  Parameters: {"name"=>"strong workout plan ", "notes"=>"rest for 30 seconds", "exercises"=>[{"name"=>"chest ", "sets"=>3, "reps"=>"12", "rest_seconds"=>40, "target_notes"=>"controle the neagitive moovemnet"}, {"name"=>"back", "sets"=>3, "reps"=>"12", "rest_seconds"=>30, "target_notes"=>"more strength"}], "workout_template"=>{"name"=>"strong workout plan ", "notes"=>"rest for 30 seconds"}}
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:9:in `current_user'
+[31mUnpermitted parameters: :exercises, :workout_template. Context: { controller: Api::V1::Trainer::WorkoutTemplatesController, action: create, request: #<ActionDispatch::Request:0x00007efc20b98a20>, params: {"name"=>"strong workout plan ", "notes"=>"rest for 30 seconds", "exercises"=>[{"name"=>"chest ", "sets"=>3, "reps"=>"12", "rest_seconds"=>40, "target_notes"=>"controle the neagitive moovemnet"}, {"name"=>"back", "sets"=>3, "reps"=>"12", "rest_seconds"=>30, "target_notes"=>"more strength"}], "controller"=>"api/v1/trainer/workout_templates", "action"=>"create", "workout_template"=>{"name"=>"strong workout plan ", "notes"=>"rest for 30 seconds"}} }[0m
+[31mUnpermitted parameters: :name, :notes, :workout_template. Context: { controller: Api::V1::Trainer::WorkoutTemplatesController, action: create, request: #<ActionDispatch::Request:0x00007efc20b98a20>, params: {"name"=>"strong workout plan ", "notes"=>"rest for 30 seconds", "exercises"=>[{"name"=>"chest ", "sets"=>3, "reps"=>"12", "rest_seconds"=>40, "target_notes"=>"controle the neagitive moovemnet"}, {"name"=>"back", "sets"=>3, "reps"=>"12", "rest_seconds"=>30, "target_notes"=>"more strength"}], "controller"=>"api/v1/trainer/workout_templates", "action"=>"create", "workout_template"=>{"name"=>"strong workout plan ", "notes"=>"rest for 30 seconds"}} }[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN[0m
+  ↳ app/domains/plans/services/plans/save_template.rb:29:in `block in call'
+  [1m[36mCACHE User Load (0.0ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/domains/plans/services/plans/save_template.rb:29:in `block in call'
+  [1m[36mWorkoutTemplate Create (1.0ms)[0m  [1m[32mINSERT INTO "workout_templates" ("trainer_id", "name", "notes", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5) RETURNING "id"[0m  [["trainer_id", 2], ["name", "strong workout plan "], ["notes", "rest for 30 seconds"], ["created_at", "2026-11-29 15:14:28.470808"], ["updated_at", "2026-11-29 15:14:28.470808"]]
+  ↳ app/domains/plans/services/plans/save_template.rb:29:in `block in call'
+  [1m[36mWorkoutExercise Load (0.5ms)[0m  [1m[34mSELECT "workout_exercises".* FROM "workout_exercises" WHERE "workout_exercises"."workout_template_id" = $1 ORDER BY "workout_exercises"."position" ASC[0m  [["workout_template_id", 1]]
+  ↳ app/domains/plans/services/plans/save_template.rb:42:in `replace_children!'
+  [1m[36mWorkoutExercise Create (0.8ms)[0m  [1m[32mINSERT INTO "workout_exercises" ("workout_template_id", "name", "sets", "reps", "rest_seconds", "target_notes", "position", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9) RETURNING "id"[0m  [["workout_template_id", 1], ["name", "chest "], ["sets", 3], ["reps", "12"], ["rest_seconds", 40], ["target_notes", "controle the neagitive moovemnet"], ["position", 0], ["created_at", "2026-11-29 15:14:28.496957"], ["updated_at", "2026-11-29 15:14:28.496957"]]
+  ↳ app/domains/plans/services/plans/save_template.rb:45:in `block in replace_children!'
+  [1m[36mWorkoutExercise Create (0.5ms)[0m  [1m[32mINSERT INTO "workout_exercises" ("workout_template_id", "name", "sets", "reps", "rest_seconds", "target_notes", "position", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9) RETURNING "id"[0m  [["workout_template_id", 1], ["name", "back"], ["sets", 3], ["reps", "12"], ["rest_seconds", 30], ["target_notes", "more strength"], ["position", 1], ["created_at", "2026-11-29 15:14:28.501129"], ["updated_at", "2026-11-29 15:14:28.501129"]]
+  ↳ app/domains/plans/services/plans/save_template.rb:45:in `block in replace_children!'
+  [1m[36mTRANSACTION (0.7ms)[0m  [1m[35mCOMMIT[0m
+  ↳ app/domains/plans/services/plans/save_template.rb:27:in `call'
+  [1m[36mWorkoutTemplate Load (0.3ms)[0m  [1m[34mSELECT "workout_templates".* FROM "workout_templates" WHERE "workout_templates"."id" = $1 LIMIT $2[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/controllers/api/v1/trainer/workout_templates_controller.rb:43:in `save'
+  [1m[36mWorkoutExercise Load (0.7ms)[0m  [1m[34mSELECT "workout_exercises".* FROM "workout_exercises" WHERE "workout_exercises"."workout_template_id" = $1 ORDER BY "workout_exercises"."position" ASC[0m  [["workout_template_id", 1]]
+  ↳ app/domains/plans/serializers/plans_serializer.rb:7:in `map'
+Completed 201 Created in 73ms (Views: 0.3ms | ActiveRecord: 12.7ms (8 queries, 1 cached) | GC: 1.2ms)
+
+
+Started GET "/api/v1/trainer/clients" for ::1 at 2026-11-29 15:14:31 +0000
+Processing by Api::V1::Trainer::ClientsController#index as */*
+  Parameters: {"client"=>{}}
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:9:in `current_user'
+  [1m[36mCoachingRelationship Load (0.4ms)[0m  [1m[34mSELECT "coaching_relationships".* FROM "coaching_relationships" WHERE "coaching_relationships"."trainer_id" = $1 ORDER BY "coaching_relationships"."created_at" ASC[0m  [["trainer_id", 2]]
+  ↳ app/controllers/api/v1/trainer/clients_controller.rb:10:in `map'
+  [1m[36mUser Load (0.5ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" IN ($1, $2)[0m  [["id", 6], ["id", 7]]
+  ↳ app/controllers/api/v1/trainer/clients_controller.rb:10:in `map'
+Completed 200 OK in 7ms (Views: 0.2ms | ActiveRecord: 1.0ms (3 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/trainer/clients" for ::1 at 2026-11-29 15:14:31 +0000
+Processing by Api::V1::Trainer::ClientsController#index as */*
+  Parameters: {"client"=>{}}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:9:in `current_user'
+  [1m[36mCoachingRelationship Load (0.4ms)[0m  [1m[34mSELECT "coaching_relationships".* FROM "coaching_relationships" WHERE "coaching_relationships"."trainer_id" = $1 ORDER BY "coaching_relationships"."created_at" ASC[0m  [["trainer_id", 2]]
+  ↳ app/controllers/api/v1/trainer/clients_controller.rb:10:in `map'
+  [1m[36mUser Load (0.5ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" IN ($1, $2)[0m  [["id", 6], ["id", 7]]
+  ↳ app/controllers/api/v1/trainer/clients_controller.rb:10:in `map'
+Completed 200 OK in 10ms (Views: 0.2ms | ActiveRecord: 1.2ms (3 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/trainer/workout_templates" for ::1 at 2026-11-29 15:14:33 +0000
+Processing by Api::V1::Trainer::WorkoutTemplatesController#index as */*
+  Parameters: {"workout_template"=>{}}
+  [1m[36mUser Load (0.5ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:9:in `current_user'
+  [1m[36mWorkoutTemplate Load (0.8ms)[0m  [1m[34mSELECT "workout_templates".* FROM "workout_templates" WHERE "workout_templates"."trainer_id" = $1 ORDER BY "workout_templates"."created_at" ASC[0m  [["trainer_id", 2]]
+  ↳ app/controllers/api/v1/trainer/workout_templates_controller.rb:9:in `map'
+  [1m[36mWorkoutExercise Load (0.8ms)[0m  [1m[34mSELECT "workout_exercises".* FROM "workout_exercises" WHERE "workout_exercises"."workout_template_id" = $1 ORDER BY "workout_exercises"."position" ASC[0m  [["workout_template_id", 1]]
+  ↳ app/controllers/api/v1/trainer/workout_templates_controller.rb:9:in `map'
+Completed 200 OK in 18ms (Views: 0.5ms | ActiveRecord: 1.9ms (3 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/trainer/workout_templates" for ::1 at 2026-11-29 15:14:33 +0000
+Processing by Api::V1::Trainer::WorkoutTemplatesController#index as */*
+  Parameters: {"workout_template"=>{}}
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:9:in `current_user'
+  [1m[36mWorkoutTemplate Load (0.3ms)[0m  [1m[34mSELECT "workout_templates".* FROM "workout_templates" WHERE "workout_templates"."trainer_id" = $1 ORDER BY "workout_templates"."created_at" ASC[0m  [["trainer_id", 2]]
+  ↳ app/controllers/api/v1/trainer/workout_templates_controller.rb:9:in `map'
+  [1m[36mWorkoutExercise Load (0.4ms)[0m  [1m[34mSELECT "workout_exercises".* FROM "workout_exercises" WHERE "workout_exercises"."workout_template_id" = $1 ORDER BY "workout_exercises"."position" ASC[0m  [["workout_template_id", 1]]
+  ↳ app/controllers/api/v1/trainer/workout_templates_controller.rb:9:in `map'
+Completed 200 OK in 7ms (Views: 0.3ms | ActiveRecord: 0.9ms (3 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/trainer/meal_plan_templates" for ::1 at 2026-11-29 15:14:40 +0000
+Processing by Api::V1::Trainer::MealPlanTemplatesController#index as */*
+  Parameters: {"meal_plan_template"=>{}}
+  [1m[36mUser Load (0.5ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:9:in `current_user'
+  [1m[36mMealPlanTemplate Load (0.7ms)[0m  [1m[34mSELECT "meal_plan_templates".* FROM "meal_plan_templates" WHERE "meal_plan_templates"."trainer_id" = $1 ORDER BY "meal_plan_templates"."created_at" ASC[0m  [["trainer_id", 2]]
+  ↳ app/controllers/api/v1/trainer/meal_plan_templates_controller.rb:9:in `map'
+Completed 200 OK in 14ms (Views: 0.2ms | ActiveRecord: 1.2ms (2 queries, 0 cached) | GC: 1.9ms)
+
+
+Started GET "/api/v1/trainer/meal_plan_templates" for ::1 at 2026-11-29 15:14:40 +0000
+Processing by Api::V1::Trainer::MealPlanTemplatesController#index as */*
+  Parameters: {"meal_plan_template"=>{}}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:9:in `current_user'
+  [1m[36mMealPlanTemplate Load (0.3ms)[0m  [1m[34mSELECT "meal_plan_templates".* FROM "meal_plan_templates" WHERE "meal_plan_templates"."trainer_id" = $1 ORDER BY "meal_plan_templates"."created_at" ASC[0m  [["trainer_id", 2]]
+  ↳ app/controllers/api/v1/trainer/meal_plan_templates_controller.rb:9:in `map'
+Completed 200 OK in 4ms (Views: 0.1ms | ActiveRecord: 0.6ms (2 queries, 0 cached) | GC: 0.0ms)
+
+
+Started POST "/api/v1/trainer/meal_plan_templates" for ::1 at 2026-11-29 15:15:59 +0000
+Processing by Api::V1::Trainer::MealPlanTemplatesController#create as */*
+  Parameters: {"name"=>"low carbs", "notes"=>"test", "daily_calories"=>1200, "protein_g"=>50, "carbs_g"=>700, "fats_g"=>20, "meal_slots"=>[{"title"=>"test1", "scheduled_time"=>"00:09", "items_summary"=>"test"}], "meal_plan_template"=>{"name"=>"low carbs", "daily_calories"=>1200, "protein_g"=>50, "carbs_g"=>700, "fats_g"=>20, "notes"=>"test"}}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:9:in `current_user'
+[31mUnpermitted parameters: :meal_slots, :meal_plan_template. Context: { controller: Api::V1::Trainer::MealPlanTemplatesController, action: create, request: #<ActionDispatch::Request:0x00007efc20b76420>, params: {"name"=>"low carbs", "notes"=>"test", "daily_calories"=>1200, "protein_g"=>50, "carbs_g"=>700, "fats_g"=>20, "meal_slots"=>[{"title"=>"test1", "scheduled_time"=>"00:09", "items_summary"=>"test"}], "controller"=>"api/v1/trainer/meal_plan_templates", "action"=>"create", "meal_plan_template"=>{"name"=>"low carbs", "daily_calories"=>1200, "protein_g"=>50, "carbs_g"=>700, "fats_g"=>20, "notes"=>"test"}} }[0m
+[31mUnpermitted parameters: :name, :notes, :daily_calories, :protein_g, :carbs_g, :fats_g, :meal_plan_template. Context: { controller: Api::V1::Trainer::MealPlanTemplatesController, action: create, request: #<ActionDispatch::Request:0x00007efc20b76420>, params: {"name"=>"low carbs", "notes"=>"test", "daily_calories"=>1200, "protein_g"=>50, "carbs_g"=>700, "fats_g"=>20, "meal_slots"=>[{"title"=>"test1", "scheduled_time"=>"00:09", "items_summary"=>"test"}], "controller"=>"api/v1/trainer/meal_plan_templates", "action"=>"create", "meal_plan_template"=>{"name"=>"low carbs", "daily_calories"=>1200, "protein_g"=>50, "carbs_g"=>700, "fats_g"=>20, "notes"=>"test"}} }[0m
+  [1m[36mCACHE User Load (0.0ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/domains/plans/services/plans/save_template.rb:29:in `block in call'
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN[0m
+  ↳ app/domains/plans/services/plans/save_template.rb:29:in `block in call'
+  [1m[36mMealPlanTemplate Create (3.4ms)[0m  [1m[32mINSERT INTO "meal_plan_templates" ("trainer_id", "name", "daily_calories", "protein_g", "carbs_g", "fats_g", "notes", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9) RETURNING "id"[0m  [["trainer_id", 2], ["name", "low carbs"], ["daily_calories", 1200], ["protein_g", 50], ["carbs_g", 700], ["fats_g", 20], ["notes", "test"], ["created_at", "2026-11-29 15:15:59.899804"], ["updated_at", "2026-11-29 15:15:59.899804"]]
+  ↳ app/domains/plans/services/plans/save_template.rb:29:in `block in call'
+  [1m[36mMealSlot Load (0.5ms)[0m  [1m[34mSELECT "meal_slots".* FROM "meal_slots" WHERE "meal_slots"."meal_plan_template_id" = $1 ORDER BY "meal_slots"."position" ASC[0m  [["meal_plan_template_id", 1]]
+  ↳ app/domains/plans/services/plans/save_template.rb:42:in `replace_children!'
+  [1m[36mMealSlot Create (0.9ms)[0m  [1m[32mINSERT INTO "meal_slots" ("meal_plan_template_id", "title", "scheduled_time", "items_summary", "position", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING "id"[0m  [["meal_plan_template_id", 1], ["title", "test1"], ["scheduled_time", "00:09"], ["items_summary", "test"], ["position", 0], ["created_at", "2026-11-29 15:15:59.926531"], ["updated_at", "2026-11-29 15:15:59.926531"]]
+  ↳ app/domains/plans/services/plans/save_template.rb:45:in `block in replace_children!'
+  [1m[36mTRANSACTION (1.2ms)[0m  [1m[35mCOMMIT[0m
+  ↳ app/domains/plans/services/plans/save_template.rb:27:in `call'
+  [1m[36mMealPlanTemplate Load (0.3ms)[0m  [1m[34mSELECT "meal_plan_templates".* FROM "meal_plan_templates" WHERE "meal_plan_templates"."id" = $1 LIMIT $2[0m  [["id", 1], ["LIMIT", 1]]
+  ↳ app/controllers/api/v1/trainer/meal_plan_templates_controller.rb:43:in `save'
+  [1m[36mMealSlot Load (0.4ms)[0m  [1m[34mSELECT "meal_slots".* FROM "meal_slots" WHERE "meal_slots"."meal_plan_template_id" = $1 ORDER BY "meal_slots"."position" ASC[0m  [["meal_plan_template_id", 1]]
+  ↳ app/domains/plans/serializers/plans_serializer.rb:19:in `map'
+Completed 201 Created in 85ms (Views: 0.3ms | ActiveRecord: 16.7ms (7 queries, 1 cached) | GC: 1.2ms)
+
+
+Started GET "/api/v1/trainer/workout_templates" for ::1 at 2026-11-29 15:16:02 +0000
+Processing by Api::V1::Trainer::WorkoutTemplatesController#index as */*
+  Parameters: {"workout_template"=>{}}
+  [1m[36mUser Load (0.8ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:9:in `current_user'
+  [1m[36mWorkoutTemplate Load (0.6ms)[0m  [1m[34mSELECT "workout_templates".* FROM "workout_templates" WHERE "workout_templates"."trainer_id" = $1 ORDER BY "workout_templates"."created_at" ASC[0m  [["trainer_id", 2]]
+  ↳ app/controllers/api/v1/trainer/workout_templates_controller.rb:9:in `map'
+  [1m[36mWorkoutExercise Load (0.7ms)[0m  [1m[34mSELECT "workout_exercises".* FROM "workout_exercises" WHERE "workout_exercises"."workout_template_id" = $1 ORDER BY "workout_exercises"."position" ASC[0m  [["workout_template_id", 1]]
+  ↳ app/controllers/api/v1/trainer/workout_templates_controller.rb:9:in `map'
+Completed 200 OK in 18ms (Views: 0.4ms | ActiveRecord: 2.0ms (3 queries, 0 cached) | GC: 0.9ms)
+
+
+Started GET "/api/v1/trainer/workout_templates" for ::1 at 2026-11-29 15:16:02 +0000
+Processing by Api::V1::Trainer::WorkoutTemplatesController#index as */*
+  Parameters: {"workout_template"=>{}}
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:9:in `current_user'
+  [1m[36mWorkoutTemplate Load (0.2ms)[0m  [1m[34mSELECT "workout_templates".* FROM "workout_templates" WHERE "workout_templates"."trainer_id" = $1 ORDER BY "workout_templates"."created_at" ASC[0m  [["trainer_id", 2]]
+  ↳ app/controllers/api/v1/trainer/workout_templates_controller.rb:9:in `map'
+  [1m[36mWorkoutExercise Load (0.3ms)[0m  [1m[34mSELECT "workout_exercises".* FROM "workout_exercises" WHERE "workout_exercises"."workout_template_id" = $1 ORDER BY "workout_exercises"."position" ASC[0m  [["workout_template_id", 1]]
+  ↳ app/controllers/api/v1/trainer/workout_templates_controller.rb:9:in `map'
+Completed 200 OK in 7ms (Views: 0.2ms | ActiveRecord: 0.7ms (3 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/trainer/clients" for ::1 at 2026-11-29 15:16:03 +0000
+Processing by Api::V1::Trainer::ClientsController#index as */*
+  Parameters: {"client"=>{}}
+  [1m[36mUser Load (0.9ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:9:in `current_user'
+  [1m[36mCoachingRelationship Load (0.6ms)[0m  [1m[34mSELECT "coaching_relationships".* FROM "coaching_relationships" WHERE "coaching_relationships"."trainer_id" = $1 ORDER BY "coaching_relationships"."created_at" ASC[0m  [["trainer_id", 2]]
+  ↳ app/controllers/api/v1/trainer/clients_controller.rb:10:in `map'
+  [1m[36mUser Load (0.7ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" IN ($1, $2)[0m  [["id", 6], ["id", 7]]
+  ↳ app/controllers/api/v1/trainer/clients_controller.rb:10:in `map'
+Completed 200 OK in 20ms (Views: 0.2ms | ActiveRecord: 2.1ms (3 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/trainer/clients" for ::1 at 2026-11-29 15:16:03 +0000
+Processing by Api::V1::Trainer::ClientsController#index as */*
+  Parameters: {"client"=>{}}
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:9:in `current_user'
+  [1m[36mCoachingRelationship Load (0.2ms)[0m  [1m[34mSELECT "coaching_relationships".* FROM "coaching_relationships" WHERE "coaching_relationships"."trainer_id" = $1 ORDER BY "coaching_relationships"."created_at" ASC[0m  [["trainer_id", 2]]
+  ↳ app/controllers/api/v1/trainer/clients_controller.rb:10:in `map'
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" IN ($1, $2)[0m  [["id", 6], ["id", 7]]
+  ↳ app/controllers/api/v1/trainer/clients_controller.rb:10:in `map'
+Completed 200 OK in 6ms (Views: 0.1ms | ActiveRecord: 0.7ms (3 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/trainer/workout_templates" for ::1 at 2026-11-29 15:16:04 +0000
+Processing by Api::V1::Trainer::WorkoutTemplatesController#index as */*
+  Parameters: {"workout_template"=>{}}
+  [1m[36mUser Load (0.7ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:9:in `current_user'
+  [1m[36mWorkoutTemplate Load (0.4ms)[0m  [1m[34mSELECT "workout_templates".* FROM "workout_templates" WHERE "workout_templates"."trainer_id" = $1 ORDER BY "workout_templates"."created_at" ASC[0m  [["trainer_id", 2]]
+  ↳ app/controllers/api/v1/trainer/workout_templates_controller.rb:9:in `map'
+  [1m[36mWorkoutExercise Load (0.3ms)[0m  [1m[34mSELECT "workout_exercises".* FROM "workout_exercises" WHERE "workout_exercises"."workout_template_id" = $1 ORDER BY "workout_exercises"."position" ASC[0m  [["workout_template_id", 1]]
+  ↳ app/controllers/api/v1/trainer/workout_templates_controller.rb:9:in `map'
+Completed 200 OK in 14ms (Views: 0.2ms | ActiveRecord: 1.4ms (3 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/trainer/workout_templates" for ::1 at 2026-11-29 15:16:04 +0000
+Processing by Api::V1::Trainer::WorkoutTemplatesController#index as */*
+  Parameters: {"workout_template"=>{}}
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:9:in `current_user'
+  [1m[36mWorkoutTemplate Load (0.3ms)[0m  [1m[34mSELECT "workout_templates".* FROM "workout_templates" WHERE "workout_templates"."trainer_id" = $1 ORDER BY "workout_templates"."created_at" ASC[0m  [["trainer_id", 2]]
+  ↳ app/controllers/api/v1/trainer/workout_templates_controller.rb:9:in `map'
+  [1m[36mWorkoutExercise Load (0.3ms)[0m  [1m[34mSELECT "workout_exercises".* FROM "workout_exercises" WHERE "workout_exercises"."workout_template_id" = $1 ORDER BY "workout_exercises"."position" ASC[0m  [["workout_template_id", 1]]
+  ↳ app/controllers/api/v1/trainer/workout_templates_controller.rb:9:in `map'
+Completed 200 OK in 8ms (Views: 0.2ms | ActiveRecord: 0.7ms (3 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/api/v1/trainer/meal_plan_templates" for ::1 at 2026-11-29 15:16:06 +0000
+Processing by Api::V1::Trainer::MealPlanTemplatesController#index as */*
+  Parameters: {"meal_plan_template"=>{}}
+  [1m[36mUser Load (0.8ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:9:in `current_user'
+  [1m[36mMealPlanTemplate Load (0.5ms)[0m  [1m[34mSELECT "meal_plan_templates".* FROM "meal_plan_templates" WHERE "meal_plan_templates"."trainer_id" = $1 ORDER BY "meal_plan_templates"."created_at" ASC[0m  [["trainer_id", 2]]
+  ↳ app/controllers/api/v1/trainer/meal_plan_templates_controller.rb:9:in `map'
+  [1m[36mMealSlot Load (0.5ms)[0m  [1m[34mSELECT "meal_slots".* FROM "meal_slots" WHERE "meal_slots"."meal_plan_template_id" = $1 ORDER BY "meal_slots"."position" ASC[0m  [["meal_plan_template_id", 1]]
+  ↳ app/controllers/api/v1/trainer/meal_plan_templates_controller.rb:9:in `map'
+Completed 200 OK in 16ms (Views: 0.3ms | ActiveRecord: 1.6ms (3 queries, 0 cached) | GC: 1.7ms)
+
+
+Started GET "/api/v1/trainer/meal_plan_templates" for ::1 at 2026-11-29 15:16:06 +0000
+Processing by Api::V1::Trainer::MealPlanTemplatesController#index as */*
+  Parameters: {"meal_plan_template"=>{}}
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2[0m  [["id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/application_controller.rb:9:in `current_user'
+  [1m[36mMealPlanTemplate Load (0.3ms)[0m  [1m[34mSELECT "meal_plan_templates".* FROM "meal_plan_templates" WHERE "meal_plan_templates"."trainer_id" = $1 ORDER BY "meal_plan_templates"."created_at" ASC[0m  [["trainer_id", 2]]
+  ↳ app/controllers/api/v1/trainer/meal_plan_templates_controller.rb:9:in `map'
+  [1m[36mMealSlot Load (0.4ms)[0m  [1m[34mSELECT "meal_slots".* FROM "meal_slots" WHERE "meal_slots"."meal_plan_template_id" = $1 ORDER BY "meal_slots"."position" ASC[0m  [["meal_plan_template_id", 1]]
+  ↳ app/controllers/api/v1/trainer/meal_plan_templates_controller.rb:9:in `map'
+Completed 200 OK in 7ms (Views: 0.2ms | ActiveRecord: 0.9ms (3 queries, 0 cached) | GC: 0.5ms)
+
+
