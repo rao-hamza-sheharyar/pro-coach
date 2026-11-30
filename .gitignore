@@ -1,0 +1,8 @@
+# Secrets and local env (commit only *.example files)
+.env
+.env.*
+!.env.example
+*.pem
+
+# OS / editor noise
+.DS_Store

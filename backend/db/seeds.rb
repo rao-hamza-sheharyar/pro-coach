@@ -1,4 +1,12 @@
-# Seeds are safe to run repeatedly. Demo data is for local inspection only.
-require_relative "seeds/demo_data"
+# Seeds create nothing by default, so `db:seed` / `db:setup` never inserts dummy records.
+#
+# Optional local demo data (development only, never committed):
+#   SEED_DEMO=1 bin/rails db:seed
+demo = Rails.root.join("db/seeds/demo_data.rb")
 
-DemoData.call unless Rails.env.production?
+if ENV["SEED_DEMO"] == "1" && Rails.env.development? && demo.exist?
+  require demo
+  DemoData.call
+else
+  puts "No seeds to run. For local demo data: SEED_DEMO=1 bin/rails db:seed (development only)."
+end
