@@ -30,6 +30,15 @@ RSpec.describe "Trainer fees and invoices", type: :request do
       expect(response.parsed_body["payments"].size).to eq(1)
     end
 
+    it "searches by client name or email via q" do
+      get "/api/v1/trainer/fees", params: { q: rel.client.email[0, 6] }, headers: headers
+      expect(response.parsed_body["payments"].size).to eq(1)
+      get "/api/v1/trainer/fees", params: { q: "zzz-no-match" }, headers: headers
+      expect(response.parsed_body["payments"]).to eq([])
+      expect(response.parsed_body["counts"]["all"]).to eq(0)
+      expect(response.parsed_body["summary"]["collected"]).to eq(150.0)
+    end
+
     it "rejects clients and anonymous callers" do
       get "/api/v1/trainer/fees"
       expect(response).to have_http_status(:unauthorized)
