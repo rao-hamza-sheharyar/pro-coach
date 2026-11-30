@@ -1,10 +1,7 @@
 module Api
   module V1
     module Client
-      class ProfileController < ApplicationController
-        before_action :authenticate!
-        before_action { require_role!(:client) }
-
+      class ProfileController < BaseController
         def show
           rel = CoachingRelationship.includes(:trainer).find_by(client: current_user)
           return render json: { relationship: nil, trainer: nil } unless rel

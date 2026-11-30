@@ -1,8 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { ApiError, saveMealPlanTemplate, type MealPlanTemplate } from '../lib/api'
-import ErrorList from './ErrorList'
-import { inputCls, primaryBtn, secondaryBtn, toIntOrNull, toStr } from './formStyles'
-import Modal from './Modal'
+import { toIntOrNull, toStr } from '../lib/formValues'
+import { Alert, ArrowDownIcon, ArrowUpIcon, Button, Field, Input, Modal, ModalFooter, PlusIcon, Textarea, XIcon } from './ui'
 
 interface Row { title: string; time: string; items: string }
 const blank = (): Row => ({ title: '', time: '', items: '' })
@@ -56,39 +55,54 @@ export default function MealPlanTemplateForm({ initial, onClose, onSaved }: {
     }
   }
 
+  const macroField = (label: string, key: keyof typeof macros) => (
+    <Field label={label}>
+      <Input className="tabular-nums" type="number" min="0" inputMode="numeric" value={macros[key]} onChange={setMacro(key)} />
+    </Field>
+  )
+
   return (
-    <Modal>
-      <form onSubmit={onSubmit} className="space-y-4">
-        <h2 className="text-xl font-semibold">{initial ? 'Edit' : 'New'} meal plan template</h2>
-        <ErrorList errors={errors} />
-        <input className={inputCls} placeholder="Template name" required value={name} onChange={(e) => setName(e.target.value)} />
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-          <input className={inputCls} type="number" min="0" placeholder="Calories" value={macros.calories} onChange={setMacro('calories')} />
-          <input className={inputCls} type="number" min="0" placeholder="Protein (g)" value={macros.protein} onChange={setMacro('protein')} />
-          <input className={inputCls} type="number" min="0" placeholder="Carbs (g)" value={macros.carbs} onChange={setMacro('carbs')} />
-          <input className={inputCls} type="number" min="0" placeholder="Fats (g)" value={macros.fats} onChange={setMacro('fats')} />
+    <Modal size="lg" title={`${initial ? 'Edit' : 'New'} meal plan template`} onClose={onClose}>
+      <form onSubmit={onSubmit} className="space-y-5">
+        <Alert messages={errors} />
+        <Field label="Template name"><Input required value={name} onChange={(e) => setName(e.target.value)} /></Field>
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+          {macroField('Calories', 'calories')}
+          {macroField('Protein (g)', 'protein')}
+          {macroField('Carbs (g)', 'carbs')}
+          {macroField('Fats (g)', 'fats')}
         </div>
-        <textarea className={inputCls} placeholder="Notes" rows={2} value={notes} onChange={(e) => setNotes(e.target.value)} />
+        <Field label="Notes"><Textarea rows={2} value={notes} onChange={(e) => setNotes(e.target.value)} /></Field>
+
         <div className="space-y-3">
-          <h3 className="font-medium">Meal slots</h3>
+          <h3 className="text-sm font-semibold text-slate-900">Meal slots</h3>
           {rows.map((r, i) => (
-            <div key={i} className="space-y-2 rounded border p-3">
-              <div className="flex gap-2">
-                <input className={inputCls} placeholder="Title (e.g. Breakfast)" required value={r.title} onChange={(e) => setRow(i, { title: e.target.value })} />
-                <input className="rounded border border-gray-300 px-3 py-2" type="time" aria-label="Time" value={r.time} onChange={(e) => setRow(i, { time: e.target.value })} />
-                <button type="button" aria-label="Move up" onClick={() => move(i, -1)} className={secondaryBtn}>↑</button>
-                <button type="button" aria-label="Move down" onClick={() => move(i, 1)} className={secondaryBtn}>↓</button>
-                <button type="button" aria-label="Remove slot" onClick={() => setRows(rows.filter((_, idx) => idx !== i))} className={secondaryBtn}>✕</button>
+            <div key={i} className="space-y-2 rounded-lg border border-slate-200 bg-slate-50 p-3">
+              <div className="flex items-center gap-1.5">
+                <Field label="Title" hideLabel className="flex-1">
+                  <Input placeholder="Title (e.g. Breakfast)" required value={r.title} onChange={(e) => setRow(i, { title: e.target.value })} />
+                </Field>
+                <Field label="Time" hideLabel className="w-28 shrink-0">
+                  <Input className="tabular-nums" type="time" value={r.time} onChange={(e) => setRow(i, { time: e.target.value })} />
+                </Field>
               </div>
-              <textarea className={inputCls} rows={2} placeholder="Meal items" required value={r.items} onChange={(e) => setRow(i, { items: e.target.value })} />
+              <Field label="Meal items" hideLabel>
+                <Textarea rows={2} placeholder="Meal items" required value={r.items} onChange={(e) => setRow(i, { items: e.target.value })} />
+              </Field>
+              <div className="flex justify-end gap-1">
+                <Button variant="ghost" size="icon" aria-label="Move up" disabled={i === 0} onClick={() => move(i, -1)}><ArrowUpIcon className="h-4 w-4" /></Button>
+                <Button variant="ghost" size="icon" aria-label="Move down" disabled={i === rows.length - 1} onClick={() => move(i, 1)}><ArrowDownIcon className="h-4 w-4" /></Button>
+                <Button variant="danger" size="icon" aria-label="Remove slot" onClick={() => setRows(rows.filter((_, idx) => idx !== i))}><XIcon className="h-4 w-4" /></Button>
+              </div>
             </div>
           ))}
-          <button type="button" onClick={() => setRows([...rows, blank()])} className={secondaryBtn}>+ Add meal slot</button>
+          <Button variant="secondary" size="sm" icon={<PlusIcon className="h-4 w-4" />} onClick={() => setRows([...rows, blank()])}>Add meal slot</Button>
         </div>
-        <div className="flex justify-end gap-2">
-          <button type="button" onClick={onClose} className={secondaryBtn}>Cancel</button>
-          <button disabled={loading} className={primaryBtn}>{loading ? 'Saving…' : 'Save'}</button>
-        </div>
+
+        <ModalFooter>
+          <Button variant="secondary" onClick={onClose}>Cancel</Button>
+          <Button type="submit" loading={loading}>{loading ? 'Saving…' : 'Save'}</Button>
+        </ModalFooter>
       </form>
     </Modal>
   )

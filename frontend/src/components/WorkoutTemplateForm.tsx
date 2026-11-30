@@ -1,8 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { ApiError, saveWorkoutTemplate, type WorkoutTemplate } from '../lib/api'
-import ErrorList from './ErrorList'
-import { inputCls, primaryBtn, secondaryBtn, toIntOrNull, toStr } from './formStyles'
-import Modal from './Modal'
+import { toIntOrNull, toStr } from '../lib/formValues'
+import { Alert, ArrowDownIcon, ArrowUpIcon, Button, Field, Input, Modal, ModalFooter, PlusIcon, Textarea, XIcon } from './ui'
 
 interface Row { name: string; sets: string; reps: string; rest: string; notes: string }
 const blank = (): Row => ({ name: '', sets: '3', reps: '', rest: '', notes: '' })
@@ -54,36 +53,40 @@ export default function WorkoutTemplateForm({ initial, onClose, onSaved }: {
   }
 
   return (
-    <Modal>
-      <form onSubmit={onSubmit} className="space-y-4">
-        <h2 className="text-xl font-semibold">{initial ? 'Edit' : 'New'} workout template</h2>
-        <ErrorList errors={errors} />
-        <input className={inputCls} placeholder="Template name" required value={name} onChange={(e) => setName(e.target.value)} />
-        <textarea className={inputCls} placeholder="Notes" rows={2} value={notes} onChange={(e) => setNotes(e.target.value)} />
+    <Modal size="lg" title={`${initial ? 'Edit' : 'New'} workout template`} onClose={onClose}>
+      <form onSubmit={onSubmit} className="space-y-5">
+        <Alert messages={errors} />
+        <Field label="Template name"><Input required value={name} onChange={(e) => setName(e.target.value)} /></Field>
+        <Field label="Notes"><Textarea rows={2} value={notes} onChange={(e) => setNotes(e.target.value)} /></Field>
+
         <div className="space-y-3">
-          <h3 className="font-medium">Exercises</h3>
+          <h3 className="text-sm font-semibold text-slate-900">Exercises</h3>
           {rows.map((r, i) => (
-            <div key={i} className="space-y-2 rounded border p-3">
-              <div className="flex gap-2">
-                <input className={inputCls} placeholder="Exercise name" required value={r.name} onChange={(e) => setRow(i, { name: e.target.value })} />
-                <button type="button" aria-label="Move up" onClick={() => move(i, -1)} className={secondaryBtn}>↑</button>
-                <button type="button" aria-label="Move down" onClick={() => move(i, 1)} className={secondaryBtn}>↓</button>
-                <button type="button" aria-label="Remove exercise" onClick={() => setRows(rows.filter((_, idx) => idx !== i))} className={secondaryBtn}>✕</button>
+            <div key={i} className="space-y-2 rounded-lg border border-slate-200 bg-slate-50 p-3">
+              <div className="flex items-center gap-1.5">
+                <span className="w-5 shrink-0 text-center text-xs tabular-nums text-slate-400">{i + 1}</span>
+                <Field label="Exercise name" hideLabel className="flex-1">
+                  <Input placeholder="Exercise name" required value={r.name} onChange={(e) => setRow(i, { name: e.target.value })} />
+                </Field>
+                <Button variant="ghost" size="icon" aria-label="Move up" disabled={i === 0} onClick={() => move(i, -1)}><ArrowUpIcon className="h-4 w-4" /></Button>
+                <Button variant="ghost" size="icon" aria-label="Move down" disabled={i === rows.length - 1} onClick={() => move(i, 1)}><ArrowDownIcon className="h-4 w-4" /></Button>
+                <Button variant="danger" size="icon" aria-label="Remove exercise" onClick={() => setRows(rows.filter((_, idx) => idx !== i))}><XIcon className="h-4 w-4" /></Button>
               </div>
               <div className="grid grid-cols-3 gap-2">
-                <input className={inputCls} type="number" min="1" placeholder="Sets" required value={r.sets} onChange={(e) => setRow(i, { sets: e.target.value })} />
-                <input className={inputCls} placeholder="Reps (e.g. 8-10)" required value={r.reps} onChange={(e) => setRow(i, { reps: e.target.value })} />
-                <input className={inputCls} type="number" min="0" placeholder="Rest (sec)" value={r.rest} onChange={(e) => setRow(i, { rest: e.target.value })} />
+                <Field label="Sets" hideLabel><Input className="tabular-nums" type="number" min="1" inputMode="numeric" placeholder="Sets" required value={r.sets} onChange={(e) => setRow(i, { sets: e.target.value })} /></Field>
+                <Field label="Reps" hideLabel><Input className="tabular-nums" placeholder="Reps (8-10)" required value={r.reps} onChange={(e) => setRow(i, { reps: e.target.value })} /></Field>
+                <Field label="Rest (seconds)" hideLabel><Input className="tabular-nums" type="number" min="0" inputMode="numeric" placeholder="Rest (s)" value={r.rest} onChange={(e) => setRow(i, { rest: e.target.value })} /></Field>
               </div>
-              <input className={inputCls} placeholder="Notes" value={r.notes} onChange={(e) => setRow(i, { notes: e.target.value })} />
+              <Field label="Exercise notes" hideLabel><Input placeholder="Notes" value={r.notes} onChange={(e) => setRow(i, { notes: e.target.value })} /></Field>
             </div>
           ))}
-          <button type="button" onClick={() => setRows([...rows, blank()])} className={secondaryBtn}>+ Add exercise</button>
+          <Button variant="secondary" size="sm" icon={<PlusIcon className="h-4 w-4" />} onClick={() => setRows([...rows, blank()])}>Add exercise</Button>
         </div>
-        <div className="flex justify-end gap-2">
-          <button type="button" onClick={onClose} className={secondaryBtn}>Cancel</button>
-          <button disabled={loading} className={primaryBtn}>{loading ? 'Saving…' : 'Save'}</button>
-        </div>
+
+        <ModalFooter>
+          <Button variant="secondary" onClick={onClose}>Cancel</Button>
+          <Button type="submit" loading={loading}>{loading ? 'Saving…' : 'Save'}</Button>
+        </ModalFooter>
       </form>
     </Modal>
   )

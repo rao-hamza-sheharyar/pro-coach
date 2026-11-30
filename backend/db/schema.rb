@@ -10,9 +10,65 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2026_11_29_160004) do
+ActiveRecord::Schema[7.2].define(version: 2026_11_30_200001) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
+
+  create_table "client_intakes", force: :cascade do |t|
+    t.bigint "coaching_relationship_id", null: false
+    t.string "wake_time"
+    t.string "sleep_time"
+    t.string "breakfast_time"
+    t.string "lunch_time"
+    t.string "dinner_time"
+    t.text "work_schedule"
+    t.string "preferred_workout_time"
+    t.integer "training_days_per_week"
+    t.integer "age"
+    t.string "sex"
+    t.decimal "height_cm", precision: 5, scale: 1
+    t.decimal "weight_kg", precision: 5, scale: 1
+    t.decimal "body_fat_percent", precision: 4, scale: 1
+    t.string "primary_goal"
+    t.text "injuries_notes"
+    t.text "dietary_notes"
+    t.text "past_history_summary"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["coaching_relationship_id"], name: "index_client_intakes_on_coaching_relationship_id", unique: true
+  end
+
+  create_table "coaching_invoices", force: :cascade do |t|
+    t.bigint "coaching_payment_id", null: false
+    t.string "invoice_number", null: false
+    t.string "share_token", null: false
+    t.date "issued_on", null: false
+    t.datetime "sent_at"
+    t.string "sent_to"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["coaching_payment_id"], name: "index_coaching_invoices_on_coaching_payment_id", unique: true
+    t.index ["invoice_number"], name: "index_coaching_invoices_on_invoice_number", unique: true
+    t.index ["share_token"], name: "index_coaching_invoices_on_share_token", unique: true
+  end
+
+  create_table "coaching_payments", force: :cascade do |t|
+    t.bigint "coaching_relationship_id", null: false
+    t.string "status", default: "pending", null: false
+    t.decimal "total_amount", precision: 10, scale: 2, null: false
+    t.decimal "amount_paid", precision: 10, scale: 2, default: "0.0", null: false
+    t.string "currency", default: "GBP", null: false
+    t.date "paid_on"
+    t.integer "cycle_weeks", null: false
+    t.date "cycle_start_date", null: false
+    t.date "renewal_date", null: false
+    t.string "payment_method"
+    t.text "notes"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["coaching_relationship_id", "cycle_start_date"], name: "idx_on_coaching_relationship_id_cycle_start_date_c29c67d8c7"
+    t.index ["coaching_relationship_id"], name: "index_coaching_payments_on_coaching_relationship_id"
+  end
 
   create_table "coaching_relationships", force: :cascade do |t|
     t.bigint "trainer_id", null: false
@@ -23,7 +79,15 @@ ActiveRecord::Schema[7.2].define(version: 2026_11_29_160004) do
     t.text "notes"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "client_track", default: "general_fitness", null: false
+    t.string "prep_category"
+    t.string "contest_name"
+    t.date "show_date"
+    t.string "intake_token", null: false
+    t.datetime "intake_completed_at"
     t.index ["client_id"], name: "index_coaching_relationships_on_client_id", unique: true
+    t.index ["intake_token"], name: "index_coaching_relationships_on_intake_token", unique: true
+    t.index ["trainer_id", "client_track"], name: "index_coaching_relationships_on_trainer_id_and_client_track"
     t.index ["trainer_id"], name: "index_coaching_relationships_on_trainer_id"
   end
 
@@ -50,6 +114,41 @@ ActiveRecord::Schema[7.2].define(version: 2026_11_29_160004) do
     t.datetime "updated_at", null: false
     t.index ["meal_plan_template_id", "position"], name: "index_meal_slots_on_meal_plan_template_id_and_position"
     t.index ["meal_plan_template_id"], name: "index_meal_slots_on_meal_plan_template_id"
+  end
+
+  create_table "photo_schedules", force: :cascade do |t|
+    t.bigint "trainer_id", null: false
+    t.bigint "client_id", null: false
+    t.date "scheduled_date", null: false
+    t.string "label", default: "Progress check-in photos"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["client_id", "scheduled_date"], name: "index_photo_schedules_on_client_id_and_scheduled_date", unique: true
+    t.index ["trainer_id"], name: "index_photo_schedules_on_trainer_id"
+  end
+
+  create_table "scheduled_meal_plans", force: :cascade do |t|
+    t.bigint "trainer_id", null: false
+    t.bigint "client_id", null: false
+    t.bigint "meal_plan_template_id", null: false
+    t.date "scheduled_date", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["client_id", "scheduled_date"], name: "index_scheduled_meal_plans_on_client_id_and_scheduled_date", unique: true
+    t.index ["meal_plan_template_id"], name: "index_scheduled_meal_plans_on_meal_plan_template_id"
+    t.index ["trainer_id"], name: "index_scheduled_meal_plans_on_trainer_id"
+  end
+
+  create_table "scheduled_workouts", force: :cascade do |t|
+    t.bigint "trainer_id", null: false
+    t.bigint "client_id", null: false
+    t.bigint "workout_template_id", null: false
+    t.date "scheduled_date", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["client_id", "scheduled_date"], name: "index_scheduled_workouts_on_client_id_and_scheduled_date", unique: true
+    t.index ["trainer_id"], name: "index_scheduled_workouts_on_trainer_id"
+    t.index ["workout_template_id"], name: "index_scheduled_workouts_on_workout_template_id"
   end
 
   create_table "users", force: :cascade do |t|
@@ -86,10 +185,21 @@ ActiveRecord::Schema[7.2].define(version: 2026_11_29_160004) do
     t.index ["trainer_id"], name: "index_workout_templates_on_trainer_id"
   end
 
+  add_foreign_key "client_intakes", "coaching_relationships", on_delete: :cascade
+  add_foreign_key "coaching_invoices", "coaching_payments", on_delete: :cascade
+  add_foreign_key "coaching_payments", "coaching_relationships", on_delete: :cascade
   add_foreign_key "coaching_relationships", "users", column: "client_id"
   add_foreign_key "coaching_relationships", "users", column: "trainer_id"
   add_foreign_key "meal_plan_templates", "users", column: "trainer_id"
   add_foreign_key "meal_slots", "meal_plan_templates"
+  add_foreign_key "photo_schedules", "users", column: "client_id"
+  add_foreign_key "photo_schedules", "users", column: "trainer_id"
+  add_foreign_key "scheduled_meal_plans", "meal_plan_templates", on_delete: :cascade
+  add_foreign_key "scheduled_meal_plans", "users", column: "client_id"
+  add_foreign_key "scheduled_meal_plans", "users", column: "trainer_id"
+  add_foreign_key "scheduled_workouts", "users", column: "client_id"
+  add_foreign_key "scheduled_workouts", "users", column: "trainer_id"
+  add_foreign_key "scheduled_workouts", "workout_templates", on_delete: :cascade
   add_foreign_key "workout_exercises", "workout_templates"
   add_foreign_key "workout_templates", "users", column: "trainer_id"
 end

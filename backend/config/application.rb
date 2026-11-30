@@ -20,6 +20,9 @@ Bundler.require(*Rails.groups)
 
 module Backend
   class Application < Rails::Application
+    # Public base URL of the web app, used in emailed links.
+    config.x.frontend_url = ENV.fetch("FRONTEND_URL", "http://localhost:5173")
+
     # Initialize configuration defaults for originally generated Rails version.
     config.load_defaults 7.2
 

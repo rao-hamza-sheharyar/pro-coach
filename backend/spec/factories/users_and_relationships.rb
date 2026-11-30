@@ -31,3 +31,15 @@ FactoryBot.define do
     protein_g { 150 }
   end
 end
+
+FactoryBot.define do
+  factory :coaching_payment do
+    association :coaching_relationship
+    status { "paid" }
+    total_amount { 300 }
+    amount_paid { 300 }
+    paid_on { Date.new(2026, 11, 1) }
+    cycle_weeks { 4 }
+    cycle_start_date { Date.new(2026, 11, 1) }
+  end
+end
