@@ -4,7 +4,7 @@ import { Badge } from '../ui'
 import { showCountdown } from './countdown'
 
 export function TrackBadges({ rel }: { rel: TrainerRelationship }) {
-  if (rel.client_track !== 'contest_prep') return <Badge>General Fitness</Badge>
+  if (rel.client_track !== 'contest_prep') return <Badge>General fitness</Badge>
   const show = showCountdown(rel)
   return (
     <>
@@ -31,6 +31,15 @@ export function FeeBadge({ payment }: { payment: Payment | null }) {
 
 export function IntakeBadge({ rel }: { rel: TrainerRelationship }) {
   return rel.intake_completed_at
-    ? <Badge tone="success" dot>Intake done</Badge>
+    ? <Badge tone="success" dot>Intake complete</Badge>
     : <Badge tone="warning">Intake pending</Badge>
+}
+
+/** One-word fee status for tables: Paid, Partial, Pending, Overdue or No fee. */
+export function FeeStatusBadge({ payment }: { payment: Payment | null }) {
+  if (!payment) return <Badge>No fee</Badge>
+  if (payment.days_until_renewal != null && payment.days_until_renewal < 0) return <Badge tone="danger" emphasis="solid">Overdue</Badge>
+  if (payment.status === 'pending') return <Badge tone="warning" emphasis="solid">Pending</Badge>
+  if (payment.status === 'partial') return <Badge tone="warning">Partial</Badge>
+  return <Badge tone="success" dot>Paid</Badge>
 }

@@ -1,20 +1,28 @@
 import { useCallback, useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import AppFrame from '../components/AppFrame'
-import ClientHero from '../components/clients/ClientHero'
+import ClientPlanTab from '../components/clients/ClientPlanTab'
+import ClientProfilePanel from '../components/clients/ClientProfilePanel'
 import FeeCard from '../components/clients/FeeCard'
-import { BodyMetrics, DailyClock, Guardrails, PastHistory, TrainingCard } from '../components/clients/IntakeSections'
+import { IntakeSummary } from '../components/clients/IntakeSections'
 import InvoiceModal from '../components/fees/InvoiceModal'
-import { Alert, Button, Card, CardHeader, ChevronLeftIcon, CopyIcon, EmptyState, LoadingState, UserIcon } from '../components/ui'
+import { Alert, Button, ChevronLeftIcon, LoadingState, Tabs } from '../components/ui'
 import { ApiError, getClientDetail, type ClientDetail, type Payment } from '../lib/api'
-import { formatDate, intakeUrl } from '../lib/format'
+
+type Section = 'workout' | 'meal' | 'fee'
+
+const SECTIONS: { id: Section; label: string }[] = [
+  { id: 'workout', label: 'Workout Plan' },
+  { id: 'meal', label: 'Meal Plan' },
+  { id: 'fee', label: 'Fee' },
+]
 
 function Dashboard({ clientId }: { clientId: number }) {
   const navigate = useNavigate()
   const [detail, setDetail] = useState<ClientDetail | null>(null)
   const [error, setError] = useState('')
   const [invoiceFor, setInvoiceFor] = useState<Payment | null>(null)
-  const [copied, setCopied] = useState(false)
+  const [section, setSection] = useState<Section>('workout')
 
   const load = useCallback(async () => {
     try {
@@ -32,54 +40,30 @@ function Dashboard({ clientId }: { clientId: number }) {
     </Button>
   )
 
-  if (error) return <>{back}<Alert messages={[error]} /></>
+  if (error && !detail) return <>{back}<Alert messages={[error]} /></>
   if (!detail) return <>{back}<LoadingState /></>
 
   const { intake, relationship: r } = detail
-  const copyLink = async () => {
-    try {
-      await navigator.clipboard.writeText(intakeUrl(r.intake_token))
-      setCopied(true)
-    } catch {
-      setError('Could not copy — your browser blocked clipboard access')
-    }
-  }
 
   return (
     <>
       {back}
-      <div className="space-y-5">
-        <ClientHero key={`${r.client_track}-${r.prep_category}-${r.contest_name}-${r.show_date}`} detail={detail} onChanged={load} />
-        <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-3">
-          <div className="space-y-4 lg:col-span-2">
-            {intake ? (
-              <>
-                <TrainingCard intake={intake} />
-                <DailyClock intake={intake} />
-                <BodyMetrics intake={intake} />
-                <Guardrails intake={intake} />
-                <PastHistory intake={intake} />
-              </>
-            ) : (
-              <EmptyState
-                icon={<UserIcon />}
-                title="Intake not submitted yet"
-                description="Send your client the intake link to collect their schedule, body metrics, injuries and history."
-                action={<Button icon={<CopyIcon className="h-4 w-4" />} onClick={copyLink}>{copied ? 'Copied' : 'Copy Intake Link'}</Button>}
-              />
-            )}
-          </div>
-          <div className="space-y-4 lg:sticky lg:top-6">
-            <FeeCard detail={detail} onChanged={load} onInvoice={setInvoiceFor} />
-            <Card>
-              <CardHeader
-                title="Intake link"
-                description={r.intake_completed_at ? `Submitted ${formatDate(r.intake_completed_at.slice(0, 10))}` : 'Waiting for your client'}
-              />
-              <p className="mb-3 break-all rounded-lg bg-slate-50 p-2.5 font-mono text-xs text-slate-800">{intakeUrl(r.intake_token)}</p>
-              <Button variant="secondary" className="w-full" icon={<CopyIcon className="h-4 w-4" />} onClick={copyLink}>{copied ? 'Copied' : 'Copy Intake Link'}</Button>
-            </Card>
-          </div>
+      {error && <div className="mb-4"><Alert messages={[error]} /></div>}
+      <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-[20rem_minmax(0,1fr)]">
+        <div className="min-w-0 space-y-4 lg:sticky lg:top-6 lg:max-h-[calc(100vh-3rem)] lg:overflow-y-auto lg:overscroll-contain lg:pr-1">
+          <ClientProfilePanel
+            key={`${r.client_track}-${r.prep_category}-${r.contest_name}-${r.show_date}`}
+            detail={detail}
+            onChanged={load}
+            onCopyError={() => setError('Could not copy — your browser blocked clipboard access')}
+          />
+          {intake && <IntakeSummary intake={intake} />}
+        </div>
+        <div className="min-w-0 space-y-5">
+          <Tabs<Section> label="Client sections" tabs={SECTIONS} value={section} onChange={setSection} />
+          {section === 'workout' && <ClientPlanTab key="workout" clientId={clientId} kind="workout" />}
+          {section === 'meal' && <ClientPlanTab key="meal" clientId={clientId} kind="meal_plan" />}
+          {section === 'fee' && <FeeCard detail={detail} onChanged={load} onInvoice={setInvoiceFor} />}
         </div>
       </div>
       {invoiceFor && (

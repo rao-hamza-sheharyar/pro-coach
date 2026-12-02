@@ -17,7 +17,7 @@ export default function TrackFields({ value, onChange }: Props) {
           label="Client track"
           value={value.client_track}
           onChange={(v) => set('client_track', v)}
-          options={[{ value: 'general_fitness', label: 'General Fitness' }, { value: 'contest_prep', label: 'Contest Prep' }]}
+          options={[{ value: 'general_fitness', label: 'General fitness' }, { value: 'contest_prep', label: 'Contest prep' }]}
         />
       </div>
       {value.client_track === 'contest_prep' && (
