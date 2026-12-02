@@ -336,7 +336,8 @@ export interface FeesResponse {
   payments: FeeRow[]
 }
 
-export const getFees = (status: FeeFilter) => api<FeesResponse>(`/api/v1/trainer/fees?status=${status}`)
+export const getFees = (status: FeeFilter, query = '') =>
+  api<FeesResponse>(`/api/v1/trainer/fees?status=${status}${query ? `&q=${encodeURIComponent(query)}` : ''}`)
 
 export const generateInvoice = (paymentId: number) =>
   api<{ invoice: InvoiceSummary }>(`/api/v1/trainer/payments/${paymentId}/invoice`, { method: 'POST' }).then((r) => r.invoice)

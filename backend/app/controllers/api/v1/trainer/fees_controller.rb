@@ -4,7 +4,7 @@ module Api
       class FeesController < BaseController
         def index
           today = CoachingSerializer.today_for(current_user)
-          result = ::Coaching::FeesOverview.call(trainer: current_user, status: params[:status], today: today)
+          result = ::Coaching::FeesOverview.call(trainer: current_user, status: params[:status], query: params[:q], today: today)
           render json: {
             summary: result.summary,
             counts: result.counts,

@@ -5,7 +5,7 @@ import { renewalHint } from '../components/clients/countdown'
 import InvoiceModal from '../components/fees/InvoiceModal'
 import LogPaymentModal from '../components/fees/LogPaymentModal'
 import {
-  Alert, Badge, Button, CoinIcon, EmptyState, FileTextIcon, LoadingState, PageHeader, PlusIcon, Stat, Tabs, cx,
+  Alert, Badge, Button, CoinIcon, EmptyState, FileTextIcon, LoadingState, PageHeader, PlusIcon, SearchInput, Stat, Tabs, cx,
 } from '../components/ui'
 import { getFees, type FeeFilter, type FeeRow, type FeesResponse } from '../lib/api'
 import { formatDate, formatMoney } from '../lib/format'
@@ -62,16 +62,29 @@ function FeeRowCard({ row, onInvoice }: { row: FeeRow; onInvoice: () => void }) 
 
 function Fees() {
   const [filter, setFilter] = useState<FeeFilter>('all')
+  const [query, setQuery] = useState('')
+  const [search, setSearch] = useState('')
   const [data, setData] = useState<FeesResponse | null>(null)
   const [error, setError] = useState('')
   const [logging, setLogging] = useState(false)
   const [invoiceFor, setInvoiceFor] = useState<FeeRow | null>(null)
 
-  const load = useCallback(() => {
-    getFees(filter).then(setData).catch(() => setError('Could not load fees'))
-  }, [filter])
+  // Debounce typing so we don't fire a request per keystroke.
+  useEffect(() => {
+    const t = window.setTimeout(() => setSearch(query.trim()), 250)
+    return () => window.clearTimeout(t)
+  }, [query])
 
-  useEffect(load, [load])
+  const [reload, setReload] = useState(0)
+  const load = useCallback(() => setReload((n) => n + 1), [])
+
+  useEffect(() => {
+    let current = true // ignore out-of-order responses
+    getFees(filter, search)
+      .then((d) => { if (current) { setData(d); setError('') } })
+      .catch(() => { if (current) setError('Could not load fees') })
+    return () => { current = false }
+  }, [filter, search, reload])
 
   const s = data?.summary
   const money = (n: number) => formatMoney(n, s?.currency ?? 'GBP')
@@ -79,7 +92,16 @@ function Fees() {
 
   return (
     <>
-      <PageHeader title="Fees & invoicing" description="Track what you've collected, what's outstanding and what renews next." actions={logButton} />
+      <PageHeader
+        title="Fees & invoicing"
+        description="Track what you've collected, what's outstanding and what renews next."
+        actions={
+          <>
+            <SearchInput className="w-full sm:w-64 lg:w-72" label="Search fees by client" placeholder="Search name or email" value={query} onChange={setQuery} />
+            {logButton}
+          </>
+        }
+      />
       {error && <div className="mb-4"><Alert messages={[error]} /></div>}
       {!data ? (
         error ? null : <LoadingState />
@@ -101,9 +123,9 @@ function Fees() {
           {data.payments.length === 0 ? (
             <EmptyState
               icon={<CoinIcon />}
-              title={filter === 'all' ? 'No payments yet' : 'Nothing here'}
-              description={filter === 'all' ? 'Log your first payment to start tracking fees and renewals.' : 'No billing cycles match this filter.'}
-              action={filter === 'all' ? logButton : undefined}
+              title={search ? 'No clients match' : filter === 'all' ? 'No payments yet' : 'Nothing here'}
+              description={search ? `No billing cycles for “${search}”. Check the spelling or clear the search.` : filter === 'all' ? 'Log your first payment to start tracking fees and renewals.' : 'No billing cycles match this filter.'}
+              action={search ? <Button variant="secondary" onClick={() => setQuery('')}>Clear search</Button> : filter === 'all' ? logButton : undefined}
             />
           ) : (
             <ul className="grid grid-cols-[minmax(0,1fr)] gap-3 lg:grid-cols-2">

@@ -4,7 +4,7 @@ import { listClients, updateClient, type RosterEntry } from '../lib/api'
 import { intakeUrl } from '../lib/format'
 import AddClientModal from './AddClientModal'
 import ClientCard from './clients/ClientCard'
-import { Alert, Button, EmptyState, LoadingState, PageHeader, Pills, PlusIcon, Stat, UsersIcon } from './ui'
+import { Alert, Button, EmptyState, LoadingState, PageHeader, Pills, PlusIcon, SearchInput, Stat, UsersIcon } from './ui'
 
 type Filter = 'all' | 'contest_prep' | 'natural' | 'enhanced' | 'general_fitness'
 
@@ -21,6 +21,7 @@ export default function ClientsSection() {
   const [error, setError] = useState('')
   const [showModal, setShowModal] = useState(false)
   const [filter, setFilter] = useState<Filter>('all')
+  const [query, setQuery] = useState('')
   const navigate = useNavigate()
   const [copiedId, setCopiedId] = useState<number | null>(null)
 
@@ -52,7 +53,9 @@ export default function ClientsSection() {
 
   const addButton = <Button icon={<PlusIcon className="h-4 w-4" />} onClick={() => setShowModal(true)}>Add Client</Button>
   const active = FILTERS.find((f) => f.id === filter) ?? FILTERS[0]
-  const visible = roster?.filter(active.match) ?? []
+  const needle = query.trim().toLowerCase()
+  const searched = (roster ?? []).filter((e) => !needle || e.client.full_name.toLowerCase().includes(needle) || e.client.email.toLowerCase().includes(needle))
+  const visible = searched.filter(active.match)
   const summary = {
     prep: roster?.filter((e) => e.relationship.client_track === 'contest_prep').length ?? 0,
     due: roster?.filter((e) => e.payment?.days_until_renewal != null && e.payment.days_until_renewal <= 7).length ?? 0,
@@ -64,7 +67,14 @@ export default function ClientsSection() {
       <PageHeader
         title="Clients"
         description={roster ? `${roster.length} ${roster.length === 1 ? 'client' : 'clients'} on your roster` : 'Your roster'}
-        actions={addButton}
+        actions={
+          <>
+            {roster && roster.length > 0 && (
+              <SearchInput className="w-full sm:w-64 lg:w-72" label="Search clients" placeholder="Search name or email" value={query} onChange={setQuery} />
+            )}
+            {addButton}
+          </>
+        }
       />
       {error && <div className="mb-4"><Alert messages={[error]} /></div>}
       {roster === null && !error ? (
@@ -90,11 +100,11 @@ export default function ClientsSection() {
               label="Filter clients"
               value={filter}
               onChange={setFilter}
-              options={FILTERS.map((f) => ({ id: f.id, label: f.label, count: roster.filter(f.match).length }))}
+              options={FILTERS.map((f) => ({ id: f.id, label: f.label, count: searched.filter(f.match).length }))}
             />
           </div>
           {visible.length === 0 ? (
-            <EmptyState icon={<UsersIcon />} title="No clients match" description="Try a different filter." />
+            <EmptyState icon={<UsersIcon />} title="No clients match" description={needle ? `No clients match “${query.trim()}”. Check the spelling or clear the search.` : 'Try a different filter.'} action={needle ? <Button variant="secondary" onClick={() => setQuery('')}>Clear search</Button> : undefined} />
           ) : (
             <ul className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-2">
               {visible.map((e) => (

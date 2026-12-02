@@ -1,2 +1,20 @@
 # Rails runtime files (caches, pids, sockets, dev mail)
 /tmp/
+/log/*
+!/log/.keep
+/storage/*
+!/storage/.keep
+/public/assets
+/.bundle
+*.pid
+
+# Secrets and local env (commit only *.example files)
+/config/master.key
+/config/*.key
+.env
+.env.*
+!.env.example
+
+# Local-only demo seed data (opt-in via SEED_DEMO=1; never committed)
+/db/seeds/
+/spec/lib/demo_data_spec.rb

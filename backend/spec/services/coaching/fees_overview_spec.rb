@@ -38,3 +38,36 @@ RSpec.describe Coaching::FeesOverview do
     expect(result.rows.size).to eq(4)
   end
 end
+
+RSpec.describe Coaching::FeesOverview, "search" do
+  let(:today) { Date.new(2026, 12, 1) }
+  let!(:trainer) { create(:user, role: :trainer) }
+  let!(:maya) { create(:coaching_relationship, trainer: trainer, client: create(:user, role: :client, full_name: "Maya Collins", email: "maya@demo.test")) }
+  let!(:tom) { create(:coaching_relationship, trainer: trainer, client: create(:user, role: :client, full_name: "Tom Hughes", email: "tom.h@example.com")) }
+
+  before do
+    create(:coaching_payment, coaching_relationship: maya, total_amount: 300, amount_paid: 300)
+    create(:coaching_payment, coaching_relationship: tom, status: "pending", total_amount: 100, amount_paid: 0, paid_on: nil)
+  end
+
+  def run(query, status: nil) = described_class.call(trainer: trainer, query: query, status: status, today: today)
+
+  it "matches name or email, case-insensitively, as a substring" do
+    expect(run("MAYA").rows.map { |r| r.payment.coaching_relationship }).to eq([maya])
+    expect(run("example.com").rows.map { |r| r.payment.coaching_relationship }).to eq([tom])
+    expect(run("hug").rows.size).to eq(1)
+    expect(run("  ").rows.size).to eq(2)
+    expect(run("nobody").rows).to eq([])
+  end
+
+  it "narrows counts but leaves the summary as overall totals" do
+    result = run("tom")
+    expect(result.counts).to include(all: 1, pending: 1, paid: 0)
+    expect(result.summary).to include(collected: 300.0, outstanding: 100.0)
+  end
+
+  it "combines with the status filter" do
+    expect(run("maya", status: "pending").rows).to eq([])
+    expect(run("tom", status: "pending").rows.size).to eq(1)
+  end
+end

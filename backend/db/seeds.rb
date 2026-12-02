@@ -1,9 +1,12 @@
-# This file should ensure the existence of records required to run the application in every environment (production,
-# development, test). The code here should be idempotent so that it can be executed at any point in every environment.
-# The data can then be loaded with the bin/rails db:seed command (or created alongside the database with db:setup).
+# Seeds create nothing by default, so `db:seed` / `db:setup` never inserts dummy records.
 #
-# Example:
-#
-#   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
-#     MovieGenre.find_or_create_by!(name: genre_name)
-#   end
+# Optional local demo data (development only, never committed):
+#   SEED_DEMO=1 bin/rails db:seed
+demo = Rails.root.join("db/seeds/demo_data.rb")
+
+if ENV["SEED_DEMO"] == "1" && Rails.env.development? && demo.exist?
+  require demo
+  DemoData.call
+else
+  puts "No seeds to run. For local demo data: SEED_DEMO=1 bin/rails db:seed (development only)."
+end

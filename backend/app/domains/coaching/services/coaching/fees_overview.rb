@@ -1,5 +1,6 @@
 module Coaching
   # Trainer-wide view of billing cycles with summary totals. Totals cover GBP cycles only.
+  # `query` matches client name or email (case-insensitive substring).
   class FeesOverview
     CURRENCY = "GBP".freeze
     DUE_SOON_DAYS = 7
@@ -10,15 +11,18 @@ module Coaching
 
     def self.call(...) = new(...).call
 
-    def initialize(trainer:, status: nil, today: Date.current)
+    def initialize(trainer:, status: nil, today: Date.current, query: nil)
       @trainer = trainer
+      @query = query.to_s.strip.downcase
       @status = FILTERS.include?(status.to_s) ? status.to_s : "all"
       @today = today
     end
 
     def call
       rows = build_rows
-      Result.new(summary(rows), counts(rows), filter(rows))
+      searched = search(rows)
+      # Summary tiles are overall totals; counts and rows follow the search.
+      Result.new(summary(rows), counts(searched), filter(searched))
     end
 
     private
@@ -57,6 +61,15 @@ module Coaching
         pending: rows.count { |r| r.payment.status == "pending" },
         due_soon: rows.count(&:due_soon)
       }
+    end
+
+    def search(rows)
+      return rows if @query.empty?
+
+      rows.select do |r|
+        client = r.payment.coaching_relationship.client
+        client.full_name.to_s.downcase.include?(@query) || client.email.to_s.downcase.include?(@query)
+      end
     end
 
     def filter(rows)
