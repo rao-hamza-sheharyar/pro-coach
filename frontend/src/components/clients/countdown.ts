@@ -10,11 +10,11 @@ export interface Countdown {
 
 /** Presentation of the server-computed show countdown. */
 export function showCountdown(rel: TrainerRelationship): Countdown {
-  if (rel.days_to_show == null) return { label: 'Show Date TBD', tone: 'warning', known: false }
+  if (rel.days_to_show == null) return { label: 'Show date TBD', tone: 'warning', known: false }
   if (rel.days_to_show < 0) return { label: 'Show passed', tone: 'neutral', known: true }
   if (rel.days_to_show === 0) return { label: 'Show day', tone: 'danger', known: true }
   const w = rel.weeks_out ?? 0
-  return { label: `${w} ${w === 1 ? 'Week' : 'Weeks'} Out`, tone: w <= 4 ? 'warning' : 'info', known: true }
+  return { label: `${w} ${w === 1 ? 'week' : 'weeks'} out`, tone: w <= 4 ? 'warning' : 'info', known: true }
 }
 
 /** Panel tint for the show stat: closer or undecided shows draw the eye. */

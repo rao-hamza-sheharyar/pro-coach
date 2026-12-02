@@ -27,8 +27,10 @@ export interface AssignInput {
   label?: string
 }
 
-export const fetchSchedules = (clientId: number, from?: string) =>
-  api<ScheduleWindow>(`/api/v1/trainer/clients/${clientId}/schedules${from ? `?from=${from}` : ''}`)
+export const fetchSchedules = (clientId: number, from?: string, to?: string) => {
+  const qs = [from && `from=${from}`, to && `to=${to}`].filter(Boolean).join('&')
+  return api<ScheduleWindow>(`/api/v1/trainer/clients/${clientId}/schedules${qs ? `?${qs}` : ''}`)
+}
 
 export const assignSchedule = (input: AssignInput) =>
   api<{ items: ScheduleItem[] }>('/api/v1/trainer/schedules/assign', { method: 'POST', body: JSON.stringify(input) })

@@ -296,6 +296,10 @@ const json = (method: string, body?: unknown): RequestInit => ({ method, body: b
 
 export const listWorkoutTemplates = () =>
   api<{ workout_templates: WorkoutTemplate[] }>('/api/v1/trainer/workout_templates').then((r) => r.workout_templates)
+export const getWorkoutTemplate = (id: number) =>
+  api<{ workout_template: WorkoutTemplate }>(`/api/v1/trainer/workout_templates/${id}`).then((r) => r.workout_template)
+export const getMealPlanTemplate = (id: number) =>
+  api<{ meal_plan_template: MealPlanTemplate }>(`/api/v1/trainer/meal_plan_templates/${id}`).then((r) => r.meal_plan_template)
 export const saveWorkoutTemplate = (input: WorkoutTemplateInput, id?: number) =>
   api<{ workout_template: WorkoutTemplate }>(
     id ? `/api/v1/trainer/workout_templates/${id}` : '/api/v1/trainer/workout_templates',
