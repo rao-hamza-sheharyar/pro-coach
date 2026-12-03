@@ -1,6 +1,29 @@
 module PlansSerializer
   module_function
 
+  def workout_plan(plan)
+    {
+      id: plan.id, client_id: plan.client_id, name: plan.name, notes: plan.notes, active: plan.active,
+      duration_mode: plan.duration_mode, duration_value: plan.duration_value, days_per_week: plan.days_per_week, total_weeks: plan.total_weeks, updated_at: plan.updated_at,
+      days: plan.days.map do |d|
+        {
+          id: d.id, title: d.title, position: d.position, week_number: d.week_number, day_type: d.day_type,
+          cardio: d.cardio_type && { type: d.cardio_type, minutes: d.cardio_minutes, notes: d.cardio_notes },
+          exercises: d.day_exercises.map do |x|
+            { id: x.id, position: x.position, sets: x.sets, reps: x.reps, rest_seconds: x.rest_seconds, notes: x.notes,
+              exercise: exercise(x.exercise) }
+          end
+        }
+      end
+    }
+  end
+
+  def exercise(e)
+    { id: e.id, external_id: e.external_id, name: e.name, body_part: e.body_part, sub_part: e.sub_part,
+      target_muscle: e.target_muscle, equipment: e.equipment, secondary_muscles: e.secondary_muscles,
+      instructions: e.instructions, gif_url: e.gif_url, is_custom: e.is_custom }
+  end
+
   def workout_template(t)
     {
       id: t.id, name: t.name, notes: t.notes, created_at: t.created_at, updated_at: t.updated_at,

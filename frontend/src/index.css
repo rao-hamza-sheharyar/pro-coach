@@ -5,6 +5,8 @@
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
+    /* Keep focused fields clear of the fixed mobile navigation bar. */
+    scroll-padding-bottom: 6rem;
   }
 
   body {

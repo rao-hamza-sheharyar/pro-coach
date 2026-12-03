@@ -7,6 +7,10 @@ Rails.application.routes.draw do
       post "auth/login", to: "auth#login"
       get "auth/me", to: "auth#me"
 
+      resources :exercises, only: :index
+      resources :clients, only: [] do
+        resource :workout_plan, only: %i[show create update]
+      end
       get "invoices/:token", to: "invoices#show"
       get "intake/:token", to: "intakes#show"
       post "intake/:token", to: "intakes#create"
