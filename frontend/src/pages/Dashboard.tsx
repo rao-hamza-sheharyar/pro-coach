@@ -3,6 +3,7 @@ import { Navigate, useSearchParams } from 'react-router-dom'
 import AgendaView from '../components/AgendaView'
 import AppFrame from '../components/AppFrame'
 import CoachingView from '../components/CoachingView'
+import ExerciseLibrary from '../components/exercises/ExerciseLibrary'
 import MealPlanTemplatesSection from '../components/MealPlanTemplatesSection'
 import SchedulesTab from '../components/schedules/SchedulesTab'
 import WorkoutTemplatesSection from '../components/WorkoutTemplatesSection'
@@ -12,6 +13,7 @@ const TABS: Record<Role, { id: string; render: () => ReactNode }[]> = {
   trainer: [
     { id: 'schedules', render: () => <SchedulesTab /> },
     { id: 'workouts', render: () => <WorkoutTemplatesSection /> },
+    { id: 'exercises', render: () => <ExerciseLibrary /> },
     { id: 'meals', render: () => <MealPlanTemplatesSection /> },
   ],
   client: [

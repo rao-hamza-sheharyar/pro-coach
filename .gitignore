@@ -6,3 +6,5 @@
 
 # OS / editor noise
 .DS_Store
+backend/public/exercises/gifs/*
+!backend/public/exercises/gifs/.gitkeep

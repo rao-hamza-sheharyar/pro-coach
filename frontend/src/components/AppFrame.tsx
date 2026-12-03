@@ -1,7 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { useNavigate } from 'react-router-dom'
 import {
-  AppShell, CalendarIcon, CoinIcon, DumbbellIcon, LoadingState, SunIcon, UserIcon, UsersIcon, UtensilsIcon, type NavItem,
+  AppShell, CalendarIcon, CoinIcon, DumbbellIcon, LoadingState, SearchIcon, SunIcon, UserIcon, UsersIcon, UtensilsIcon, type NavItem,
 } from './ui'
 import { clearToken, me, type Role, type User } from '../lib/api'
 
@@ -15,6 +15,7 @@ const NAV: Record<Role, FrameNavItem[]> = {
     { id: 'fees', label: 'Fees', icon: <CoinIcon />, to: '/trainer/fees' },
     { id: 'schedules', label: 'Schedules', icon: <CalendarIcon />, to: '/dashboard?tab=schedules' },
     { id: 'workouts', label: 'Workouts', icon: <DumbbellIcon />, to: '/dashboard?tab=workouts' },
+    { id: 'exercises', label: 'Exercises', icon: <SearchIcon />, to: '/dashboard?tab=exercises' },
     { id: 'meals', label: 'Meal plans', icon: <UtensilsIcon />, to: '/dashboard?tab=meals' },
   ],
   client: [

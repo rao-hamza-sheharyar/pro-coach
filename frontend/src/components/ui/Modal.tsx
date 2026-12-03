@@ -8,10 +8,12 @@ interface ModalProps {
   description?: string
   onClose: () => void
   size?: 'md' | 'lg' | 'xl'
+  /** Pinned below the scrolling body, so content never slides underneath it. */
+  footer?: ReactNode
   children: ReactNode
 }
 
-export function Modal({ title, description, onClose, size = 'md', children }: ModalProps) {
+export function Modal({ title, description, onClose, size = 'md', footer, children }: ModalProps) {
   const panel = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -49,6 +51,9 @@ export function Modal({ title, description, onClose, size = 'md', children }: Mo
           </Button>
         </div>
         <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-5 pt-4">{children}</div>
+        {footer && (
+          <div className="shrink-0 border-t border-slate-200 bg-white px-5 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 shadow-[0_-6px_8px_-6px_rgba(15,23,42,0.12)]">{footer}</div>
+        )}
       </div>
     </div>
   )
@@ -56,7 +61,7 @@ export function Modal({ title, description, onClose, size = 'md', children }: Mo
 
 export function ModalFooter({ children }: { children: ReactNode }) {
   return (
-    <div className="sticky bottom-0 -mx-5 -mb-5 mt-6 flex flex-col-reverse gap-2 border-t border-slate-200 bg-white/95 px-5 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur sm:flex-row sm:justify-end [&>*]:w-full sm:[&>*]:w-auto">
+    <div className="sticky bottom-0 -mx-5 -mb-5 mt-6 flex flex-col-reverse gap-2 border-t border-slate-200 bg-white px-5 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 shadow-[0_-6px_8px_-6px_rgba(15,23,42,0.12)] sm:flex-row sm:justify-end [&>*]:w-full sm:[&>*]:w-auto">
       {children}
     </div>
   )

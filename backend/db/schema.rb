@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2026_11_30_200001) do
+ActiveRecord::Schema[7.2].define(version: 2026_12_04_100001) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -91,6 +91,27 @@ ActiveRecord::Schema[7.2].define(version: 2026_11_30_200001) do
     t.index ["trainer_id"], name: "index_coaching_relationships_on_trainer_id"
   end
 
+  create_table "exercises", force: :cascade do |t|
+    t.string "external_id", null: false
+    t.string "name", null: false
+    t.string "body_part", null: false
+    t.string "sub_part"
+    t.string "target_muscle"
+    t.string "equipment"
+    t.jsonb "secondary_muscles", default: [], null: false
+    t.jsonb "instructions", default: [], null: false
+    t.string "gif_url"
+    t.boolean "is_custom", default: false, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["body_part"], name: "index_exercises_on_body_part"
+    t.index ["equipment"], name: "index_exercises_on_equipment"
+    t.index ["external_id"], name: "index_exercises_on_external_id", unique: true
+    t.index ["name"], name: "index_exercises_on_name"
+    t.index ["sub_part"], name: "index_exercises_on_sub_part"
+    t.index ["target_muscle"], name: "index_exercises_on_target_muscle"
+  end
+
   create_table "meal_plan_templates", force: :cascade do |t|
     t.bigint "trainer_id", null: false
     t.string "name", null: false
@@ -162,6 +183,37 @@ ActiveRecord::Schema[7.2].define(version: 2026_11_30_200001) do
     t.index ["email"], name: "index_users_on_email", unique: true
   end
 
+  create_table "workout_day_exercises", force: :cascade do |t|
+    t.bigint "workout_day_id", null: false
+    t.bigint "exercise_id", null: false
+    t.integer "position", null: false
+    t.integer "sets", default: 3, null: false
+    t.string "reps", default: "10", null: false
+    t.integer "rest_seconds"
+    t.text "notes"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["exercise_id"], name: "index_workout_day_exercises_on_exercise_id"
+    t.index ["workout_day_id", "position"], name: "index_workout_day_exercises_on_workout_day_id_and_position"
+    t.index ["workout_day_id"], name: "index_workout_day_exercises_on_workout_day_id"
+  end
+
+  create_table "workout_days", force: :cascade do |t|
+    t.bigint "workout_plan_id", null: false
+    t.string "title", null: false
+    t.integer "position", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.integer "week_number", default: 1, null: false
+    t.string "day_type", default: "workout", null: false
+    t.string "cardio_type"
+    t.integer "cardio_minutes"
+    t.text "cardio_notes"
+    t.index ["workout_plan_id", "position"], name: "index_workout_days_on_workout_plan_id_and_position"
+    t.index ["workout_plan_id", "week_number", "position"], name: "index_workout_days_on_plan_week_position"
+    t.index ["workout_plan_id"], name: "index_workout_days_on_workout_plan_id"
+  end
+
   create_table "workout_exercises", force: :cascade do |t|
     t.bigint "workout_template_id", null: false
     t.string "name", null: false
@@ -174,6 +226,20 @@ ActiveRecord::Schema[7.2].define(version: 2026_11_30_200001) do
     t.datetime "updated_at", null: false
     t.index ["workout_template_id", "position"], name: "index_workout_exercises_on_workout_template_id_and_position"
     t.index ["workout_template_id"], name: "index_workout_exercises_on_workout_template_id"
+  end
+
+  create_table "workout_plans", force: :cascade do |t|
+    t.bigint "client_id", null: false
+    t.string "name", null: false
+    t.text "notes"
+    t.boolean "active", default: true, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.string "duration_mode", default: "days", null: false
+    t.integer "duration_value", default: 1, null: false
+    t.integer "days_per_week", default: 1, null: false
+    t.index ["client_id"], name: "index_workout_plans_on_client_id"
+    t.index ["client_id"], name: "index_workout_plans_one_active_per_client", unique: true, where: "active"
   end
 
   create_table "workout_templates", force: :cascade do |t|
@@ -200,6 +266,10 @@ ActiveRecord::Schema[7.2].define(version: 2026_11_30_200001) do
   add_foreign_key "scheduled_workouts", "users", column: "client_id"
   add_foreign_key "scheduled_workouts", "users", column: "trainer_id"
   add_foreign_key "scheduled_workouts", "workout_templates", on_delete: :cascade
+  add_foreign_key "workout_day_exercises", "exercises"
+  add_foreign_key "workout_day_exercises", "workout_days", on_delete: :cascade
+  add_foreign_key "workout_days", "workout_plans", on_delete: :cascade
   add_foreign_key "workout_exercises", "workout_templates"
+  add_foreign_key "workout_plans", "users", column: "client_id", on_delete: :cascade
   add_foreign_key "workout_templates", "users", column: "trainer_id"
 end

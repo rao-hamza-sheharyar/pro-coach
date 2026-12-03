@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { deleteWorkoutTemplate, listWorkoutTemplates, type WorkoutTemplate } from '../lib/api'
 import { Alert, Badge, Button, Card, DumbbellIcon, EmptyState, LoadingState, PageHeader, PencilIcon, PlusIcon, TrashIcon } from './ui'
 import WorkoutTemplateForm from './WorkoutTemplateForm'
 
 export default function WorkoutTemplatesSection() {
+  const navigate = useNavigate()
   const [items, setItems] = useState<WorkoutTemplate[] | null>(null)
   const [error, setError] = useState('')
   const [editing, setEditing] = useState<WorkoutTemplate | 'new' | null>(null)
@@ -31,7 +33,7 @@ export default function WorkoutTemplatesSection() {
 
   return (
     <>
-      <PageHeader title="Workout templates" description="Reusable sessions you can schedule for any client." actions={newButton} />
+      <PageHeader title="Workout templates" description="Reusable sessions you can schedule for any client." actions={<><Button variant="secondary" onClick={() => navigate('/dashboard?tab=exercises')}>Browse exercise library</Button>{newButton}</>} />
       {error && <div className="mb-4"><Alert messages={[error]} /></div>}
       {items === null && !error ? (
         <LoadingState />

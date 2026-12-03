@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import AppFrame from '../components/AppFrame'
 import ClientPlanTab from '../components/clients/ClientPlanTab'
+import WorkoutPlanTab from '../components/clients/WorkoutPlanTab'
 import ClientProfilePanel from '../components/clients/ClientProfilePanel'
 import FeeCard from '../components/clients/FeeCard'
 import { IntakeSummary } from '../components/clients/IntakeSections'
@@ -61,7 +62,7 @@ function Dashboard({ clientId }: { clientId: number }) {
         </div>
         <div className="min-w-0 space-y-5">
           <Tabs<Section> label="Client sections" tabs={SECTIONS} value={section} onChange={setSection} />
-          {section === 'workout' && <ClientPlanTab key="workout" clientId={clientId} kind="workout" />}
+          {section === 'workout' && <WorkoutPlanTab key="workout" clientId={clientId} />}
           {section === 'meal' && <ClientPlanTab key="meal" clientId={clientId} kind="meal_plan" />}
           {section === 'fee' && <FeeCard detail={detail} onChanged={load} onInvoice={setInvoiceFor} />}
         </div>
